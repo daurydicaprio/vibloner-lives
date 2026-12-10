@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="es-DO" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>vibloner — Lives de tecnología, diseño y servidores</title>
+<meta name="description" content="Lives de vibloner: vibecoding, diseño UX/UI, servidores VPS, precios de hosting y contenido. Aprende construyendo, paso a paso." />
+<meta name="author" content="vibloner" />
+<meta name="theme-color" content="#0B0F11" id="themeColor" />
+<link rel="canonical" href="https://daurydicaprio.github.io/vibloner-lives/" />
+<link rel="icon" type="image/svg+xml" href="assets/brand/vibloner-isotipo.svg" />
+
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="es_DO" />
+<meta property="og:site_name" content="vibloner" />
+<meta property="og:title" content="vibloner — Aprende construyendo" />
+<meta property="og:description" content="Lives de IA, diseño, servidores y contenido. Cada live, un paso a paso para repetirlo en tu máquina." />
+<meta property="og:url" content="https://daurydicaprio.github.io/vibloner-lives/" />
+<meta property="og:image" content="https://daurydicaprio.github.io/vibloner-lives/assets/og/vibloner-lives.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="vibloner: aprende construyendo" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="vibloner — Aprende construyendo" />
+<meta name="twitter:description" content="Lives de IA, diseño, servidores y contenido. Cada live, un paso a paso." />
+<meta name="twitter:image" content="https://daurydicaprio.github.io/vibloner-lives/assets/og/vibloner-lives.png" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Lives de vibloner",
+  "description": "Lives sobre IA, diseño, servidores, hosting y contenido.",
+  "url": "https://daurydicaprio.github.io/vibloner-lives/",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Crear tu propio hosting VPS",
+      "description": "Dominio, DNS, llave SSH, firewall, VPS, usuario, CloudPanel, WordPress y correo aparte en 15 minutos, con el costo anual y la cuenta real frente al hosting compartido.",
+      "image": "https://daurydicaprio.github.io/vibloner-lives/assets/thumbs/001-vps-wordpress.png",
+      "url": "https://daurydicaprio.github.io/vibloner-lives/decks/001-vps-wordpress/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Diseño UX/UI con Figma"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Vibecoding: crea con IA"
+    }
+  ]
+}
+</script>
+
+<script>
+  try {
+    var savedTheme = localStorage.getItem('vibloner-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.dataset.theme = savedTheme;
+    }
+  } catch (err) { /* almacenamiento no disponible */ }
+</script>
+
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0B0F11;
+    --surface: #141B1E;
+    --text: #F2F6F7;
+    --muted: #93A0A5;
+    --line: #243034;
+    --accent: #69DFF9;
+    --accent-text: #9BEDFF;
+    --accent-ink: #062A33;
+    --focus: #9BEDFF;
+    --radius: 10px;
+    --max: 1120px;
+    --pad-x: clamp(24px, 5vw, 48px);
+  }
+  html[data-theme="light"] {
+    color-scheme: light;
+    --bg: #F4F7F8;
+    --surface: #EAF1F3;
+    --text: #0B1416;
+    --muted: #5C6B70;
+    --line: #D7E2E5;
+    --accent: #087A93;
+    --accent-text: #0B6E84;
+    --accent-ink: #FFFFFF;
+    --focus: #0B6E84;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .skip-link {
+    position: absolute;
+    left: 16px;
+    top: 16px;
+    z-index: 100;
+    padding: 10px 14px;
+    border-radius: 6px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-size: .88rem;
+    font-weight: 700;
+    text-decoration: none;
+    transform: translateY(-220%);
+    transition: transform .2s ease;
+  }
+  .skip-link:focus { transform: none; }
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid transparent;
+    transition: border-color .2s ease;
+  }
+  .site-header.is-scrolled { border-bottom-color: var(--line); }
+  .header-inner {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 18px var(--pad-x);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .brand { display: inline-flex; align-items: center; text-decoration: none; }
+  .brand img { height: 24px; width: auto; }
+  .brand .logo-light { display: none; }
+  html[data-theme="light"] .brand .logo-dark { display: none; }
+  html[data-theme="light"] .brand .logo-light { display: block; }
+  .nav { display: flex; align-items: center; gap: clamp(18px, 3vw, 32px); }
+  .nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: .9rem;
+    font-weight: 500;
+    transition: color .2s ease;
+  }
+  .nav a:hover { color: var(--text); }
+  .theme-toggle {
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    margin-left: 2px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: border-color .2s ease, color .2s ease;
+  }
+  .theme-toggle:hover { border-color: var(--muted); color: var(--text); }
+  .theme-toggle svg { width: 15px; height: 15px; }
+  html[data-theme="dark"] .icon-moon { display: none; }
+  html[data-theme="light"] .icon-sun { display: none; }
+
+  .intro {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: clamp(96px, 15vh, 168px) var(--pad-x) clamp(64px, 9vh, 104px);
+  }
+  .intro h1 {
+    margin: 0;
+    max-width: 18ch;
+    font-size: clamp(2.9rem, 7.2vw, 5.6rem);
+    font-weight: 750;
+    line-height: .98;
+    letter-spacing: -.05em;
+    text-wrap: balance;
+  }
+  .intro h1 .accent { color: var(--accent); }
+  .intro p {
+    margin: clamp(24px, 3.5vh, 36px) 0 0;
+    max-width: 46ch;
+    color: var(--muted);
+    font-size: clamp(1.02rem, 1.3vw, 1.16rem);
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+  .intro-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: clamp(28px, 4vh, 40px);
+    color: var(--accent-text);
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .intro-link svg {
+    width: 17px;
+    height: 17px;
+    transition: transform .2s ease;
+  }
+  .intro-link:hover svg { transform: translateX(3px); }
+
+  .lives {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 var(--pad-x) clamp(96px, 12vh, 144px);
+  }
+  .section-head h2 {
+    margin: 0;
+    font-size: clamp(1.55rem, 2.6vw, 2rem);
+    font-weight: 650;
+    letter-spacing: -.03em;
+  }
+  .section-head p {
+    margin: 10px 0 0;
+    max-width: 52ch;
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+
+  .featured {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: clamp(32px, 5vw, 72px);
+    margin-top: clamp(36px, 5vw, 56px);
+    text-decoration: none;
+    color: inherit;
+  }
+  .featured-thumb {
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--surface);
+  }
+  .featured-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s cubic-bezier(.22, 1, .36, 1);
+  }
+  .featured:hover .featured-thumb img { transform: scale(1.015); }
+  .eyebrow {
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    font-size: .84rem;
+    font-weight: 500;
+    letter-spacing: .01em;
+  }
+  .eyebrow .live { color: var(--accent-text); }
+  .featured h3 {
+    margin: 0;
+    max-width: 18ch;
+    font-size: clamp(1.8rem, 3.2vw, 2.7rem);
+    font-weight: 750;
+    line-height: 1.08;
+    letter-spacing: -.04em;
+    text-wrap: balance;
+  }
+  .featured p {
+    margin: 18px 0 0;
+    max-width: 44ch;
+    color: var(--muted);
+    font-size: .98rem;
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+  .featured-meta {
+    margin: 20px 0 0;
+    color: var(--muted);
+    font-size: .86rem;
+    line-height: 1.5;
+  }
+  .featured-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 22px;
+    color: var(--accent-text);
+    font-size: .96rem;
+    font-weight: 600;
+  }
+  .featured-link svg {
+    width: 16px;
+    height: 16px;
+    transition: transform .2s ease;
+  }
+  .featured:hover .featured-link svg { transform: translateX(3px); }
+
+  .upcoming {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(32px, 4vw, 52px);
+    margin-top: clamp(64px, 9vw, 96px);
+    padding-top: clamp(36px, 5vw, 52px);
+    border-top: 1px solid var(--line);
+  }
+  .upcoming article { min-width: 0; }
+  .upcoming .thumb {
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--surface);
+  }
+  .upcoming .thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: .82;
+    filter: saturate(.75);
+  }
+  .upcoming h3 {
+    margin: 18px 0 0;
+    font-size: clamp(1.2rem, 1.8vw, 1.45rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -.02em;
+  }
+  .upcoming p {
+    margin: 10px 0 0;
+    max-width: 40ch;
+    color: var(--muted);
+    font-size: .94rem;
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+  .upcoming .eyebrow { margin: 16px 0 0; }
+  .upcoming .eyebrow span { text-transform: none; letter-spacing: .02em; }
+
+  .site-footer {
+    border-top: 1px solid var(--line);
+  }
+  .footer-inner {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 36px var(--pad-x) 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .footer-inner p {
+    margin: 0;
+    color: var(--muted);
+    font-size: .86rem;
+    line-height: 1.5;
+  }
+  .site-footer a {
+    color: var(--muted);
+    text-decoration: none;
+    transition: color .2s ease;
+  }
+  .site-footer a:hover { color: var(--text); }
+  .footer-links { display: flex; gap: 22px; font-size: .86rem; }
+
+  @media (max-width: 900px) {
+    .featured { grid-template-columns: 1fr; }
+    .featured-thumb { order: -1; }
+    .featured p { max-width: 54ch; }
+  }
+  @media (max-width: 760px) {
+    .header-inner { padding: 16px var(--pad-x); }
+    .nav { gap: 18px; }
+    .nav a { font-size: .86rem; }
+    .intro { padding-top: clamp(72px, 12vh, 112px); }
+    .upcoming { grid-template-columns: 1fr; }
+    .footer-inner { flex-direction: column; align-items: flex-start; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      transition-duration: .01ms !important;
+    }
+    .featured:hover .featured-thumb img { transform: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Saltar al contenido</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="./" aria-label="vibloner — inicio">
+      <img class="logo-dark" src="assets/brand/vibloner-logo-white.svg" alt="" width="988" height="341" />
+      <img class="logo-light" src="assets/brand/vibloner-logo-colors.svg" alt="" width="988" height="341" />
+    </a>
+    <nav class="nav" aria-label="Navegación principal">
+      <a href="#lives">Lives</a>
+      <a href="https://github.com/daurydicaprio/vibloner-lives">GitHub</a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar a tema claro">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"></path>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"></path>
+        </svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="intro" aria-labelledby="hero-title">
+    <h1 id="hero-title">Aprende <span class="accent">construyendo</span>.</h1>
+    <p>Vibecoding, diseño, servidores y contenido. Cada live, un paso a paso para que lo repitas en tu máquina.</p>
+    <a class="intro-link" href="#live-01">
+      Ver el primer live
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12h14M13 6l6 6-6 6"></path>
+      </svg>
+    </a>
+  </section>
+
+  <section class="lives" id="lives" aria-labelledby="lives-title">
+    <div class="section-head">
+      <h2 id="lives-title">Lives</h2>
+      <p>Un proyecto por sesión. El primero ya está listo; los próximos se van sumando.</p>
+    </div>
+
+    <a class="featured" id="live-01" href="decks/001-vps-wordpress/index.html" aria-label="Abrir el live 01: Crear tu propio hosting VPS">
+      <div class="featured-thumb">
+        <img src="assets/thumbs/001-vps-wordpress.png" alt="Miniatura del live 01: Crear tu propio hosting VPS en solo 15 minutos" width="1200" height="675" fetchpriority="high" />
+      </div>
+      <div class="featured-body">
+        <p class="eyebrow">01 · <span class="live">Disponible</span></p>
+        <h3>Crear tu propio hosting VPS</h3>
+        <p>En 15 minutos: dominio, DNS, llave SSH, firewall, VPS, usuario, CloudPanel, WordPress y correo aparte. Con precios reales y la cuenta a cinco años.</p>
+        <p class="featured-meta">VPS · WordPress · CloudPanel · Correo · Costos</p>
+        <span class="featured-link">
+          Abrir el live
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6"></path>
+          </svg>
+        </span>
+      </div>
+    </a>
+
+    <div class="upcoming">
+      <article>
+        <div class="thumb">
+          <img src="assets/thumbs/002-figma.png" alt="Portada del live 02: Diseño UX/UI con Figma" width="1200" height="675" loading="lazy" />
+        </div>
+        <h3>Diseño UX/UI con Figma</h3>
+        <p>De la idea al prototipo navegable: estructura, sistema y detalles que se sienten.</p>
+        <p class="eyebrow">02 · <span>Próximamente</span></p>
+      </article>
+
+      <article>
+        <div class="thumb">
+          <img src="assets/thumbs/003-vibecoding.png" alt="Portada del live 03: Vibecoding con IA" width="1200" height="675" loading="lazy" />
+        </div>
+        <h3>Vibecoding: crea con IA</h3>
+        <p>Prompts, código y criterio para construir más rápido sin perder el control.</p>
+        <p class="eyebrow">03 · <span>Próximamente</span></p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Aprende construyendo. Un live, un proyecto.</p>
+    <div class="footer-links">
+      <a href="https://github.com/daurydicaprio/vibloner-lives">GitHub</a>
+      <p>© 2026 vibloner</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var header = document.querySelector('.site-header');
+  if (!header) return;
+  function onScroll() {
+    header.classList.toggle('is-scrolled', window.scrollY > 8);
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+})();
+</script>
+<script>
+(function () {
+  var root = document.documentElement;
+  var key = 'vibloner-theme';
+  var button = document.getElementById('themeToggle');
+  var meta = document.getElementById('themeColor');
+  if (!button) return;
+  function update() {
+    var dark = root.dataset.theme === 'dark';
+    button.setAttribute('aria-label', dark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro');
+    if (meta) meta.setAttribute('content', dark ? '#0B0F11' : '#F4F7F8');
+  }
+  update();
+  button.addEventListener('click', function () {
+    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem(key, next); } catch (err) { /* almacenamiento no disponible */ }
+    update();
+  });
+})();
+</script>
+</body>
+</html>

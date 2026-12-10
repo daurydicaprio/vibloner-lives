@@ -1,0 +1,172 @@
+# Flujo del live
+
+Una presentación no empieza en la primera lámina: empieza en la conversación
+que define qué se va a transmitir y cómo se va a recorrer. Esta referencia es
+el contrato de arranque de la skill. Sin briefing no se escribe copy; sin mapa
+de flujo aprobado no se toca `deck.json`.
+
+---
+
+## 1. Briefing breve (5 preguntas)
+
+Se pregunta una vez, en un solo bloque, y se espera la respuesta. No se
+interroga por gusto: cada pregunta tapa un hueco que después se convierte en
+una lámina de relleno.
+
+1. **Promesa.** ¿Qué debe saber o poder hacer la persona al terminar? Una
+   frase, con un resultado observable.
+2. **Público.** ¿Quién es y qué sabe ya? Si es novato, cada término se explica
+   antes de usarlo.
+3. **Recorrido.** ¿Cómo se divide el live? Bloques, orden y minutos
+   aproximados. Qué se cuenta y qué se demuestra.
+4. **Prerrequisitos.** ¿Qué debe estar listo antes de empezar? Dominio,
+   cuenta, pago verificado, DNS, llave SSH, sistema operativo, versión.
+5. **Riesgos.** ¿Qué puede fallar, tardar o quedar fuera del vivo? Pagos,
+   propagación, instalación, puertos, correo.
+
+Si el autor ya contó el flujo, no se repiten las cinco: se resume lo entendido,
+se marcan los huecos y se pregunta solo lo que falta. El briefing completo no
+debe ocupar más de una pantalla.
+
+### Plantilla para preguntar
+
+> Cuéntame en 5–8 líneas: (1) qué quieres que la persona sepa o haga al final;
+> (2) cómo será el live, bloque por bloque, y qué se demuestra en vivo; (3) qué
+> debe estar listo antes de empezar; (4) qué puede fallar o tardar; (5) quién es
+> el público y qué fuentes tienes. Con eso te propongo el mapa de láminas y los
+> cambios antes de escribir el copy.
+
+### Lo que no se pregunta
+
+- Colores, tipografías o animaciones: los decide el sistema visual.
+- Cuántas láminas: sale del mapa de flujo.
+- Qué herramienta usar: sale de la investigación, no del gusto.
+
+---
+
+## 2. Mapa de flujo
+
+Antes de escribir una lámina se entrega una tabla como esta y se pide
+aprobación. Los números son un ejemplo de formato; el mapa real del 001 está en
+la sección 5.
+
+| Bloque | Pregunta del público | Láminas | Min | En vivo | Prerrequisito | Riesgo |
+|---|---|---|---|---|---|---|
+| Apertura | ¿De qué va esto? | 01–02 | 1,2 | No | — | Ninguno |
+| Decisión | ¿Me conviene? | 03–05 | 1,8 | No | — | Ninguno |
+| Conceptos | ¿Qué estoy comprando? | 06–09 | 2,3 | No | — | Ninguno |
+| Mercado | ¿Cuánto cuesta de verdad? | 10–15 | 3,6 | No | Precios fechados | Precio volátil |
+| Práctica | ¿Cómo se hace? | 16–23 | 4,4 | Sí | Dominio, DNS, llave, cuenta | Lockout, DNS, panel |
+| Cierre | ¿Qué me llevo? | 24–25 | 1,2 | No | Cifras cerradas | Ninguno |
+
+Reglas del mapa:
+
+- **Un bloque = una pregunta del público.** Si un bloque responde dos
+  preguntas, se parte.
+- **La práctica va en orden de dependencia, no de importancia.** Primero lo
+  que desbloquea lo siguiente.
+- **Lo que ya está listo no se hace en vivo.** Se dice «ya está listo» y se
+  muestra el resultado. El vivo solo hace lo que enseña algo.
+- **Cada paso en vivo tiene un plan B.** Si falla, se sigue con la lámina y se
+  explica qué se haría. El live no muere por un `apt`.
+- **Un paso que deja más de 90 s de espera muere.** Se prepara antes, se
+  acelera o se corta.
+- **La duración se suma.** La suma de bloques debe dar el minuto exacto del
+  live. Si sobra, se recorta; si falta, se añade un bloque con propósito.
+
+---
+
+## 3. El campo de batalla
+
+El bloque práctico es el que más se rompe. Se ordena por dependencias reales:
+
+1. **Identidad y acceso.** Dominio comprado, DNS con TTL bajo, llave SSH
+   creada y probada.
+2. **Borde.** Grupo de firewall del proveedor con solo los puertos necesarios:
+   SSH, 80, 443 y el del panel. El puerto de correo se pide aparte.
+3. **Máquina.** VPS creado con la llave SSH inyectada. Se anota IP, usuario y
+   sistema operativo.
+4. **Base del sistema.** Actualizar paquetes, verificar herramientas
+   (`nano`, `wget`, `curl`, `htop`), crear usuario con `sudo`.
+5. **Acceso endurecido.** Cambiar el puerto SSH, desactivar root y contraseña.
+   Antes de reiniciar: abrir el puerto nuevo en el firewall del proveedor y en
+   el del sistema. Probar desde **otra** sesión sin cerrar la actual.
+6. **Firewall interno.** UFW con el puerto SSH nuevo, 80, 443 y el del panel.
+   Se activa solo después de permitir el acceso.
+7. **Panel.** Instalar sobre sistema limpio y soportado, con el subdominio del
+   panel ya resolviendo a la IP. El DNS va **antes** del panel, no después.
+8. **Sitio.** Crear el sitio, emitir TLS, instalar WordPress y comprobar con el
+   dominio real.
+9. **Correo.** El VPS no trae correo listo. Se explica por qué el puerto 25
+   viene cerrado y por qué conviene un proveedor externo.
+
+Cada paso se convierte en una lámina solo si tiene una idea propia. Si dos
+pasos comparten la misma idea («el orden importa»), se agrupan.
+
+### Correcciones que el flujo debe incorporar
+
+- **El DNS no se conecta al panel.** El DNS apunta el nombre a la IP; el panel
+  usa ese nombre. El subdominio del panel se crea antes de instalar.
+- **El firewall del proveedor y UFW son capas distintas.** Abrir en una no
+  abre en la otra.
+- **Cambiar el puerto SSH no es un paso cosmético.** Si el puerto nuevo no está
+  abierto en las dos capas, la segunda sesión no entra.
+- **Un VPS sí puede tener correo; el problema es entregarlo.** Puerto 25
+  bloqueado, PTR, SPF, DKIM, DMARC y reputación. Se dice así, no «no tiene».
+- **CloudPanel no se instala sobre cualquier servidor.** Pide sistema limpio y
+  versión soportada; se verifica en su documentación vigente.
+
+---
+
+## 4. Del flujo a las láminas
+
+1. Escribe el mapa aprobado en `references/guion.md` (o en el `README.md` del
+   deck).
+2. Asigna a cada bloque sus láminas y su minutaje.
+3. Para cada lámina, define: idea única, titular, bajada, dato y fuente.
+4. Pasa cada paso técnico por `vibloner-verificacion` antes de escribir copy.
+5. Si un paso no cabe, se parte la lámina o se mueve al guion hablado. No se
+   aprieta el texto ni se baja la letra.
+6. Revisa que el orden de las teclas siga el orden del live.
+7. Aprobado el copy, se edita `deck.json`, se construye y se valida.
+
+---
+
+## 5. Ejemplo: live 001
+
+Flujo declarado por el autor, corregido y ordenado:
+
+| # | Bloque | Qué se hace | Láminas |
+|---|---|---|---|
+| 1 | Apertura | Promesa y tesis: el precio real. | 01–02 |
+| 2 | Ruta y reparto | Ocho etapas, qué se queda en el VPS y qué no. | 03–05 |
+| 3 | Conceptos | Dominio, DNS, hosting y qué compras. | 06–09 |
+| 4 | Mercado | Renovación, potencia, VPS, compartido y proveedores. | 10–15 |
+| 5 | Correo | El puerto 25 y por qué va aparte. | 16 |
+| 6 | Decisión de compra | Facturación por uso y veredicto. | 17–18 |
+| 7 | Práctica: acceso y borde | Llave SSH, firewall del proveedor, VPS (concepto en 12). | 19 + 21 |
+| 8 | Práctica: sistema | Actualizar, herramientas, usuario sudo, SSH y UFW. | 20 |
+| 9 | Práctica: panel y sitio | Subdominio, CloudPanel, DNS explicado, WordPress. | 22–23 |
+| 10 | Cierre | TCO a cinco años y lema. | 24–25 |
+
+**Desfase que hay que decir en vivo.** El orden de las láminas 19–21 no es el
+orden de ejecución: el firewall del proveedor se crea antes del VPS y UFW se
+activa después de probar el SSH nuevo. La lámina 21 es el mapa de puertos, no
+una instrucción de «haz esto ahora». El presentador lo aclara o se reordena el
+guion; la lámina no se fuerza a contar dos momentos distintos.
+
+Huecos que el mapa actual deja a la vista:
+
+- Falta una lámina de **prerrequisitos** («antes de tocar el servidor»):
+  dominio, DNS, llave y cuenta verificada. Puede vivir en la 17.
+- Falta el paso de **actualizar y verificar herramientas** antes del usuario
+  sudo. Puede ser una fila dentro de la 20, no una lámina nueva.
+- La **prueba desde otra sesión** es la idea central del endurecimiento SSH;
+  merece estar en el título o en la bajada de la 20.
+- El **subdominio del panel** debe aparecer antes de la instalación, no
+  después. La 22 debe decirlo.
+- La **conexión panel–DNS** se explica como «el DNS apunta; el panel usa el
+  nombre», no como una integración mágica.
+
+No se añaden láminas por añadir. Si el minutaje no alcanza, se recorta el
+mercado o se agrupan pasos; el bloque práctico no se comprime.

@@ -1,0 +1,1207 @@
+{
+  "$schema": "../../.opencode/skills/vibloner-presentaciones/references/deck.schema.json",
+  "slug": "001-vps-wordpress",
+  "number": "001",
+  "title": "Crear tu propio hosting VPS en 15 minutos — vibloner",
+  "shortTitle": "Crear tu propio hosting VPS",
+  "subtitle": "Dominio, DNS, llave SSH, VPS, firewall, CloudPanel, WordPress y el costo real frente al hosting compartido.",
+  "lang": "es-DO",
+  "theme": "dark",
+  "html": "index.html",
+  "meta": {
+    "author": "vibloner",
+    "series": "vibloner lives",
+    "status": "ready",
+    "version": "10.0.0",
+    "created": "2026-12-07",
+    "updated": "2026-12-10",
+    "audience": "Dueños de proyectos, alumnos y emprendedores. Español dominicano, tuteo.",
+    "promise": "15 minutos",
+    "description": "Cómo crear tu propio hosting VPS en 15 minutos: dominio, DNS, llave SSH, VPS, firewall, CloudPanel, WordPress y el costo real frente al hosting compartido, con el correo en un servicio aparte."
+  },
+  "slides": [
+    {
+      "key": "1",
+      "title": "Portada",
+      "type": "cover",
+      "duration": 30,
+      "objective": "Abrir con la promesa sola, en dos líneas grandes y sin texto pequeño.",
+      "source": "",
+      "copy": {
+        "line1": "Crear tu propio hosting VPS",
+        "line2": "en solo 15 minutos"
+      }
+    },
+    {
+      "key": "2",
+      "title": "El hosting barato no es tan barato",
+      "type": "statement",
+      "duration": 40,
+      "objective": "Instalar la idea central con tres precios anuales: el VPS de 2 GB cuesta menos que los compartidos de gama media.",
+      "source": "Renovación anual de SiteGround GrowBig, HostGator Baby, Hostinger Grow y Vultr 2 GB, diciembre de 2026. Hostinger Grow renueva a $16,99 con plazo de 48 meses; el precio regular es $18,99.",
+      "copy": {
+        "title": "El hosting barato no es tan barato",
+        "sub": "La promo dura un año; la renovación, cinco. De mayor a menor.",
+        "stats": [
+          {
+            "value": "$359,88",
+            "label": "SiteGround GrowBig",
+            "note": "$29,99 × 12"
+          },
+          {
+            "value": "$226,68",
+            "label": "HostGator Baby",
+            "note": "$18,89 × 12"
+          },
+          {
+            "value": "$203,88",
+            "label": "Hostinger Grow",
+            "note": "$16,99 × 12"
+          },
+          {
+            "value": "$144",
+            "label": "Vultr · 2 GB",
+            "note": "$12 × 12",
+            "tone": "vps",
+            "crown": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "3",
+      "title": "Ruta",
+      "type": "route",
+      "duration": 35,
+      "objective": "Mostrar el recorrido completo del live en ocho etapas compactas, con el correo como siguiente paso.",
+      "source": "Ruta de ocho etapas del live. Las etapas 1 a 7 se completan; el correo va aparte.",
+      "copy": {
+        "title": "La ruta completa",
+        "sub": "Dominio, DNS, llave, firewall, VPS, panel, WordPress y correo.",
+        "soonLabel": "próximamente",
+        "steps": [
+          {
+            "label": "Dominio",
+            "icon": "globe"
+          },
+          {
+            "label": "DNS",
+            "icon": "network"
+          },
+          {
+            "label": "Llave SSH",
+            "icon": "key-round"
+          },
+          {
+            "label": "Firewall",
+            "icon": "shield"
+          },
+          {
+            "label": "VPS / Servidor web",
+            "icon": "server"
+          },
+          {
+            "label": "Panel",
+            "icon": "layout-dashboard"
+          },
+          {
+            "label": "WordPress",
+            "icon": "wordpress"
+          },
+          {
+            "label": "Correo",
+            "icon": "mail",
+            "soon": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "4",
+      "title": "Divide y vencerás",
+      "type": "split",
+      "duration": 35,
+      "objective": "Separar responsabilidades: el VPS se queda con la web; DNS, correo y herramientas viven aparte.",
+      "source": "Arquitectura de servicios separados. Diciembre de 2026.",
+      "copy": {
+        "title": "Divide y vencerás",
+        "sub": "El VPS se queda con la web. El DNS, el correo y las herramientas viven aparte.",
+        "lanes": [
+          {
+            "role": "Servidor web",
+            "name": "VPS",
+            "text": "WordPress, archivos y base de datos.",
+            "icon": "server",
+            "tone": "accent"
+          },
+          {
+            "role": "DNS",
+            "name": "Aparte",
+            "text": "Cloudflare o tu registrador resuelven el dominio.",
+            "icon": "network"
+          },
+          {
+            "role": "Correo",
+            "name": "Aparte",
+            "text": "Un proveedor especializado cuida la reputación.",
+            "icon": "mail"
+          },
+          {
+            "role": "Herramientas",
+            "name": "Aparte",
+            "text": "Monitoreo, boletines, automatización y soporte.",
+            "icon": "layers"
+          }
+        ]
+      }
+    },
+    {
+      "key": "5",
+      "title": "No estoy en contra del compartido",
+      "type": "tradeoff",
+      "duration": 40,
+      "objective": "Cerrar con honestidad: cada servicio tiene su público; el VPS vale la pena si estás dispuesto a aprender.",
+      "source": "Comparación editorial de hosting compartido y VPS, diciembre de 2026.",
+      "copy": {
+        "title": "No estoy en contra del compartido",
+        "sub": "Cada servicio tiene su público. La comodidad se paga; aprender también rinde.",
+        "options": [
+          {
+            "tone": "shared",
+            "label": "Hosting compartido",
+            "head": "Cómodo pero caro",
+            "text": "Entras hoy y no administras nada. Esa comodidad se paga en la renovación."
+          },
+          {
+            "tone": "vps",
+            "label": "Hosting VPS",
+            "head": "Más trabajo, más control",
+            "text": "Tomas tiempo aprendiendo, pero te quedas con el control y con un costo más bajo."
+          }
+        ],
+        "decision": "Tú decides: por tu tiempo y por lo que quieras aprender."
+      }
+    },
+    {
+      "key": "6",
+      "title": "El dominio",
+      "type": "domain",
+      "duration": 30,
+      "objective": "Separar el nombre de la extensión y dejar claro que el dominio es la dirección, no la web.",
+      "source": "Anatomía de una URL y registro de dominios. Ejemplo ilustrativo: tusitioweb.com, diciembre de 2026.",
+      "copy": {
+        "title": "El dominio es tu dirección",
+        "sub": "Un nombre y una extensión. Eso es lo que compras.",
+        "name": "tusitioweb",
+        "ext": ".com",
+        "labels": [
+          {
+            "text": "Nombre"
+          },
+          {
+            "text": "Extensión"
+          }
+        ]
+      }
+    },
+    {
+      "key": "7",
+      "title": "El DNS",
+      "type": "dns",
+      "duration": 50,
+      "objective": "Mostrar una zona DNS real: el A que lleva al VPS, el CNAME del www y los registros del correo.",
+      "source": "Ejemplo de zona DNS en Cloudflare. Dominio e IP de documentación, diciembre de 2026.",
+      "copy": {
+        "title": "El DNS traduce el nombre",
+        "sub": "Una tabla convierte el nombre en la IP del servidor. El TTL decide cuánto tarda.",
+        "zone": "tusitioweb.com",
+        "ttl": "TTL 3600",
+        "rows": [
+          {
+            "type": "A",
+            "name": "@",
+            "value": "203.0.113.10",
+            "use": "Tu VPS",
+            "tone": "web"
+          },
+          {
+            "type": "CNAME",
+            "name": "www",
+            "value": "tusitioweb.com",
+            "use": "Mismo sitio",
+            "tone": "web"
+          },
+          {
+            "type": "MX",
+            "name": "@",
+            "value": "mail.tusitioweb.com · 10",
+            "use": "Correo",
+            "tone": "mail"
+          },
+          {
+            "type": "TXT",
+            "name": "@",
+            "value": "v=spf1 mx ~all",
+            "use": "SPF",
+            "tone": "mail"
+          },
+          {
+            "type": "TXT",
+            "name": "_dmarc",
+            "value": "v=DMARC1; p=quarantine",
+            "use": "DMARC",
+            "tone": "mail"
+          }
+        ],
+        "flow": {
+          "from": {
+            "label": "tusitioweb.com",
+            "note": "el nombre"
+          },
+          "via": {
+            "label": "DNS",
+            "note": "lo traduce"
+          },
+          "to": {
+            "label": "203.0.113.10",
+            "note": "la IP del VPS"
+          }
+        }
+      }
+    },
+    {
+      "key": "8",
+      "title": "El hosting",
+      "type": "hosting",
+      "duration": 30,
+      "objective": "Explicar que el hosting es el lugar donde viven los archivos, la base de datos y el correo.",
+      "source": "CloudPanel y estructura de un sitio WordPress. Ejemplo ilustrativo, diciembre de 2026.",
+      "copy": {
+        "title": "El hosting es la casa",
+        "sub": "El dominio es la dirección; el hosting, la casa. El correo va aparte.",
+        "home": "tusitioweb.com",
+        "items": [
+          {
+            "icon": "hard-drive",
+            "label": "Archivos",
+            "text": "La web y sus imágenes"
+          },
+          {
+            "icon": "database",
+            "label": "Base de datos",
+            "text": "Entradas, usuarios, ajustes"
+          },
+          {
+            "icon": "mail",
+            "label": "Correo",
+            "text": "No incluido en un VPS",
+            "detached": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "9",
+      "title": "Qué compras",
+      "type": "requirements",
+      "duration": 30,
+      "objective": "Separar la máquina del panel: CPU, RAM, disco, red e IP, con una ilustración que explica cada pieza.",
+      "source": "Precios de Vultr, DigitalOcean y Hetzner, diciembre de 2026.",
+      "copy": {
+        "title": "Compras una máquina",
+        "sub": "CPU, RAM, disco, red y una IP. La misma base en Vultr, DigitalOcean y Hetzner.",
+        "items": [
+          {
+            "icon": "cpu",
+            "label": "CPU",
+            "text": "Cuántos núcleos"
+          },
+          {
+            "icon": "memory-stick",
+            "label": "RAM",
+            "text": "Cuánta memoria"
+          },
+          {
+            "icon": "hard-drive",
+            "label": "Disco",
+            "text": "NVMe o SSD"
+          },
+          {
+            "icon": "network",
+            "label": "Red",
+            "text": "Tráfico incluido"
+          },
+          {
+            "icon": "map-pin",
+            "label": "IP",
+            "text": "Una dirección propia"
+          }
+        ]
+      }
+    },
+    {
+      "key": "0",
+      "title": "El VPS es diferente",
+      "type": "renewals",
+      "duration": 50,
+      "objective": "Comparar el precio mensual real de compartidos y VPS, de menor a mayor, y mostrar que el VPS no renueva.",
+      "source": "Renovación de compartidos y precio mensual de VPS, diciembre de 2026. Hetzner no tiene plan de 1 GB; su mínimo es 2 GB. Sin IVA.",
+      "copy": {
+        "title": "El VPS es diferente",
+        "sub": "Sin promo ni contrato: se paga por mes. De menor a mayor.",
+        "groups": [
+          {
+            "name": "Vultr",
+            "tone": "vultr",
+            "kind": "vps",
+            "plans": [
+              {
+                "name": "1 GB",
+                "price": "$6,00"
+              }
+            ]
+          },
+          {
+            "name": "DigitalOcean",
+            "tone": "do",
+            "kind": "vps",
+            "plans": [
+              {
+                "name": "1 GB",
+                "price": "$6,00"
+              }
+            ]
+          },
+          {
+            "name": "DreamHost",
+            "tone": "dreamhost",
+            "plans": [
+              {
+                "name": "Crecimiento",
+                "price": "$8,99"
+              }
+            ]
+          },
+          {
+            "name": "Vultr",
+            "tone": "vultr",
+            "kind": "vps",
+            "plans": [
+              {
+                "name": "2 GB",
+                "price": "$12,00"
+              }
+            ]
+          },
+          {
+            "name": "DigitalOcean",
+            "tone": "do",
+            "kind": "vps",
+            "plans": [
+              {
+                "name": "2 GB",
+                "price": "$12,00"
+              }
+            ]
+          },
+          {
+            "name": "Hostinger",
+            "tone": "hostinger",
+            "plans": [
+              {
+                "name": "Grow",
+                "price": "$16,99"
+              }
+            ]
+          },
+          {
+            "name": "GoDaddy",
+            "tone": "godaddy",
+            "plans": [
+              {
+                "name": "Básico",
+                "price": "~$16,99"
+              }
+            ]
+          },
+          {
+            "name": "Bluehost",
+            "tone": "bluehost",
+            "plans": [
+              {
+                "name": "Business",
+                "price": "$18,29"
+              }
+            ]
+          },
+          {
+            "name": "HostGator",
+            "tone": "hostgator",
+            "plans": [
+              {
+                "name": "Baby",
+                "price": "$18,89"
+              }
+            ]
+          },
+          {
+            "name": "Hetzner",
+            "tone": "hetzner",
+            "kind": "vps",
+            "plans": [
+              {
+                "name": "2 GB · mínimo",
+                "price": "~$19,50"
+              }
+            ]
+          },
+          {
+            "name": "SiteGround",
+            "tone": "siteground",
+            "plans": [
+              {
+                "name": "GrowBig",
+                "price": "$29,99"
+              }
+            ]
+          }
+        ]
+      },
+      "sub": "No renueva ni da promo: se paga por mes, sin contrato. Compartidos y VPS, de menor a mayor."
+    },
+    {
+      "key": "q",
+      "type": "power",
+      "title": "El VPS no solo es más económico",
+      "objective": "Mostrar que el precio no lo dice todo: un VPS de $12 rinde más que compartidos intermedios que cuestan igual o más.",
+      "source": "Estimación editorial de rendimiento relativo, diciembre de 2026. VPS de $12 = 100 %. No es un benchmark.",
+      "duration": 35,
+      "copy": {
+        "title": "El VPS no solo es más económico",
+        "sub": "Un VPS de $12 rinde más que compartidos que prometen más núcleos.",
+        "note": "En un solo hilo, el VPS es hasta 3 veces más rápido.",
+        "rows": [
+          {
+            "name": "Vultr",
+            "plan": "High Frequency",
+            "tone": "vultr",
+            "from": 100,
+            "to": 100,
+            "center": "referencia"
+          },
+          {
+            "name": "DigitalOcean",
+            "plan": "Premium",
+            "tone": "do",
+            "from": 85,
+            "to": 95
+          },
+          {
+            "name": "SiteGround",
+            "plan": "GrowBig · GoGeek",
+            "tone": "siteground",
+            "from": 45,
+            "to": 60
+          },
+          {
+            "name": "Hostinger",
+            "plan": "Business",
+            "tone": "hostinger",
+            "from": 35,
+            "to": 50
+          },
+          {
+            "name": "HostGator",
+            "plan": "Baby · Business",
+            "tone": "hostgator",
+            "from": 20,
+            "to": 30
+          }
+        ]
+      }
+    },
+    {
+      "key": "w",
+      "title": "Qué es un VPS",
+      "type": "vps",
+      "duration": 30,
+      "objective": "Entender que un VPS es una máquina propia, con IP y root.",
+      "source": "Vultr vhf-1c-2gb, diciembre de 2026. La IP 203.0.113.10 es de documentación.",
+      "copy": {
+        "title": "Una computadora que no duerme",
+        "sub": "Una máquina solo para ti, con IP propia y acceso root.",
+        "ip": "203.0.113.10",
+        "specs": [
+          {
+            "icon": "cpu",
+            "value": "1",
+            "unit": "vCPU",
+            "label": "Procesador"
+          },
+          {
+            "icon": "memory-stick",
+            "value": "2",
+            "unit": "GB",
+            "label": "Memoria"
+          },
+          {
+            "icon": "hard-drive",
+            "value": "64",
+            "unit": "GB NVMe",
+            "label": "Disco"
+          },
+          {
+            "icon": "network",
+            "value": "2",
+            "unit": "TB",
+            "label": "Red"
+          }
+        ]
+      }
+    },
+    {
+      "key": "e",
+      "title": "Compartido o VPS",
+      "type": "shared",
+      "duration": 35,
+      "objective": "Mostrar con dos tarjetas la diferencia entre compartir una cuota y tener la máquina.",
+      "source": "",
+      "copy": {
+        "title": "Compartido o VPS",
+        "sub": "La misma web, distinto dueño de los recursos.",
+        "shared": {
+          "name": "Compartido",
+          "line": "Muchos sitios, una cuota.",
+          "points": [
+            "Recursos compartidos",
+            "Otro sitio te puede frenar"
+          ]
+        },
+        "vps": {
+          "name": "VPS",
+          "line": "Tu máquina, tus recursos.",
+          "points": [
+            "Recursos reservados",
+            "Tú decides qué corre"
+          ]
+        }
+      }
+    },
+    {
+      "key": "r",
+      "title": "Tres VPS",
+      "type": "providers",
+      "duration": 40,
+      "objective": "Comparar el mismo plan de 2 GB en Vultr, DigitalOcean y Hetzner, con Vultr como recomendación.",
+      "source": "Precios sin IVA, diciembre de 2026. Hetzner en euros (€1 ≈ $1,08). Planes de 2 GB en EE. UU.",
+      "copy": {
+        "title": "Tres puertas, la misma casa",
+        "sub": "Dos gigas de RAM, tres facturas.",
+        "providers": [
+          {
+            "name": "Vultr",
+            "tone": "vultr",
+            "logo": "vultr-logo-color.svg",
+            "tag": "recomendado",
+            "price": "$12",
+            "note": "/mes",
+            "specs": "1 vCPU · 2 GB · 64 GB NVMe",
+            "next": "4 GB · $24",
+            "crown": true
+          },
+          {
+            "name": "DigitalOcean",
+            "tone": "do",
+            "logo": "digitalocean-logo.svg",
+            "tag": "empate en precio",
+            "price": "$12",
+            "note": "/mes",
+            "specs": "1 vCPU · 2 GB · 50 GB SSD",
+            "next": "4 GB · $24"
+          },
+          {
+            "name": "Hetzner",
+            "tone": "hetzner",
+            "logo": "hetzner-mark.svg",
+            "tag": "más vCPU",
+            "price": "€17,99",
+            "note": "~$19,50",
+            "specs": "2 vCPU · 2 GB · 40 GB SSD",
+            "next": "4 GB · €32,49"
+          }
+        ]
+      }
+    },
+    {
+      "key": "y",
+      "title": "Más cerca, menos espera",
+      "type": "coverage",
+      "duration": 25,
+      "objective": "Elegir región por cercanía y latencia medida, con las regiones clave sobre el mapa.",
+      "source": "Regiones de Vultr, DigitalOcean y Hetzner, diciembre de 2026. La región más cercana no siempre es la más rápida.",
+      "copy": {
+        "title": "Más cerca, menos espera",
+        "sub": "Vultr tiene región en América Latina; DigitalOcean y Hetzner, no.",
+        "home": {
+          "name": "Santo Domingo",
+          "lon": -69.93,
+          "lat": 18.47
+        },
+        "lead": "El Caribe se mide desde Miami o Ciudad de México.",
+        "projection": {
+          "xScale": 2.74223,
+          "xOffset": 451.757,
+          "yScale": -3.16025,
+          "yOffset": 338.81
+        },
+        "points": [
+          {
+            "name": "Santo Domingo",
+            "lon": -69.93,
+            "lat": 18.47,
+            "tone": "home",
+            "label": "Santo Domingo",
+            "labelOffset": [
+              14,
+              5
+            ],
+            "anchor": "start"
+          },
+          {
+            "name": "Miami",
+            "lon": -80.19,
+            "lat": 25.76,
+            "tone": "vultr",
+            "label": "Miami",
+            "labelOffset": [
+              -12,
+              -13
+            ],
+            "anchor": "end"
+          },
+          {
+            "name": "Ciudad de México",
+            "lon": -99.13,
+            "lat": 19.43,
+            "tone": "vultr",
+            "label": "Ciudad de México",
+            "labelOffset": [
+              -12,
+              17
+            ],
+            "anchor": "end"
+          },
+          {
+            "name": "São Paulo",
+            "lon": -46.63,
+            "lat": -23.55,
+            "tone": "vultr"
+          },
+          {
+            "name": "Santiago",
+            "lon": -70.67,
+            "lat": -33.45,
+            "tone": "vultr"
+          },
+          {
+            "name": "Madrid",
+            "lon": -3.7,
+            "lat": 40.42,
+            "tone": "vultr"
+          },
+          {
+            "name": "Ámsterdam",
+            "lon": 4.9,
+            "lat": 52.37,
+            "tone": "vultr"
+          },
+          {
+            "name": "Tokio",
+            "lon": 139.69,
+            "lat": 35.68,
+            "tone": "vultr"
+          },
+          {
+            "name": "Sídney",
+            "lon": 151.21,
+            "lat": -33.87,
+            "tone": "vultr"
+          },
+          {
+            "name": "Nueva York",
+            "lon": -74.01,
+            "lat": 40.71,
+            "tone": "do"
+          },
+          {
+            "name": "Toronto",
+            "lon": -79.38,
+            "lat": 43.65,
+            "tone": "do"
+          },
+          {
+            "name": "San Francisco",
+            "lon": -122.42,
+            "lat": 37.77,
+            "tone": "do"
+          },
+          {
+            "name": "Ámsterdam",
+            "lon": 4.9,
+            "lat": 52.37,
+            "tone": "do",
+            "offset": [
+              10,
+              0
+            ]
+          },
+          {
+            "name": "Ashburn",
+            "lon": -77.49,
+            "lat": 39.04,
+            "tone": "hetzner"
+          },
+          {
+            "name": "Hillsboro",
+            "lon": -122.99,
+            "lat": 45.52,
+            "tone": "hetzner"
+          }
+        ],
+        "arcs": [
+          "Miami",
+          "Ciudad de México"
+        ],
+        "latam": [
+          {
+            "name": "Vultr",
+            "tone": "vultr",
+            "regions": 3,
+            "note": "México · São Paulo · Santiago"
+          },
+          {
+            "name": "DigitalOcean",
+            "tone": "do",
+            "regions": 0,
+            "note": "Sin región en América Latina"
+          },
+          {
+            "name": "Hetzner",
+            "tone": "hetzner",
+            "regions": 0,
+            "note": "Sin región en América Latina"
+          }
+        ],
+        "note": "La latencia se mide, no se promete: haz ping y prueba el nodo antes de comprar."
+      }
+    },
+    {
+      "key": "u",
+      "title": "¿Y el puerto para correos electrónicos?",
+      "type": "mailgate",
+      "duration": 30,
+      "objective": "Explicar qué es el puerto 25, por qué viene cerrado y qué pide el proveedor para abrirlo.",
+      "source": "Documentación de Vultr sobre SMTP y puerto 25, diciembre de 2026. Requisitos habituales: caso de uso, SPF/DKIM/DMARC y volumen.",
+      "copy": {
+        "title": "¿Y el puerto para correos electrónicos?",
+        "sub": "Cerrado contra el spam. Se abre con caso de uso, autenticación y volumen.",
+        "port": "25",
+        "state": "Bloqueado por defecto",
+        "steps": [
+          {
+            "icon": "inbox",
+            "label": "Ticket",
+            "text": "Qué envías, desde qué dominio y para qué."
+          },
+          {
+            "icon": "shield-check",
+            "label": "Autentica",
+            "text": "SPF, DKIM y DMARC antes de pedir la apertura."
+          },
+          {
+            "icon": "activity",
+            "label": "Volumen",
+            "text": "Cuántos correos al mes y a quién; no siempre lo abren."
+          }
+        ],
+        "okTitle": "Si te lo aprueban",
+        "okText": "Se abre para tu caso, no para enviar sin límite."
+      }
+    },
+    {
+      "key": "i",
+      "title": "Facturación",
+      "type": "ladder",
+      "duration": 35,
+      "objective": "Mostrar la escalera de precios de Vultr y el costo real de la flexibilidad.",
+      "source": "Precios de Vultr, diciembre de 2026, sin IVA. Planes Shared CPU High Frequency.",
+      "copy": {
+        "title": "Pagas por lo que usas",
+        "sub": "Sin contrato largo. Escalas cuando lo necesitas.",
+        "rows": [
+          {
+            "tag": "Entrada",
+            "price": "$6",
+            "spec": "1 vCPU · 1 GB · 32 GB NVMe",
+            "width": 12.5
+          },
+          {
+            "tag": "El punto dulce",
+            "price": "$12",
+            "spec": "1 vCPU · 2 GB · 64 GB NVMe",
+            "width": 25,
+            "hero": true
+          },
+          {
+            "tag": "Producción",
+            "price": "$24",
+            "spec": "2 vCPU · 4 GB · 128 GB NVMe",
+            "width": 50
+          },
+          {
+            "tag": "Crecimiento",
+            "price": "$48",
+            "spec": "3 vCPU · 8 GB · 256 GB NVMe",
+            "width": 100
+          }
+        ]
+      }
+    },
+    {
+      "key": "o",
+      "title": "Veredicto",
+      "type": "verdict",
+      "duration": 35,
+      "objective": "Cerrar la comparación: el VPS gana en control y costo predecible; el compartido, en simplicidad.",
+      "source": "Renovaciones y precios mensuales de las láminas anteriores, diciembre de 2026.",
+      "copy": {
+        "title": "La decisión no es de marca",
+        "sub": "Es de control, tiempo y costo real.",
+        "columns": [
+          {
+            "name": "VPS",
+            "tag": "control",
+            "tone": "accent",
+            "points": [
+              "Recursos solo para ti",
+              "Costo predecible",
+              "Root y control total",
+              {
+                "text": "Sin correo incluido",
+                "tone": "warn",
+                "icon": "mail"
+              }
+            ]
+          },
+          {
+            "name": "Compartido",
+            "tag": "simplicidad",
+            "tone": "plain",
+            "points": [
+              "Entrada barata",
+              "Todo gestionado",
+              "Recursos compartidos",
+              "Renovación más alta"
+            ]
+          }
+        ],
+        "decision": "VPS para control. Compartido para simplicidad.",
+        "mail": {
+          "title": "El correo va aparte",
+          "text": "Un VPS no incluye correo. Montarlo ahí no es recomendable: la reputación de la IP y la entregabilidad se cuidan mejor en un servicio especializado."
+        }
+      }
+    },
+    {
+      "key": "p",
+      "title": "Llave SSH",
+      "type": "ssh",
+      "duration": 40,
+      "objective": "Entender el par de llaves y por qué la privada no se comparte.",
+      "source": "OpenSSH. Comando de ejemplo para generar un par de llaves ed25519.",
+      "copy": {
+        "title": "Una llave, no una contraseña",
+        "sub": "El dominio ya está listo. La privada se queda contigo; la pública viaja.",
+        "command": "ssh-keygen -t ed25519 -C \"tu@correo\"",
+        "private": {
+          "label": "Privada",
+          "text": "Se queda en tu máquina"
+        },
+        "public": {
+          "label": "Pública",
+          "text": "Viaja al servidor"
+        },
+        "points": [
+          "Genera el par",
+          "Copia la pública",
+          "Nunca compartas la privada"
+        ]
+      }
+    },
+    {
+      "key": "z",
+      "title": "Firewall",
+      "type": "firewall",
+      "duration": 35,
+      "objective": "Mostrar las dos capas del firewall y los puertos que se abren antes de exponer el VPS.",
+      "source": "Puertos 2026 (SSH), 80, 443 y 8443; el 25 se pide aparte. El firewall del proveedor y UFW son capas distintas. Diciembre de 2026.",
+      "copy": {
+        "title": "Abre solo lo que usas",
+        "sub": "Dos capas: proveedor y servidor. El 25 se pide aparte.",
+        "ports": [
+          {
+            "port": "2026",
+            "label": "SSH",
+            "state": "solo tu IP",
+            "tone": "limit"
+          },
+          {
+            "port": "80",
+            "label": "HTTP",
+            "state": "abierto",
+            "tone": "open"
+          },
+          {
+            "port": "443",
+            "label": "HTTPS",
+            "state": "abierto",
+            "tone": "open"
+          },
+          {
+            "port": "8443",
+            "label": "CloudPanel",
+            "state": "solo tu IP",
+            "tone": "limit"
+          },
+          {
+            "port": "25",
+            "label": "Correo",
+            "state": "cerrado",
+            "tone": "closed"
+          }
+        ]
+      }
+    },
+    {
+      "key": "x",
+      "title": "Usuario y SSH",
+      "type": "sshuser",
+      "duration": 40,
+      "objective": "Actualizar el sistema, crear el usuario con sudo, cambiar el puerto SSH y probar desde otra sesión sin cerrar la actual.",
+      "source": "OpenSSH y guía de endurecimiento de Ubuntu. Puerto 2026; `sshd -t` antes de reiniciar. Diciembre de 2026.",
+      "copy": {
+        "title": "Entra como tú y prueba el acceso",
+        "sub": "Usuario con sudo, puerto nuevo y prueba desde otra sesión.",
+        "steps": [
+          {
+            "num": "01",
+            "icon": "refresh-cw",
+            "label": "Actualiza el sistema",
+            "code": "apt update && apt upgrade -y"
+          },
+          {
+            "num": "02",
+            "icon": "users",
+            "label": "Crea tu usuario",
+            "code": "adduser vibloner"
+          },
+          {
+            "num": "03",
+            "icon": "shield-check",
+            "label": "Dale sudo",
+            "code": "usermod -aG sudo vibloner"
+          },
+          {
+            "num": "04",
+            "icon": "key-round",
+            "label": "Copia tu llave",
+            "code": "ssh-copy-id vibloner@MY-IP-SERVER"
+          }
+        ],
+        "config": {
+          "file": "/etc/ssh/sshd_config.d/99-hardening.conf",
+          "defaultPort": "22",
+          "port": "2026",
+          "lines": [
+            "Port 2026",
+            "PermitRootLogin no",
+            "PasswordAuthentication no",
+            "PubkeyAuthentication yes"
+          ]
+        },
+        "checks": [
+          "nano · wget · curl · htop",
+          "Usuario con sudo",
+          "Puerto 2026",
+          "Solo llave"
+        ],
+        "test": "ssh -p 2026 vibloner@MY-IP-SERVER"
+      }
+    },
+    {
+      "key": "c",
+      "title": "CloudPanel",
+      "type": "cloudpanel",
+      "duration": 40,
+      "objective": "Presentar CloudPanel como la pieza que convierte el VPS en hosting y mostrar la instalación con el subdominio ya resuelto.",
+      "source": "CloudPanel v2: requisitos e instalación. Subdominio del panel con registro A antes de instalar. Ubuntu 22.04/24.04 y Debian 12/13. Diciembre de 2026.",
+      "copy": {
+        "title": "El panel que lo convierte en hosting",
+        "sub": "El subdominio del panel resuelve primero. CloudPanel se instala como root.",
+        "requirements": [
+          {
+            "value": "1",
+            "unit": "core",
+            "label": "mínimo"
+          },
+          {
+            "value": "2",
+            "unit": "GB",
+            "label": "de RAM"
+          },
+          {
+            "value": "10",
+            "unit": "GB",
+            "label": "de disco"
+          }
+        ],
+        "os": "Ubuntu 24.04",
+        "osNote": "También 22.04 · Debian 12/13",
+        "command": [
+          "curl -sS https://installer.cloudpanel.io/ce/v2/install.sh \\",
+          "  -o install.sh",
+          "# Copia el SHA-256 de la documentación",
+          "sudo DB_ENGINE=MYSQL_8.4 bash install.sh"
+        ],
+        "panel": {
+          "url": "https://panel.tusitioweb.com:8443",
+          "brand": "CloudPanel",
+          "stats": [
+            "Sitio",
+            "Base de datos",
+            "Certificado"
+          ],
+          "site": "tusitioweb.com",
+          "siteState": "SSL activo"
+        },
+        "ports": "80 · 443 · 8443",
+        "site": "tusitioweb.com"
+      }
+    },
+    {
+      "key": "v",
+      "title": "WordPress mueve un tercio de la web",
+      "type": "wordpress",
+      "duration": 40,
+      "objective": "Mostrar el peso real de WordPress y explicar por qué se recomienda como base del sitio, con una composición que respire.",
+      "source": "W3Techs, uso de WordPress, 9 de diciembre de 2026: 38,2 % de todos los sitios web y 57,4 % de los sitios con gestor conocido.",
+      "copy": {
+        "title": "WordPress mueve un tercio de la web",
+        "sub": "38,2 % de los sitios web lo usa: hay temas, plugins y ayuda para casi todo.",
+        "site": "tusitioweb.com",
+        "usage": 38.2,
+        "usageLabel": "de todos los sitios web",
+        "cmsShare": 57.4,
+        "cmsLabel": "de los sitios con gestor conocido",
+        "reasons": [
+          "El gestor más usado: hay temas, plugins y tutoriales para casi todo.",
+          "CloudPanel crea el sitio, la base de datos y el SSL en un clic.",
+          "La comunidad responde: es fácil encontrar ayuda y mantenerlo."
+        ],
+        "stack": "PHP 8.3 · MySQL 8.4"
+      }
+    },
+    {
+      "key": "n",
+      "title": "Hosting VPS es más económico a largo plazo",
+      "type": "costs",
+      "duration": 40,
+      "objective": "Comparar el costo a 60 meses de tres VPS y cuatro compartidos de gama media, con la renovación como base.",
+      "source": "Renovaciones y precios de diciembre de 2026; 60 meses = renovación × 60. Sin IVA. Hostinger Grow: $16,99 a 48 meses (regular $18,99).",
+      "copy": {
+        "title": "Hosting VPS es más económico a largo plazo",
+        "sub": "Cinco años de renovación. SiteGround: $1.799,40; un VPS de 2 GB, desde $720.",
+        "rows": [
+          {
+            "name": "Vultr",
+            "plan": "2 GB",
+            "tone": "vultr",
+            "logo": "vultr-logo-color.svg",
+            "monthly": 12,
+            "promo": null,
+            "renewal": 12,
+            "total60": 720
+          },
+          {
+            "name": "DigitalOcean",
+            "plan": "2 GB",
+            "tone": "do",
+            "logo": "digitalocean-logo.svg",
+            "monthly": 12,
+            "promo": null,
+            "renewal": 12,
+            "total60": 720
+          },
+          {
+            "name": "Hetzner",
+            "plan": "2 GB",
+            "tone": "hetzner",
+            "logo": "hetzner-mark.svg",
+            "monthly": 19.5,
+            "promo": null,
+            "renewal": 19.5,
+            "total60": 1170
+          },
+          {
+            "name": "Bluehost",
+            "plan": "Business",
+            "tone": "bluehost",
+            "monthly": 18.29,
+            "promo": 7.99,
+            "renewal": 18.29,
+            "total60": 1097.4
+          },
+          {
+            "name": "HostGator",
+            "plan": "Baby",
+            "tone": "hostgator",
+            "monthly": 18.89,
+            "promo": null,
+            "renewal": 18.89,
+            "total60": 1133.4
+          },
+          {
+            "name": "Hostinger",
+            "plan": "Grow",
+            "tone": "hostinger",
+            "monthly": 16.99,
+            "promo": 2.79,
+            "renewal": 16.99,
+            "total60": 1019.4
+          },
+          {
+            "name": "SiteGround",
+            "plan": "GrowBig",
+            "tone": "siteground",
+            "monthly": 29.99,
+            "promo": 4.99,
+            "renewal": 29.99,
+            "total60": 1799.4
+          }
+        ]
+      }
+    },
+    {
+      "key": "k",
+      "title": "Cierre",
+      "type": "closing",
+      "duration": 30,
+      "objective": "Cerrar con la marca y el lema, sin nota pequeña.",
+      "source": "",
+      "copy": {
+        "line": "Aprende",
+        "accent": "construyendo"
+      }
+    }
+  ]
+}

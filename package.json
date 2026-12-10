@@ -1,0 +1,19 @@
+{
+  "name": "vibloner-lives",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Índice y decks de vibloner. HTML estático generado desde deck.json, sin dependencias.",
+  "license": "UNLICENSED",
+  "author": "vibloner",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "deck:build": "node .opencode/skills/vibloner-presentaciones/scripts/build-deck.mjs",
+    "deck:build:all": "node .opencode/skills/vibloner-presentaciones/scripts/build-deck.mjs --all",
+    "deck:check": "node .opencode/skills/vibloner-presentaciones/scripts/check-deck.mjs",
+    "title:audit": "node .opencode/skills/vibloner-presentaciones/scripts/title-audit.mjs",
+    "legibility:audit": "node .opencode/skills/vibloner-presentaciones/scripts/legibility-audit.mjs"
+  }
+}

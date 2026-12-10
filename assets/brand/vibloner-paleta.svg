@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" fill="none" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <rect width="1200" height="760" fill="#0B0F11"/>
+  <image href="vibloner-logo-white.svg" x="64" y="48" width="220" height="76"/>
+  <text x="64" y="180" fill="#F2F6F7" font-size="40" font-weight="800" letter-spacing="-0.04em">Paleta de marca</text>
+  <text x="64" y="216" fill="#93A0A5" font-size="18">Derivada de los SVG de vibloner. El cian es el único acento.</text>
+
+  <rect x="64" y="270" width="512" height="420" rx="24" fill="#141B1E" stroke="#243034"/>
+  <text x="92" y="314" fill="#F2F6F7" font-size="20" font-weight="700">Oscuro</text>
+
+  <g>
+    <rect x="92" y="342" width="200" height="48" rx="12" fill="#0B0F11" stroke="rgba(255,255,255,.14)"/>
+    <text x="92" y="406" fill="#93A0A5" font-size="12" font-weight="600">bg</text>
+    <text x="92" y="422" fill="#F2F6F7" font-size="12" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">#0B0F11</text>
+
+    <rect x="328" y="342" width="200" height="48" rx="12" fill="#101619" stroke="rgba(255,255,255,.14)"/>
+    <text x="328" y="406" fill="#93A0A5" font-size="12" font-weight="600">hero</text>
+    <text x="328" y="422" fill="#F2F6F7" font-size="12" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">#101619</text>
+
+    <rect x="92" y="422" width="200" height="48" rx="12" fill="#141B1E" stroke="rgba(255,255,255,.14)"/>
+    <text x="92" y="486" fill="#93A0A5" font-size="12" font-weight="600">surface</text>
+    <text x="92" y="502" fill="#F2F6F7" font-size="12" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">#141B1E</text>
+
+    <rect x="328" y="422" width="200" height="48" rx="12" fill="#F2F6F7" stroke="rgba(255,255,255,.14)"/>
+    <text x="328" y="486" fill="#93A0A5" font-size="12" font-weight="600">text</text>
+    <text x="328" y="502" fill="#F2F6F7" font-size="12" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">#F2F6F7</text>
+
+    <rect x="92" y="502" width="200" height="48" rx="12" fill="#93A0A5" stroke="rgba(255,255,255,.14)"/>
+    <text x="92" y="566" fill="#93A0A5" font-size="12" font-weight="600">muted</text>
+    <text x="92" y="582" fill="#F2F6F7" font-size="12" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">#93A0A5</text>
+
+    <rect x="328" y="502" width="200" height="48" rx="12" fill="#243034" stroke="rgba(255,255,255,.14)"/>
+    <text x="328" y="566" fill="#93A0A5" font-size="12" font-weight="600">line</text>
+    <text x="328" y="582" fill="#F2F6F7" font-size="12" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">#243034</text>
+
+    <rect x="92" y="582" width="200" height="48" rx="12" fill="#69DFF9"/>
+    <text x="92" y="646" fill="#93A0A5" font-size="12" font-weight="600">accent</text>
+    <text x="92" y="662" fill="#F2F6F7" font-size="12" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">#69DFF9</text>
+
+    <rect x="328" y="582" width="200" height="48" rx="12" fill="#062A33" stroke="rgba(255,255,255,.14)"/>
+    <text x="328" y="646" fill="#93A0A5" font-size="12" font-weight="600">accent-ink</text>
+    <text x="328" y="662" fill="#F2F6F7" font-size="12" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">#062A33</text>
+  </g>
+
+  <rect x="624" y="270" width="512" height="420" rx="24" fill="#F4F7F8" stroke="#D7E2E5"/>
+  <text x="652" y="314" fill="#0B1416" font-size="20" font-weight="700">Claro</text>
+
+  <g>
+    <rect x="652" y="342" width="200" height="48" rx="12" fill="#F4F7F8" stroke="rgba(0,0,0,.14)"/>
+    <text x="652" y="406" fill="#5C6B70" font-size="12" font-weight="600">bg</text>
+    <text x="652" y="422" fill="#0B1416" font-size="12" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">#F4F7F8</text>
+
+    <rect x="888" y="342" width="200" height="48" rx="12" fill="#EAF2F4" stroke="rgba(0,0,0,.14)"/>
+    <text x="888" y="406" fill="#5C6B70" font-size="12" font-weight="600">hero</text>
+    <text x="888" y="422" fill="#0B1416" font-size="12" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">#EAF2F4</text>
+
+    <rect x="652" y="422" width="200" height="48" rx="12" fill="#FFFFFF" stroke="rgba(0,0,0,.14)"/>
+    <text x="652" y="486" fill="#5C6B70" font-size="12" font-weight="600">surface</text>
+    <text x="652" y="502" fill="#0B1416" font-size="12" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">#FFFFFF</text>
+
+    <rect x="888" y="422" width="200" height="48" rx="12" fill="#0B1416"/>
+    <text x="888" y="486" fill="#5C6B70" font-size="12" font-weight="600">text</text>
+    <text x="888" y="502" fill="#0B1416" font-size="12" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">#0B1416</text>
+
+    <rect x="652" y="502" width="200" height="48" rx="12" fill="#5C6B70"/>
+    <text x="652" y="566" fill="#5C6B70" font-size="12" font-weight="600">muted</text>
+    <text x="652" y="582" fill="#0B1416" font-size="12" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">#5C6B70</text>
+
+    <rect x="888" y="502" width="200" height="48" rx="12" fill="#D7E2E5" stroke="rgba(0,0,0,.14)"/>
+    <text x="888" y="566" fill="#5C6B70" font-size="12" font-weight="600">line</text>
+    <text x="888" y="582" fill="#0B1416" font-size="12" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">#D7E2E5</text>
+
+    <rect x="652" y="582" width="200" height="48" rx="12" fill="#087A93"/>
+    <text x="652" y="646" fill="#5C6B70" font-size="12" font-weight="600">accent</text>
+    <text x="652" y="662" fill="#0B1416" font-size="12" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">#087A93</text>
+
+    <rect x="888" y="582" width="200" height="48" rx="12" fill="#FFFFFF" stroke="rgba(0,0,0,.14)"/>
+    <text x="888" y="646" fill="#5C6B70" font-size="12" font-weight="600">accent-ink</text>
+    <text x="888" y="662" fill="#0B1416" font-size="12" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">#FFFFFF</text>
+  </g>
+
+  <text x="64" y="732" fill="#93A0A5" font-size="13">vibloner · guía de color para el índice y los lives</text>
+</svg>

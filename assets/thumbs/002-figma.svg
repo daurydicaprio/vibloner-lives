@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" fill="none" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1040 80) rotate(125) scale(620 520)">
+      <stop stop-color="#69DFF9" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#69DFF9" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" stroke="#F2F6F7" stroke-opacity=".045"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="#0B0F11"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <rect width="1200" height="675" fill="url(#glow)"/>
+
+
+  <text x="64" y="340" fill="#F2F6F7" font-size="72" font-weight="800" letter-spacing="-.05em">Diseño</text>
+  <text x="64" y="414" fill="#F2F6F7" font-size="72" font-weight="800" letter-spacing="-.05em">UX/UI</text>
+  <text x="64" y="466" fill="#93A0A5" font-size="24">Figma · prototipos · sistema</text>
+
+  <g>
+    <rect x="700" y="120" width="420" height="360" rx="18" fill="#141B1E" stroke="#35454B"/>
+    <rect x="732" y="152" width="168" height="128" rx="10" fill="#0B0F11" stroke="#243034"/>
+    <rect x="748" y="168" width="136" height="8" rx="4" fill="#35454B"/>
+    <rect x="748" y="188" width="96" height="8" rx="4" fill="#243034"/>
+    <rect x="748" y="216" width="136" height="44" rx="8" fill="#69DFF9" fill-opacity=".14" stroke="#69DFF9" stroke-opacity=".4"/>
+    <rect x="920" y="152" width="168" height="220" rx="10" fill="#0B0F11" stroke="#243034"/>
+    <rect x="936" y="168" width="136" height="10" rx="5" fill="#35454B"/>
+    <rect x="936" y="192" width="104" height="10" rx="5" fill="#243034"/>
+    <rect x="936" y="224" width="136" height="64" rx="8" fill="#1B2428"/>
+    <rect x="936" y="300" width="136" height="8" rx="4" fill="#243034"/>
+    <rect x="936" y="318" width="88" height="8" rx="4" fill="#243034"/>
+    <path d="M1044 392l18 44 12-20 22-6-52-18Z" fill="#69DFF9"/>
+    <rect x="732" y="308" width="168" height="140" rx="10" fill="#0B0F11" stroke="#243034"/>
+    <rect x="748" y="324" width="136" height="8" rx="4" fill="#35454B"/>
+    <rect x="748" y="344" width="96" height="8" rx="4" fill="#243034"/>
+    <rect x="748" y="372" width="136" height="58" rx="8" fill="#69DFF9" fill-opacity=".1"/>
+  </g>
+
+  <g>
+    <rect x="64" y="560" width="168" height="44" rx="22" fill="#141B1E" stroke="#243034"/>
+    <text x="86" y="588" fill="#93A0A5" font-size="16" font-weight="600">Figma</text>
+    <rect x="244" y="560" width="196" height="44" rx="22" fill="#141B1E" stroke="#243034"/>
+    <text x="266" y="588" fill="#93A0A5" font-size="16" font-weight="600">Prototipo</text>
+    <rect x="452" y="560" width="180" height="44" rx="22" fill="#141B1E" stroke="#243034"/>
+    <text x="474" y="588" fill="#93A0A5" font-size="16" font-weight="600">Sistema</text>
+  </g>
+</svg>
