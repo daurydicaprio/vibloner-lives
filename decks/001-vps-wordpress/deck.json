@@ -12,7 +12,7 @@
     "author": "vibloner",
     "series": "vibloner lives",
     "status": "ready",
-    "version": "10.0.0",
+    "version": "11.1.0",
     "created": "2026-12-07",
     "updated": "2026-12-10",
     "audience": "Dueños de proyectos, alumnos y emprendedores. Español dominicano, tuteo.",
@@ -38,7 +38,7 @@
       "type": "statement",
       "duration": 40,
       "objective": "Instalar la idea central con tres precios anuales: el VPS de 2 GB cuesta menos que los compartidos de gama media.",
-      "source": "Renovación anual de SiteGround GrowBig, HostGator Baby, Hostinger Grow y Vultr 2 GB, diciembre de 2026. Hostinger Grow renueva a $16,99 con plazo de 48 meses; el precio regular es $18,99.",
+      "source": "Renovación anual de SiteGround GrowBig, HostGator Baby, Hostinger Unlimited y Vultr 2 GB, diciembre de 2026. Hostinger Unlimited renueva a $16,99/mes a 12 meses.",
       "copy": {
         "title": "El hosting barato no es tan barato",
         "sub": "La promo dura un año; la renovación, cinco. De mayor a menor.",
@@ -55,7 +55,7 @@
           },
           {
             "value": "$203,88",
-            "label": "Hostinger Grow",
+            "label": "Hostinger Unlimited",
             "note": "$16,99 × 12"
           },
           {
@@ -184,6 +184,51 @@
     },
     {
       "key": "6",
+      "title": "Veredicto",
+      "type": "verdict",
+      "duration": 35,
+      "objective": "Cerrar la comparación: el VPS gana en control y costo predecible; el compartido, en simplicidad.",
+      "source": "Renovaciones y precios mensuales de las láminas anteriores, diciembre de 2026.",
+      "copy": {
+        "title": "La decisión no es de marca",
+        "sub": "Es de control, tiempo y costo real.",
+        "columns": [
+          {
+            "name": "VPS",
+            "tag": "control",
+            "tone": "accent",
+            "points": [
+              "Recursos solo para ti",
+              "Costo predecible",
+              "Root y control total",
+              {
+                "text": "Sin correo incluido",
+                "tone": "warn",
+                "icon": "mail"
+              }
+            ]
+          },
+          {
+            "name": "Compartido",
+            "tag": "simplicidad",
+            "tone": "plain",
+            "points": [
+              "Entrada barata",
+              "Todo gestionado",
+              "Recursos compartidos",
+              "Renovación más alta"
+            ]
+          }
+        ],
+        "decision": "VPS para control. Compartido para simplicidad.",
+        "mail": {
+          "title": "El correo va aparte",
+          "text": "Un VPS no incluye correo. Montarlo ahí no es recomendable: la reputación de la IP y la entregabilidad se cuidan mejor en un servicio especializado."
+        }
+      }
+    },
+    {
+      "key": "7",
       "title": "El dominio",
       "type": "domain",
       "duration": 30,
@@ -205,7 +250,7 @@
       }
     },
     {
-      "key": "7",
+      "key": "8",
       "title": "El DNS",
       "type": "dns",
       "duration": 50,
@@ -270,7 +315,7 @@
       }
     },
     {
-      "key": "8",
+      "key": "9",
       "title": "El hosting",
       "type": "hosting",
       "duration": 30,
@@ -301,15 +346,15 @@
       }
     },
     {
-      "key": "9",
-      "title": "Qué compras",
+      "key": "0",
+      "title": "Alquilas una máquina",
       "type": "requirements",
       "duration": 30,
-      "objective": "Separar la máquina del panel: CPU, RAM, disco, red e IP, con una ilustración que explica cada pieza.",
+      "objective": "Separar la máquina del panel y dejar claro que se alquila por mes: CPU, RAM, disco, red e IP.",
       "source": "Precios de Vultr, DigitalOcean y Hetzner, diciembre de 2026.",
       "copy": {
-        "title": "Compras una máquina",
-        "sub": "CPU, RAM, disco, red y una IP. La misma base en Vultr, DigitalOcean y Hetzner.",
+        "title": "Alquilas una máquina",
+        "sub": "No compras hardware: pagas por mes CPU, RAM, disco, red y una IP.",
         "items": [
           {
             "icon": "cpu",
@@ -336,11 +381,12 @@
             "label": "IP",
             "text": "Una dirección propia"
           }
-        ]
+        ],
+        "note": "Se paga por mes. No hay hardware que comprar."
       }
     },
     {
-      "key": "0",
+      "key": "q",
       "title": "El VPS es diferente",
       "type": "renewals",
       "duration": 50,
@@ -409,7 +455,7 @@
             "tone": "hostinger",
             "plans": [
               {
-                "name": "Grow",
+                "name": "Unlimited",
                 "price": "$16,99"
               }
             ]
@@ -470,7 +516,7 @@
       "sub": "No renueva ni da promo: se paga por mes, sin contrato. Compartidos y VPS, de menor a mayor."
     },
     {
-      "key": "q",
+      "key": "w",
       "type": "power",
       "title": "El VPS no solo es más económico",
       "objective": "Mostrar que el precio no lo dice todo: un VPS de $12 rinde más que compartidos intermedios que cuestan igual o más.",
@@ -521,7 +567,7 @@
       }
     },
     {
-      "key": "w",
+      "key": "e",
       "title": "Qué es un VPS",
       "type": "vps",
       "duration": 30,
@@ -560,7 +606,7 @@
       }
     },
     {
-      "key": "e",
+      "key": "r",
       "title": "Compartido o VPS",
       "type": "shared",
       "duration": 35,
@@ -568,35 +614,35 @@
       "source": "",
       "copy": {
         "title": "Compartido o VPS",
-        "sub": "La misma web, distinto dueño de los recursos.",
+        "sub": "En compartido, tu web compite por CPU y RAM. En un VPS, esos recursos son tuyos.",
         "shared": {
           "name": "Compartido",
           "line": "Muchos sitios, una cuota.",
           "points": [
-            "Recursos compartidos",
-            "Otro sitio te puede frenar"
+            "Tu web compite por CPU y RAM",
+            "Si otro sitio consume, tu web espera"
           ]
         },
         "vps": {
           "name": "VPS",
           "line": "Tu máquina, tus recursos.",
           "points": [
-            "Recursos reservados",
+            "CPU y RAM reservadas para ti",
             "Tú decides qué corre"
           ]
         }
       }
     },
     {
-      "key": "r",
-      "title": "Tres VPS",
+      "key": "y",
+      "title": "Tres VPS, tres facturas",
       "type": "providers",
       "duration": 40,
       "objective": "Comparar el mismo plan de 2 GB en Vultr, DigitalOcean y Hetzner, con Vultr como recomendación.",
       "source": "Precios sin IVA, diciembre de 2026. Hetzner en euros (€1 ≈ $1,08). Planes de 2 GB en EE. UU.",
       "copy": {
-        "title": "Tres puertas, la misma casa",
-        "sub": "Dos gigas de RAM, tres facturas.",
+        "title": "Tres VPS, tres facturas",
+        "sub": "Dos gigas de RAM en Vultr, DigitalOcean y Hetzner.",
         "providers": [
           {
             "name": "Vultr",
@@ -633,7 +679,7 @@
       }
     },
     {
-      "key": "y",
+      "key": "u",
       "title": "Más cerca, menos espera",
       "type": "coverage",
       "duration": 25,
@@ -641,13 +687,13 @@
       "source": "Regiones de Vultr, DigitalOcean y Hetzner, diciembre de 2026. La región más cercana no siempre es la más rápida.",
       "copy": {
         "title": "Más cerca, menos espera",
-        "sub": "Vultr tiene región en América Latina; DigitalOcean y Hetzner, no.",
+        "sub": "El ping mide el viaje de ida y vuelta. Menos milisegundos, menos espera.",
         "home": {
-          "name": "Santo Domingo",
+          "name": "República Dominicana",
           "lon": -69.93,
           "lat": 18.47
         },
-        "lead": "El Caribe se mide desde Miami o Ciudad de México.",
+        "lead": "El punto de partida. La latencia se mide, no se promete.",
         "projection": {
           "xScale": 2.74223,
           "xOffset": 451.757,
@@ -656,14 +702,14 @@
         },
         "points": [
           {
-            "name": "Santo Domingo",
+            "name": "República Dominicana",
             "lon": -69.93,
             "lat": 18.47,
             "tone": "home",
-            "label": "Santo Domingo",
+            "label": "República Dominicana",
             "labelOffset": [
-              14,
-              5
+              12,
+              -10
             ],
             "anchor": "start"
           },
@@ -671,25 +717,13 @@
             "name": "Miami",
             "lon": -80.19,
             "lat": 25.76,
-            "tone": "vultr",
-            "label": "Miami",
-            "labelOffset": [
-              -12,
-              -13
-            ],
-            "anchor": "end"
+            "tone": "vultr"
           },
           {
             "name": "Ciudad de México",
             "lon": -99.13,
             "lat": 19.43,
-            "tone": "vultr",
-            "label": "Ciudad de México",
-            "labelOffset": [
-              -12,
-              17
-            ],
-            "anchor": "end"
+            "tone": "vultr"
           },
           {
             "name": "São Paulo",
@@ -792,11 +826,11 @@
             "note": "Sin región en América Latina"
           }
         ],
-        "note": "La latencia se mide, no se promete: haz ping y prueba el nodo antes de comprar."
+        "note": "Vultr tiene tres regiones en América Latina; DigitalOcean y Hetzner, ninguna. Haz ping al nodo antes de comprar."
       }
     },
     {
-      "key": "u",
+      "key": "i",
       "title": "¿Y el puerto para correos electrónicos?",
       "type": "mailgate",
       "duration": 30,
@@ -829,87 +863,43 @@
       }
     },
     {
-      "key": "i",
-      "title": "Facturación",
-      "type": "ladder",
-      "duration": 35,
-      "objective": "Mostrar la escalera de precios de Vultr y el costo real de la flexibilidad.",
-      "source": "Precios de Vultr, diciembre de 2026, sin IVA. Planes Shared CPU High Frequency.",
-      "copy": {
-        "title": "Pagas por lo que usas",
-        "sub": "Sin contrato largo. Escalas cuando lo necesitas.",
-        "rows": [
-          {
-            "tag": "Entrada",
-            "price": "$6",
-            "spec": "1 vCPU · 1 GB · 32 GB NVMe",
-            "width": 12.5
-          },
-          {
-            "tag": "El punto dulce",
-            "price": "$12",
-            "spec": "1 vCPU · 2 GB · 64 GB NVMe",
-            "width": 25,
-            "hero": true
-          },
-          {
-            "tag": "Producción",
-            "price": "$24",
-            "spec": "2 vCPU · 4 GB · 128 GB NVMe",
-            "width": 50
-          },
-          {
-            "tag": "Crecimiento",
-            "price": "$48",
-            "spec": "3 vCPU · 8 GB · 256 GB NVMe",
-            "width": 100
-          }
-        ]
-      }
-    },
-    {
       "key": "o",
-      "title": "Veredicto",
-      "type": "verdict",
+      "type": "troubleshoot",
+      "title": "Qué puede fallar",
       "duration": 35,
-      "objective": "Cerrar la comparación: el VPS gana en control y costo predecible; el compartido, en simplicidad.",
-      "source": "Renovaciones y precios mensuales de las láminas anteriores, diciembre de 2026.",
+      "objective": "Dar un plan B para los cinco fallos más comunes del directo, sin reinstalar nada.",
+      "source": "OpenSSH, CloudPanel, UFW y documentación de correo, diciembre de 2026. Diagnóstico por capas: DNS, firewall, SSL, acceso y correo.",
       "copy": {
-        "title": "La decisión no es de marca",
-        "sub": "Es de control, tiempo y costo real.",
-        "columns": [
+        "title": "Qué puede fallar",
+        "sub": "Cinco fallos comunes. Todos se diagnostican en minutos, sin reinstalar.",
+        "items": [
           {
-            "name": "VPS",
-            "tag": "control",
-            "tone": "accent",
-            "points": [
-              "Recursos solo para ti",
-              "Costo predecible",
-              "Root y control total",
-              {
-                "text": "Sin correo incluido",
-                "tone": "warn",
-                "icon": "mail"
-              }
-            ]
+            "icon": "globe",
+            "label": "El DNS no propaga",
+            "text": "Espera el TTL. Comprueba con dig o nslookup antes de tocar el servidor."
           },
           {
-            "name": "Compartido",
-            "tag": "simplicidad",
-            "tone": "plain",
-            "points": [
-              "Entrada barata",
-              "Todo gestionado",
-              "Recursos compartidos",
-              "Renovación más alta"
-            ]
+            "icon": "network",
+            "label": "El 8443 no abre",
+            "text": "Abre el puerto en el firewall del proveedor y en UFW. Son dos capas."
+          },
+          {
+            "icon": "lock",
+            "label": "El SSL no emite",
+            "text": "El dominio debe resolver al VPS. Sin registro A, Let's Encrypt no valida."
+          },
+          {
+            "icon": "terminal",
+            "label": "Te quedaste fuera por SSH",
+            "text": "Entra por la consola del proveedor. No cierres la sesión hasta probar la nueva."
+          },
+          {
+            "icon": "mail",
+            "label": "El correo no sale",
+            "text": "El puerto 25 viene cerrado. La reputación de la IP se cuida aparte."
           }
         ],
-        "decision": "VPS para control. Compartido para simplicidad.",
-        "mail": {
-          "title": "El correo va aparte",
-          "text": "Un VPS no incluye correo. Montarlo ahí no es recomendable: la reputación de la IP y la entregabilidad se cuidan mejor en un servicio especializado."
-        }
+        "note": "Si algo falla, diagnostica la capa. No reinstales."
       }
     },
     {
@@ -917,24 +907,27 @@
       "title": "Llave SSH",
       "type": "ssh",
       "duration": 40,
-      "objective": "Entender el par de llaves y por qué la privada no se comparte.",
-      "source": "OpenSSH. Comando de ejemplo para generar un par de llaves ed25519.",
+      "objective": "Entender el par de llaves, cuál se usa para conectar y por qué la privada no se comparte.",
+      "source": "OpenSSH. Comandos de ejemplo para generar el par ed25519, copiar la pública y conectarse con la privada.",
       "copy": {
         "title": "Una llave, no una contraseña",
-        "sub": "El dominio ya está listo. La privada se queda contigo; la pública viaja.",
-        "command": "ssh-keygen -t ed25519 -C \"tu@correo\"",
+        "sub": "La privada se queda contigo; la pública vive en el servidor. Juntas abren la puerta.",
+        "command": "ssh-keygen -t ed25519 -C \"tu@correo\" -f ~/.ssh/my-ssh-key",
+        "copyCommand": "ssh-copy-id -i ~/.ssh/my-ssh-key.pub root@203.0.113.10",
+        "connect": "ssh -i ~/.ssh/my-ssh-key -p 22 root@203.0.113.10",
         "private": {
           "label": "Privada",
           "text": "Se queda en tu máquina"
         },
         "public": {
           "label": "Pública",
-          "text": "Viaja al servidor"
+          "text": "Vive en el VPS"
         },
         "points": [
           "Genera el par",
           "Copia la pública",
-          "Nunca compartas la privada"
+          "Conecta con la privada",
+          "Nunca la compartas"
         ]
       }
     },
@@ -944,13 +937,13 @@
       "type": "firewall",
       "duration": 35,
       "objective": "Mostrar las dos capas del firewall y los puertos que se abren antes de exponer el VPS.",
-      "source": "Puertos 2026 (SSH), 80, 443 y 8443; el 25 se pide aparte. El firewall del proveedor y UFW son capas distintas. Diciembre de 2026.",
+      "source": "Puertos 22 (SSH), 80, 443 y 8443; el 25 se pide aparte. El firewall del proveedor y UFW son capas distintas. Diciembre de 2026.",
       "copy": {
         "title": "Abre solo lo que usas",
         "sub": "Dos capas: proveedor y servidor. El 25 se pide aparte.",
         "ports": [
           {
-            "port": "2026",
+            "port": "22",
             "label": "SSH",
             "state": "solo tu IP",
             "tone": "limit"
@@ -988,7 +981,7 @@
       "type": "sshuser",
       "duration": 40,
       "objective": "Actualizar el sistema, crear el usuario con sudo, cambiar el puerto SSH y probar desde otra sesión sin cerrar la actual.",
-      "source": "OpenSSH y guía de endurecimiento de Ubuntu. Puerto 2026; `sshd -t` antes de reiniciar. Diciembre de 2026.",
+      "source": "OpenSSH y guía de endurecimiento de Ubuntu. Puerto 2026; contraseña y teclado interactivo fuera; `sshd -t` antes de reiniciar. Diciembre de 2026.",
       "copy": {
         "title": "Entra como tú y prueba el acceso",
         "sub": "Usuario con sudo, puerto nuevo y prueba desde otra sesión.",
@@ -1001,41 +994,257 @@
           },
           {
             "num": "02",
+            "icon": "wrench",
+            "label": "Instala lo básico",
+            "code": "apt install -y nano curl wget htop"
+          },
+          {
+            "num": "03",
             "icon": "users",
             "label": "Crea tu usuario",
             "code": "adduser vibloner"
           },
           {
-            "num": "03",
+            "num": "04",
             "icon": "shield-check",
             "label": "Dale sudo",
             "code": "usermod -aG sudo vibloner"
           },
           {
-            "num": "04",
+            "num": "05",
             "icon": "key-round",
             "label": "Copia tu llave",
-            "code": "ssh-copy-id vibloner@MY-IP-SERVER"
+            "code": "ssh-copy-id -i ~/.ssh/my-ssh-key.pub vibloner@203.0.113.10"
           }
         ],
         "config": {
-          "file": "/etc/ssh/sshd_config.d/99-hardening.conf",
+          "file": "/etc/ssh/sshd_config.d/00-hardening.conf",
           "defaultPort": "22",
           "port": "2026",
           "lines": [
             "Port 2026",
             "PermitRootLogin no",
             "PasswordAuthentication no",
+            "KbdInteractiveAuthentication no",
             "PubkeyAuthentication yes"
           ]
         },
-        "checks": [
-          "nano · wget · curl · htop",
-          "Usuario con sudo",
-          "Puerto 2026",
-          "Solo llave"
+        "test": "ssh -i ~/.ssh/my-ssh-key -p 2026 vibloner@203.0.113.10"
+      }
+    },
+    {
+      "key": "s",
+      "title": "La llave en tu máquina",
+      "type": "terminal",
+      "duration": 50,
+      "optional": true,
+      "practice": 1,
+      "objective": "Generar el par de llaves, copiar la pública al proveedor y entrar como root con la privada y el puerto explícito.",
+      "source": "OpenSSH. ssh-keygen, cat y conexión con -i y -p. IP de ejemplo 203.0.113.10, del rango reservado para documentación. Diciembre de 2026.",
+      "copy": {
+        "title": "La llave en tu máquina",
+        "sub": "Genera el par, copia la pública en la web del proveedor y entra con la privada.",
+        "lines": [
+          {
+            "cmd": "ssh-keygen -t ed25519 -C \"tu@correo\" -f ~/.ssh/my-ssh-key"
+          },
+          {
+            "cmd": "cat ~/.ssh/my-ssh-key.pub"
+          },
+          {
+            "cmd": "ssh -i ~/.ssh/my-ssh-key -p 22 root@203.0.113.10"
+          }
         ],
-        "test": "ssh -p 2026 vibloner@MY-IP-SERVER"
+        "notes": [
+          {
+            "icon": "key-round",
+            "title": "Dos archivos",
+            "text": "`my-ssh-key` es la privada; `my-ssh-key.pub` es la pública."
+          },
+          {
+            "icon": "copy",
+            "title": "La pública viaja",
+            "text": "`cat` la muestra para pegarla en la web del proveedor."
+          }
+        ],
+        "web": {
+          "icon": "globe",
+          "title": "Web del proveedor",
+          "text": "Pega la pública, elige Ubuntu 24.04 y crea el VPS."
+        },
+        "checkpoint": "La pública está pegada y el VPS responde por el puerto 22.",
+        "aside": {
+          "icon": "key-round",
+          "title": "Llave por defecto",
+          "text": "Sin `-f`, la llave se llama `id_ed25519` y el comando queda `ssh root@203.0.113.10`, sin `-i` ni `-p`."
+        }
+      }
+    },
+    {
+      "key": "d",
+      "title": "El usuario y su llave",
+      "type": "terminal",
+      "duration": 60,
+      "optional": true,
+      "practice": 2,
+      "objective": "Actualizar el sistema, crear el usuario con sudo y dejarle la llave pública antes de endurecer SSH.",
+      "source": "Ubuntu Server. adduser, usermod e install; copia de authorized_keys con permisos 700 y 600. Diciembre de 2026.",
+      "copy": {
+        "title": "El usuario y su llave",
+        "sub": "Crea el usuario con sudo y déjale tu llave antes de cerrar la contraseña.",
+        "lines": [
+          {
+            "cmd": "apt update && apt upgrade -y"
+          },
+          {
+            "cmd": "adduser vibloner"
+          },
+          {
+            "cmd": "usermod -aG sudo vibloner"
+          },
+          {
+            "cmd": "install -d -m 700 -o vibloner -g vibloner /home/vibloner/.ssh"
+          },
+          {
+            "cmd": "install -m 600 -o vibloner -g vibloner ~/.ssh/authorized_keys /home/vibloner/.ssh/authorized_keys"
+          }
+        ],
+        "notes": [
+          {
+            "icon": "lock-keyhole",
+            "title": "La contraseña tiene dos usos",
+            "text": "Entrar por la consola web del proveedor y usar `sudo`. El SSH usará la llave."
+          },
+          {
+            "icon": "key-round",
+            "title": "Copia antes de cerrar",
+            "text": "`install` deja `.ssh` en 700 y `authorized_keys` en 600, con dueño `vibloner`."
+          }
+        ],
+        "checkpoint": "Entras como `vibloner` con la llave y `sudo -v` funciona.",
+        "aside": {
+          "icon": "route",
+          "title": "Otra ruta válida",
+          "text": "Genera `~/.ssh/vibloner`, copia con `ssh-copy-id -i ~/.ssh/vibloner.pub vibloner@203.0.113.10` y prueba antes de endurecer."
+        }
+      }
+    },
+    {
+      "key": "g",
+      "title": "Cierra el SSH",
+      "type": "terminal",
+      "duration": 50,
+      "optional": true,
+      "practice": 3,
+      "objective": "Escribir la configuración, validar sintaxis y configuración efectiva, recargar y probar desde otra terminal sin cerrar la actual.",
+      "source": "OpenSSH. sshd_config.d con 00- para ganar el primer valor; sshd -t valida la sintaxis y sshd -T muestra la configuración efectiva. Diciembre de 2026.",
+      "copy": {
+        "title": "Cierra el SSH",
+        "sub": "Escribe la configuración, valida, recarga y prueba desde otra terminal.",
+        "lines": [
+          {
+            "cmd": "nano /etc/ssh/sshd_config.d/00-hardening.conf"
+          },
+          {
+            "cmd": "Port 2026",
+            "kind": "file"
+          },
+          {
+            "cmd": "PermitRootLogin no",
+            "kind": "file"
+          },
+          {
+            "cmd": "PasswordAuthentication no",
+            "kind": "file"
+          },
+          {
+            "cmd": "KbdInteractiveAuthentication no",
+            "kind": "file"
+          },
+          {
+            "cmd": "PubkeyAuthentication yes",
+            "kind": "file"
+          },
+          {
+            "cmd": "sshd -t && sshd -T | grep -Ei '^(port|permitrootlogin|passwordauthentication|kbdinteractiveauthentication|pubkeyauthentication)'"
+          },
+          {
+            "cmd": "systemctl reload ssh"
+          },
+          {
+            "cmd": "ssh -i ~/.ssh/my-ssh-key -p 2026 vibloner@203.0.113.10"
+          }
+        ],
+        "notes": [
+          {
+            "icon": "terminal",
+            "title": "Valida dos veces",
+            "text": "`sshd -t` revisa la sintaxis; `sshd -T` muestra lo que el servidor aplicará de verdad."
+          },
+          {
+            "icon": "layers",
+            "title": "Por qué 00-",
+            "text": "OpenSSH usa el primer valor que encuentra. `00-hardening.conf` gana sobre `50-cloud-init.conf`."
+          }
+        ],
+        "checkpoint": "La segunda terminal entra con `-p 2026` y sin contraseña; la primera sigue abierta.",
+        "aside": {
+          "icon": "triangle-exclamation-point",
+          "title": "Antes de recargar",
+          "text": "El puerto 2026 ya debe estar abierto en el firewall del proveedor. Si algo falla, no cierres la primera terminal."
+        }
+      }
+    },
+    {
+      "key": "h",
+      "title": "Los puertos en las dos capas",
+      "type": "terminal",
+      "duration": 45,
+      "optional": true,
+      "practice": 4,
+      "objective": "Abrir los puertos del panel y la web en UFW, igualar el firewall del proveedor y cerrar el 22 solo cuando el 2026 ya funciona.",
+      "source": "Ubuntu Server. UFW: status verbose, allow y enable. El firewall del proveedor debe abrir los mismos puertos. Diciembre de 2026.",
+      "copy": {
+        "title": "Los puertos en las dos capas",
+        "sub": "Abre los mismos puertos en UFW y en el firewall del proveedor.",
+        "lines": [
+          {
+            "cmd": "ufw status verbose"
+          },
+          {
+            "cmd": "ufw allow 2026/tcp"
+          },
+          {
+            "cmd": "ufw allow 80,443/tcp"
+          },
+          {
+            "cmd": "ufw allow 8443/tcp"
+          },
+          {
+            "cmd": "ufw enable"
+          },
+          {
+            "cmd": "ufw status verbose"
+          }
+        ],
+        "notes": [
+          {
+            "icon": "shield-check",
+            "title": "Dos capas",
+            "text": "Si el proveedor bloquea un puerto, UFW no lo salva. Abre los mismos en los dos sitios."
+          },
+          {
+            "icon": "lock",
+            "title": "El panel no es público",
+            "text": "Restringe 8443 a tu IP: `ufw allow from TU-IP to any port 8443 proto tcp`."
+          }
+        ],
+        "checkpoint": "2026, 80, 443 y 8443 abiertos en UFW y en el proveedor.",
+        "aside": {
+          "icon": "door-open",
+          "title": "Cierra el 22 al final",
+          "text": "Cuando 2026 ya funcione: `ufw delete allow 22/tcp`, y quítalo también del firewall del proveedor."
+        }
       }
     },
     {
@@ -1044,34 +1253,37 @@
       "type": "cloudpanel",
       "duration": 40,
       "objective": "Presentar CloudPanel como la pieza que convierte el VPS en hosting y mostrar la instalación con el subdominio ya resuelto.",
-      "source": "CloudPanel v2: requisitos e instalación. Subdominio del panel con registro A antes de instalar. Ubuntu 22.04/24.04 y Debian 12/13. Diciembre de 2026.",
+      "source": "CloudPanel v2: requisitos e instalación con MariaDB 11.4. Subdominio del panel con registro A antes de instalar. Ubuntu 22.04/24.04/26.04 y Debian 12/13. Diciembre de 2026.",
       "copy": {
         "title": "El panel que lo convierte en hosting",
         "sub": "El subdominio del panel resuelve primero. CloudPanel se instala como root.",
         "requirements": [
           {
+            "icon": "cpu",
             "value": "1",
             "unit": "core",
             "label": "mínimo"
           },
           {
+            "icon": "memory-stick",
             "value": "2",
             "unit": "GB",
             "label": "de RAM"
           },
           {
+            "icon": "hard-drive",
             "value": "10",
             "unit": "GB",
             "label": "de disco"
           }
         ],
         "os": "Ubuntu 24.04",
-        "osNote": "También 22.04 · Debian 12/13",
+        "osNote": "También 22.04 · 26.04 · Debian 12/13",
         "command": [
           "curl -sS https://installer.cloudpanel.io/ce/v2/install.sh \\",
           "  -o install.sh",
           "# Copia el SHA-256 de la documentación",
-          "sudo DB_ENGINE=MYSQL_8.4 bash install.sh"
+          "sudo DB_ENGINE=MARIADB_11.4 bash install.sh"
         ],
         "panel": {
           "url": "https://panel.tusitioweb.com:8443",
@@ -1085,7 +1297,8 @@
           "siteState": "SSL activo"
         },
         "ports": "80 · 443 · 8443",
-        "site": "tusitioweb.com"
+        "site": "tusitioweb.com",
+        "access": "CloudPanel pide root: su instalador crea servicios, usuarios y bases de datos. Otros paneles aceptan `sudo`. Manda la documentación del panel."
       }
     },
     {
@@ -1093,22 +1306,19 @@
       "title": "WordPress mueve un tercio de la web",
       "type": "wordpress",
       "duration": 40,
-      "objective": "Mostrar el peso real de WordPress y explicar por qué se recomienda como base del sitio, con una composición que respire.",
-      "source": "W3Techs, uso de WordPress, 9 de diciembre de 2026: 38,2 % de todos los sitios web y 57,4 % de los sitios con gestor conocido.",
+      "objective": "Mostrar el peso real de WordPress con bloques de 1 % y explicar por qué se recomienda como base del sitio.",
+      "source": "W3Techs, uso de WordPress, 9 de diciembre de 2026: 38,2 % de todos los sitios web.",
       "copy": {
         "title": "WordPress mueve un tercio de la web",
         "sub": "38,2 % de los sitios web lo usa: hay temas, plugins y ayuda para casi todo.",
         "site": "tusitioweb.com",
         "usage": 38.2,
         "usageLabel": "de todos los sitios web",
-        "cmsShare": 57.4,
-        "cmsLabel": "de los sitios con gestor conocido",
         "reasons": [
           "El gestor más usado: hay temas, plugins y tutoriales para casi todo.",
           "CloudPanel crea el sitio, la base de datos y el SSL en un clic.",
           "La comunidad responde: es fácil encontrar ayuda y mantenerlo."
-        ],
-        "stack": "PHP 8.3 · MySQL 8.4"
+        ]
       }
     },
     {
@@ -1117,7 +1327,7 @@
       "type": "costs",
       "duration": 40,
       "objective": "Comparar el costo a 60 meses de tres VPS y cuatro compartidos de gama media, con la renovación como base.",
-      "source": "Renovaciones y precios de diciembre de 2026; 60 meses = renovación × 60. Sin IVA. Hostinger Grow: $16,99 a 48 meses (regular $18,99).",
+      "source": "Renovaciones y precios de diciembre de 2026; 60 meses = renovación × 60. Sin IVA. Hostinger Unlimited renueva a $16,99/mes por 12 meses.",
       "copy": {
         "title": "Hosting VPS es más económico a largo plazo",
         "sub": "Cinco años de renovación. SiteGround: $1.799,40; un VPS de 2 GB, desde $720.",
@@ -1172,7 +1382,7 @@
           },
           {
             "name": "Hostinger",
-            "plan": "Grow",
+            "plan": "Unlimited",
             "tone": "hostinger",
             "monthly": 16.99,
             "promo": 2.79,

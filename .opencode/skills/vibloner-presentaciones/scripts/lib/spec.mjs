@@ -22,6 +22,7 @@ export const SLIDE_TYPES = [
   'requirements',
   'ssh',
   'sshuser',
+  'terminal',
   'firewall',
   'cloudpanel',
   'wordpress',
@@ -38,6 +39,7 @@ export const SLIDE_TYPES = [
   'coverage',
   'mailgate',
   'ladder',
+  'troubleshoot',
   'verdict',
   'tradeoff',
   'split',
@@ -94,9 +96,32 @@ function normalizeSlide(slide, index) {
   };
 }
 
+export function totalSeconds(spec, includeOptional = false) {
+  return spec.slides.reduce((sum, slide) => {
+    if (slide.optional && !includeOptional) return sum;
+    return sum + (Number(slide.duration) || 0);
+  }, 0);
+}
+
+export function practiceSeconds(spec) {
+  return spec.slides.reduce(
+    (sum, slide) => sum + (slide.optional ? (Number(slide.duration) || 0) : 0),
+    0
+  );
+}
+
 export function totalMinutes(spec) {
-  const seconds = spec.slides.reduce((sum, slide) => sum + (Number(slide.duration) || 0), 0);
-  return Math.max(1, Math.round(seconds / 60));
+  return Math.max(1, Math.round(totalSeconds(spec) / 60));
+}
+
+export function practiceMinutes(spec) {
+  const seconds = practiceSeconds(spec);
+  return seconds ? Math.max(1, Math.round(seconds / 60)) : 0;
+}
+
+export function formatClock(seconds) {
+  const total = Math.max(0, Math.round(Number(seconds) || 0));
+  return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`;
 }
 
 export function validateSpec(spec) {
@@ -147,6 +172,11 @@ export function validateSpec(spec) {
     warnings.push(`Duración total ${total} min fuera del rango esperado (15–30).`);
   }
 
-  info.push(`${spec.slides.length} láminas · ${total} min · tema ${spec.theme}`);
+  const practice = practiceSeconds(spec);
+  info.push(
+    `${spec.slides.length} láminas · ${total} min${
+      practice ? ` + ${formatClock(practice)} de práctica opcional` : ''
+    } · tema ${spec.theme}`
+  );
   return { errors, warnings, info };
 }

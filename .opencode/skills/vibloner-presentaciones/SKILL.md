@@ -281,10 +281,11 @@ El deck 001 usa veinticinco láminas. El detalle operativo vive en
 
 ## 5. Láminas y gráficos
 
-Tipos actuales (live 001 v10.0.0): `cover`, `statement`, `route`, `split`,
+Tipos actuales (live 001 v11.1.0): `cover`, `statement`, `route`, `split`,
 `tradeoff`, `domain`, `dns`, `hosting`, `requirements`, `renewals`, `power`,
 `vps`, `shared`, `providers`, `coverage`, `mailgate`, `ladder`, `verdict`,
-`ssh`, `sshuser`, `firewall`, `cloudpanel`, `wordpress`, `costs`, `closing`.
+`ssh`, `sshuser`, `terminal`, `firewall`, `cloudpanel`, `wordpress`, `costs`,
+`closing`.
 
 `math` sigue en el renderer, pero el deck 001 ya no lo usa: la lista de
 `renewals` cumple esa función.
@@ -300,7 +301,7 @@ Familias de gráficos:
 |---|---|---|
 | Comparación | ¿Cuánto frente a cuánto? | `statement`, `providers`, `costs`, `renewals`, `ladder`, `shared` |
 | Rendimiento | ¿Qué rinde de verdad? | `power` |
-| Proceso | ¿En qué orden? | `route`, `requirements`, `ssh`, `sshuser`, `cloudpanel`, `wordpress` |
+| Proceso | ¿En qué orden? | `route`, `requirements`, `ssh`, `sshuser`, `terminal`, `cloudpanel`, `wordpress` |
 | Acceso | ¿Qué está abierto y qué no? | `mailgate`, `firewall` |
 | Cobertura | ¿Dónde está y qué tan cerca? | `coverage` |
 | Contexto | ¿Qué compras? | `domain`, `hosting`, `dns`, `requirements`, `vps`, `coverage` |
@@ -468,12 +469,16 @@ Detalle: `references/indice.md`.
 
 ## 11. Estado actual del deck 001
 
-- **25 láminas cerradas**, versión **10.0.0**, 900 s (15 minutos).
+- **29 láminas cerradas**, versión **11.1.0**, 900 s base (15 minutos) + 205 s
+  de práctica opcional (3:25).
 - **Promesa canónica:** crear tu propio hosting VPS en 15 minutos.
 - **Portada:** `Crear tu propio hosting VPS` / `en solo 15 minutos`.
 - **Estructura:** apertura y decisión (01–05), conceptos (06–09), el mercado
-  (10–15), el correo (16), la ruta técnica (17–23), el precio real (24) y
-  cierre (25).
+  (10–15), el correo (16), la ruta técnica (17–21), la práctica opcional
+  (22–25), panel y WordPress (26–27), el precio real (28) y cierre (29).
+- **Práctica opcional:** 22 llave local, 23 usuario y llave, 24 hardening con
+  `00-hardening.conf`, 25 puertos en UFW y proveedor. Teclas `s d g h`; el
+  chrome muestra «PRÁCTICA · OPCIONAL» y el live puede saltar a `C`.
 - **Flujo:** el mapa de bloques y el orden práctico del campo de batalla viven
   en `references/flujo-live.md`. El DNS del panel va antes de instalar; el
   firewall se abre en dos capas; el SSH se prueba desde otra sesión antes de
@@ -488,11 +493,12 @@ Detalle: `references/indice.md`.
   anillo de uso y TCO de siete filas.
 - **Cierre:** wordmark pequeño centrado y el lema “Aprende construyendo.”
 - **Animaciones:** una bola recorre la ruta y enciende cada nodo, los montos
-  suben con count-up, la terminal del VPS parpadea, la llave viaja, el anillo de
+  suben con count-up, la terminal del VPS parpadea, la llave viaja, la práctica
+  revela una línea de comando a la vez con las anteriores en gris, el anillo de
   WordPress se llena y el fondo deriva despacio. Una por lámina; movimiento
   reducido deja el estado final.
-- **Teclas:** `1–9 0`, `q w e r y u i o p`, `z x c v n k`; se evitan las letras
-  que el navegador captura como atajo.
+- **Teclas:** `1–9 0`, `q w e r y u i o p`, `z x` (20–21), `s d g h` (22–25),
+  `c v n k` (26–29); se evitan las letras que el navegador captura como atajo.
 - **Iconos:** sprite Lucide inline con `currentColor`.
 - **Precios:** verificados y fechados en `FUENTES.md` (diciembre de 2026).
 - **Público:** completo novato, español dominicano, tuteo, directo.

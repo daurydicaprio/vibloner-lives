@@ -81,8 +81,10 @@ El build también reescribe `<title>`, `description`, `og:title`,
 |---|---|---|
 | `key` | Sí | Única. Define la tecla de navegación. |
 | `title` | Sí | Nombre corto para el chrome, el guion y `data-title`. |
-| `type` | Sí | Uno de los 25 tipos del catálogo. |
+| `type` | Sí | Uno de los tipos del catálogo. |
 | `duration` | Sí | Segundos. El total debe quedar entre 15 y 30 minutos. |
+| `optional` | No | `true` marca práctica opcional: se suma aparte y no cuenta en la promesa base. |
+| `practice` | No | Número de la práctica (1–4) para ordenar el bloque. |
 | `objective` | Sí | Qué debe entender el público al terminar la lámina. |
 | `source` | No | Fuente en pantalla, máximo 190 caracteres. Debe estar en `FUENTES.md`. |
 | `copy` | Sí | Contenido específico del tipo. |
@@ -93,7 +95,9 @@ El build también reescribe `<title>`, `description`, `og:title`,
 |---|---|
 | 1–10 | `1` `2` `3` `4` `5` `6` `7` `8` `9` `0` |
 | 11–19 | `q` `w` `e` `r` `y` `u` `i` `o` `p` |
-| 20–25 | `z` `x` `c` `k` `v` `n` |
+| 20–21 | `z` `x` |
+| 22–25 | `s` `d` `g` `h` |
+| 26–29 | `c` `v` `n` `k` |
 
 Si se reordena o se añade una lámina, se actualizan las teclas, el contador, el
 modal y los rangos de navegación. El build valida duplicados, no la semántica
@@ -103,7 +107,7 @@ del orden.
 
 ## 3. Catálogo de tipos
 
-Los 25 tipos que usa el deck 001 en su versión 7.0.0. Todos viven en
+Los tipos que usa el deck 001. Todos viven en
 `scripts/lib/renderers.mjs` y se validan en `spec.mjs`. No quedan tipos de
 legado: el catálogo del código y el de este documento son el mismo.
 
@@ -200,6 +204,17 @@ Usuario con sudo y SSH endurecido: pasos, archivo de configuración, checks y
 prueba de acceso.
 `copy`: `title`, `sub`, `steps[]` con `num`, `icon`, `label`, `code`,
 `config` con `file`, `lines[]`; `checks[]`; `test`.
+
+### `terminal`
+Práctica de comandos: terminal con revelado línea por línea, notas, checkpoint
+y salida lateral.
+`copy`: `title`, `sub`, `lines[]` con `cmd` y `kind` opcional (`cmd`, `file`,
+`comment`); `notes[]` con `icon`, `title`, `text`; `checkpoint`.
+Opcionales: `web` con `icon`, `title`, `text`; `aside` con `icon`, `title`,
+`text`.
+
+El texto puede llevar `code` entre backticks. La lámina usa `optional: true` y
+`practice: 1–4`; el chrome muestra «PRÁCTICA · OPCIONAL».
 
 ### `firewall`
 Puertos abiertos, limitados y cerrados, con escaneo animado. El aviso del

@@ -56,12 +56,14 @@ docs/                    # estructura, ciclo de vida, títulos, publicación, pa
 14. **La miniatura del índice es la primera lámina.** Si cambia una portada,
     regenera el WebP en `assets/thumbs/` y actualiza la tarjeta del índice.
 15. **La estructura del live 001 es fija.** Portada, tesis, ruta de ocho etapas,
-    qué compras, renovaciones, trampa de la promo, qué es un VPS, compartido
-    contra VPS, tres VPS, cobertura, correo, escalera de precios, llave SSH,
-    usuario y SSH, firewall, CloudPanel, WordPress listo, TCO, veredicto y
-    cierre. El deck muestra comandos y el orden real de instalación; no promete
-    tiempos de propagación ni cifras no verificadas.
-    No se copian la secuencia, los datos ni la marca de Racionalítico.
+    reparto, intercambio honesto, veredicto, dominio, DNS, hosting, qué compras,
+    renovaciones, potencia, qué es un VPS, compartido contra VPS, tres VPS,
+    cobertura, correo, fallos, llave SSH, firewall, usuario y SSH, práctica
+    opcional de terminal, CloudPanel, WordPress, TCO y cierre. El deck muestra
+    comandos y el orden real de instalación; no promete tiempos de propagación
+    ni cifras no verificadas. La práctica 22–25 es opcional y no cuenta en los
+    15 minutos base. No se copian la secuencia, los datos ni la marca de
+    Racionalítico.
 16. **Briefing y mapa antes de láminas.** Antes de escribir copy de un live
     nuevo o de cambiar su estructura, pregunta qué se quiere transmitir y cómo
     será el recorrido; entrega el mapa de bloques y pide aprobación. Método:

@@ -14,9 +14,9 @@
 
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { loadShell, composeDeck, buildGuion } from './lib/shell.mjs';
+import { loadShell, composeDeck, buildGuion, buildIndice } from './lib/shell.mjs';
 import { renderSlides } from './lib/renderers.mjs';
-import { loadSpec, validateSpec, totalMinutes } from './lib/spec.mjs';
+import { loadSpec, validateSpec, totalMinutes, practiceSeconds, formatClock } from './lib/spec.mjs';
 import { listDecks, resolveDeck } from './lib/decks.mjs';
 import { assetDataUri, rel, writeFile } from './lib/util.mjs';
 
@@ -69,6 +69,7 @@ function build(deck, opts) {
   if (!opts.check) {
     writeFile(deck.htmlFile, html);
     writeFile(join(deck.dir, 'guion.md'), buildGuion(spec));
+    writeFile(join(deck.dir, 'INDICE.md'), buildIndice(spec));
   }
 
   if (!opts.quiet) {
@@ -77,8 +78,14 @@ function build(deck, opts) {
     if (!opts.check) {
       console.log(`  Deck:  ${rel(deck.htmlFile)}`);
       console.log(`  Guion: ${rel(join(deck.dir, 'guion.md'))}`);
+      console.log(`  Índice: ${rel(join(deck.dir, 'INDICE.md'))}`);
     }
-    console.log(`  Salida: ${Math.round(html.length / 1024)} KB · ${totalMinutes(spec)} min`);
+    const practice = practiceSeconds(spec);
+    console.log(
+      `  Salida: ${Math.round(html.length / 1024)} KB · ${totalMinutes(spec)} min${
+        practice ? ` + ${formatClock(practice)} de práctica opcional` : ''
+      }`
+    );
     warnings.forEach((warning) => console.log(`  ⚠ ${warning}`));
   }
 

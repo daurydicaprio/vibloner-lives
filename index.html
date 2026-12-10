@@ -77,7 +77,7 @@
     --accent-ink: #062A33;
     --focus: #9BEDFF;
     --radius: 10px;
-    --max: 1120px;
+    --max: 1080px;
     --pad-x: clamp(24px, 5vw, 48px);
   }
   html[data-theme="light"] {
@@ -106,17 +106,6 @@
   img { display: block; max-width: 100%; }
   ::selection { background: var(--accent); color: var(--accent-ink); }
   :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-    border: 0;
-  }
   .skip-link {
     position: absolute;
     left: 16px;
@@ -189,69 +178,37 @@
   .intro {
     max-width: var(--max);
     margin: 0 auto;
-    padding: clamp(96px, 15vh, 168px) var(--pad-x) clamp(64px, 9vh, 104px);
+    padding: clamp(56px, 9vh, 92px) var(--pad-x) 0;
   }
   .intro h1 {
     margin: 0;
-    max-width: 18ch;
-    font-size: clamp(2.9rem, 7.2vw, 5.6rem);
+    max-width: 16ch;
+    font-size: clamp(2.35rem, 5vw, 4rem);
     font-weight: 750;
-    line-height: .98;
+    line-height: 1;
     letter-spacing: -.05em;
     text-wrap: balance;
   }
   .intro h1 .accent { color: var(--accent); }
   .intro p {
-    margin: clamp(24px, 3.5vh, 36px) 0 0;
-    max-width: 46ch;
+    margin: 16px 0 0;
+    max-width: 52ch;
     color: var(--muted);
-    font-size: clamp(1.02rem, 1.3vw, 1.16rem);
-    line-height: 1.6;
+    font-size: clamp(1rem, 1.2vw, 1.1rem);
+    line-height: 1.55;
     text-wrap: pretty;
   }
-  .intro-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: clamp(28px, 4vh, 40px);
-    color: var(--accent-text);
-    font-size: 1rem;
-    font-weight: 600;
-    text-decoration: none;
-  }
-  .intro-link svg {
-    width: 17px;
-    height: 17px;
-    transition: transform .2s ease;
-  }
-  .intro-link:hover svg { transform: translateX(3px); }
 
   .lives {
     max-width: var(--max);
     margin: 0 auto;
-    padding: 0 var(--pad-x) clamp(96px, 12vh, 144px);
+    padding: clamp(44px, 7vh, 72px) var(--pad-x) clamp(80px, 11vh, 124px);
   }
-  .section-head h2 {
-    margin: 0;
-    font-size: clamp(1.55rem, 2.6vw, 2rem);
-    font-weight: 650;
-    letter-spacing: -.03em;
-  }
-  .section-head p {
-    margin: 10px 0 0;
-    max-width: 52ch;
-    color: var(--muted);
-    font-size: 1rem;
-    line-height: 1.6;
-    text-wrap: pretty;
-  }
-
   .featured {
     display: grid;
-    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
     align-items: center;
-    gap: clamp(32px, 5vw, 72px);
-    margin-top: clamp(36px, 5vw, 56px);
+    gap: clamp(28px, 4.4vw, 58px);
     text-decoration: none;
     color: inherit;
   }
@@ -260,6 +217,7 @@
     border-radius: var(--radius);
     overflow: hidden;
     background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--line);
   }
   .featured-thumb img {
     width: 100%;
@@ -269,7 +227,7 @@
   }
   .featured:hover .featured-thumb img { transform: scale(1.015); }
   .eyebrow {
-    margin: 0 0 12px;
+    margin: 0 0 10px;
     color: var(--muted);
     font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
     font-size: .84rem;
@@ -277,34 +235,28 @@
     letter-spacing: .01em;
   }
   .eyebrow .live { color: var(--accent-text); }
-  .featured h3 {
+  .featured h2 {
     margin: 0;
-    max-width: 18ch;
-    font-size: clamp(1.8rem, 3.2vw, 2.7rem);
+    max-width: 17ch;
+    font-size: clamp(1.7rem, 3vw, 2.5rem);
     font-weight: 750;
-    line-height: 1.08;
+    line-height: 1.06;
     letter-spacing: -.04em;
     text-wrap: balance;
   }
   .featured p {
-    margin: 18px 0 0;
-    max-width: 44ch;
+    margin: 14px 0 0;
+    max-width: 46ch;
     color: var(--muted);
     font-size: .98rem;
-    line-height: 1.6;
+    line-height: 1.55;
     text-wrap: pretty;
-  }
-  .featured-meta {
-    margin: 20px 0 0;
-    color: var(--muted);
-    font-size: .86rem;
-    line-height: 1.5;
   }
   .featured-link {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    margin-top: 22px;
+    margin-top: 18px;
     color: var(--accent-text);
     font-size: .96rem;
     font-weight: 600;
@@ -317,44 +269,44 @@
   .featured:hover .featured-link svg { transform: translateX(3px); }
 
   .upcoming {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(32px, 4vw, 52px);
-    margin-top: clamp(64px, 9vw, 96px);
-    padding-top: clamp(36px, 5vw, 52px);
+    margin-top: clamp(48px, 7vw, 72px);
+    padding-top: 8px;
     border-top: 1px solid var(--line);
   }
-  .upcoming article { min-width: 0; }
-  .upcoming .thumb {
-    aspect-ratio: 16 / 9;
-    border-radius: var(--radius);
-    overflow: hidden;
-    background: var(--surface);
+  .upcoming h2 {
+    margin: 0 0 6px;
+    padding-top: 20px;
+    color: var(--muted);
+    font-size: .84rem;
+    font-weight: 600;
+    letter-spacing: .02em;
   }
-  .upcoming .thumb img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: .82;
-    filter: saturate(.75);
+  .upcoming a,
+  .upcoming .row {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: clamp(10px, 2vw, 22px);
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+  }
+  .upcoming .num {
+    color: var(--muted);
+    font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    font-size: .86rem;
   }
   .upcoming h3 {
-    margin: 18px 0 0;
-    font-size: clamp(1.2rem, 1.8vw, 1.45rem);
-    font-weight: 700;
-    line-height: 1.2;
+    margin: 0;
+    font-size: clamp(1.08rem, 1.5vw, 1.28rem);
+    font-weight: 650;
     letter-spacing: -.02em;
   }
-  .upcoming p {
-    margin: 10px 0 0;
-    max-width: 40ch;
+  .upcoming .status {
     color: var(--muted);
-    font-size: .94rem;
-    line-height: 1.55;
-    text-wrap: pretty;
+    font-size: .84rem;
+    white-space: nowrap;
   }
-  .upcoming .eyebrow { margin: 16px 0 0; }
-  .upcoming .eyebrow span { text-transform: none; letter-spacing: .02em; }
 
   .site-footer {
     border-top: 1px solid var(--line);
@@ -362,7 +314,7 @@
   .footer-inner {
     max-width: var(--max);
     margin: 0 auto;
-    padding: 36px var(--pad-x) 44px;
+    padding: 30px var(--pad-x) 38px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -371,7 +323,7 @@
   .footer-inner p {
     margin: 0;
     color: var(--muted);
-    font-size: .86rem;
+    font-size: .84rem;
     line-height: 1.5;
   }
   .site-footer a {
@@ -380,26 +332,22 @@
     transition: color .2s ease;
   }
   .site-footer a:hover { color: var(--text); }
-  .footer-links { display: flex; gap: 22px; font-size: .86rem; }
+  .footer-links { display: flex; gap: 22px; font-size: .84rem; }
 
-  @media (max-width: 900px) {
-    .featured { grid-template-columns: 1fr; }
-    .featured-thumb { order: -1; }
-    .featured p { max-width: 54ch; }
-  }
   @media (max-width: 760px) {
     .header-inner { padding: 16px var(--pad-x); }
     .nav { gap: 18px; }
     .nav a { font-size: .86rem; }
-    .intro { padding-top: clamp(72px, 12vh, 112px); }
-    .upcoming { grid-template-columns: 1fr; }
+    .featured { grid-template-columns: 1fr; }
+    .featured-thumb { order: -1; }
+    .upcoming a,
+    .upcoming .row { grid-template-columns: 34px minmax(0, 1fr); }
+    .upcoming .status { grid-column: 2; }
     .footer-inner { flex-direction: column; align-items: flex-start; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    *, *::before, *::after {
-      transition-duration: .01ms !important;
-    }
+    *, *::before, *::after { transition-duration: .01ms !important; }
     .featured:hover .featured-thumb img { transform: none; }
   }
 </style>
@@ -431,30 +379,18 @@
 <main id="main">
   <section class="intro" aria-labelledby="hero-title">
     <h1 id="hero-title">Aprende <span class="accent">construyendo</span>.</h1>
-    <p>Vibecoding, diseño, servidores y contenido. Cada live, un paso a paso para que lo repitas en tu máquina.</p>
-    <a class="intro-link" href="#live-01">
-      Ver el primer live
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M5 12h14M13 6l6 6-6 6"></path>
-      </svg>
-    </a>
+    <p>Un live, un proyecto. El paso a paso completo para repetirlo en tu máquina.</p>
   </section>
 
   <section class="lives" id="lives" aria-labelledby="lives-title">
-    <div class="section-head">
-      <h2 id="lives-title">Lives</h2>
-      <p>Un proyecto por sesión. El primero ya está listo; los próximos se van sumando.</p>
-    </div>
-
     <a class="featured" id="live-01" href="decks/001-vps-wordpress/index.html" aria-label="Abrir el live 01: Crear tu propio hosting VPS">
       <div class="featured-thumb">
         <img src="assets/thumbs/001-vps-wordpress.png" alt="Miniatura del live 01: Crear tu propio hosting VPS en solo 15 minutos" width="1200" height="675" fetchpriority="high" />
       </div>
-      <div class="featured-body">
+      <div>
         <p class="eyebrow">01 · <span class="live">Disponible</span></p>
-        <h3>Crear tu propio hosting VPS</h3>
-        <p>En 15 minutos: dominio, DNS, llave SSH, firewall, VPS, usuario, CloudPanel, WordPress y correo aparte. Con precios reales y la cuenta a cinco años.</p>
-        <p class="featured-meta">VPS · WordPress · CloudPanel · Correo · Costos</p>
+        <h2 id="lives-title">Crear tu propio hosting VPS</h2>
+        <p>Dominio, llave SSH, firewall, CloudPanel, WordPress y el costo real, en 15 minutos.</p>
         <span class="featured-link">
           Abrir el live
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -464,24 +400,18 @@
       </div>
     </a>
 
-    <div class="upcoming">
-      <article>
-        <div class="thumb">
-          <img src="assets/thumbs/002-figma.png" alt="Portada del live 02: Diseño UX/UI con Figma" width="1200" height="675" loading="lazy" />
-        </div>
+    <div class="upcoming" aria-labelledby="upcoming-title">
+      <h2 id="upcoming-title">Próximos</h2>
+      <div class="row">
+        <span class="num">02</span>
         <h3>Diseño UX/UI con Figma</h3>
-        <p>De la idea al prototipo navegable: estructura, sistema y detalles que se sienten.</p>
-        <p class="eyebrow">02 · <span>Próximamente</span></p>
-      </article>
-
-      <article>
-        <div class="thumb">
-          <img src="assets/thumbs/003-vibecoding.png" alt="Portada del live 03: Vibecoding con IA" width="1200" height="675" loading="lazy" />
-        </div>
+        <span class="status">Próximamente</span>
+      </div>
+      <div class="row">
+        <span class="num">03</span>
         <h3>Vibecoding: crea con IA</h3>
-        <p>Prompts, código y criterio para construir más rápido sin perder el control.</p>
-        <p class="eyebrow">03 · <span>Próximamente</span></p>
-      </article>
+        <span class="status">Próximamente</span>
+      </div>
     </div>
   </section>
 </main>

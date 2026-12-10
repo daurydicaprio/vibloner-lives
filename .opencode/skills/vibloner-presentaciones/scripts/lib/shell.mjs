@@ -7,7 +7,7 @@
 
 import { readFileSync } from 'node:fs';
 import { esc } from './renderers.mjs';
-import { totalMinutes } from './spec.mjs';
+import { totalMinutes, practiceSeconds, formatClock } from './spec.mjs';
 import { pad2 } from './util.mjs';
 
 export { totalMinutes };
@@ -78,11 +78,89 @@ export function composeDeck(shell, spec, slidesHtml) {
   return `${prefix}${slidesHtml}${shell.suffix}`;
 }
 
+export function buildIndice(spec) {
+  const pad = (n) => pad2(n);
+  const keyOf = (slide) => (slide.key.length === 1 ? slide.key.toUpperCase() : slide.key);
+  const clip = (text, max = 96) => {
+    const value = String(text ?? '').replace(/\s+/g, ' ').trim();
+    return value.length > max ? `${value.slice(0, max - 1)}…` : value;
+  };
+  const summarize = (value) => {
+    if (value == null) return '';
+    if (typeof value === 'string' || typeof value === 'number') return clip(value);
+    if (Array.isArray(value)) {
+      const parts = value.slice(0, 4).map((item) => {
+        if (item == null) return '';
+        if (typeof item === 'string' || typeof item === 'number') return clip(item, 42);
+        if (typeof item === 'object') {
+          const label = item.label || item.name || item.title || item.plan || item.value;
+          if (label) return clip(label, 42);
+          return clip(Object.values(item).filter((v) => ['string', 'number'].includes(typeof v)).slice(0, 2).join(' · '), 42);
+        }
+        return '';
+      }).filter(Boolean);
+      return `${value.length} × ${parts.join(' · ')}`;
+    }
+    if (typeof value === 'object') {
+      return Object.entries(value).map(([k, v]) => `${k}: ${summarize(v)}`).join(' · ');
+    }
+    return '';
+  };
+
+  const rows = spec.slides.map((slide, i) => {
+    const sub = slide.copy?.sub || '';
+    return `| ${pad(i + 1)} | \`${keyOf(slide)}\` | ${slide.type} | ${slide.title} | ${clip(sub, 72)} | ${slide.duration}s${slide.optional ? ' · opcional' : ''} |`;
+  }).join('\n');
+
+  const detail = spec.slides.map((slide, i) => {
+    const copy = slide.copy || {};
+    const fields = Object.keys(copy);
+    const data = fields
+      .filter((field) => field !== 'title' && field !== 'sub')
+      .map((field) => `  - \`${field}\`: ${summarize(copy[field])}`)
+      .join('\n');
+    return `### ${pad(i + 1)} · ${slide.title}
+
+- **Tecla:** \`${keyOf(slide)}\`
+- **Tipo:** ${slide.type}
+- **Modo:** ${slide.optional ? 'práctica opcional' : 'recorrido base'}
+- **Duración:** ${slide.duration}s
+- **Objetivo:** ${clip(slide.objective, 220)}
+- **Fuente:** ${clip(slide.source || 'no aplica.', 220)}
+- **Campos:** ${fields.length ? fields.map((field) => `\`${field}\``).join(' · ') : 'ninguno'}
+${data}`;
+  }).join('\n\n');
+
+  return `# Índice de láminas — ${spec.number ? `${spec.number} ` : ''}${spec.shortTitle || spec.title}
+
+Generado desde \`deck.json\` en cada build. No editar a mano.
+
+- **Título:** ${spec.title}
+- **Bajada:** ${spec.subtitle}
+- **Estado:** ${spec.meta.status} · versión ${spec.meta.version}
+- **Láminas:** ${spec.slides.length} · ${totalMinutes(spec)} minutos base (${spec.slides.reduce(
+    (sum, slide) => sum + (slide.optional ? 0 : slide.duration),
+    0
+  )} s)${practiceSeconds(spec) ? ` + práctica opcional ${formatClock(practiceSeconds(spec))} (${practiceSeconds(spec)} s)` : ''}
+- **Orden:** ${spec.slides.map((slide) => slide.title).join(' → ')}
+
+## Tabla
+
+| # | Tecla | Tipo | Título | Bajada | Duración |
+|---|---|---|---|---|---|
+${rows}
+
+## Detalle
+
+${detail}
+`;
+}
+
 export function buildGuion(spec) {
   const rows = spec.slides
     .map((slide, i) => {
       const key = slide.key.length === 1 ? slide.key.toUpperCase() : slide.key;
-      return `| ${pad2(i + 1)} | \`${key}\` | ${slide.title} | ${slide.type} | ${slide.duration}s | ${slide.objective} |`;
+      return `| ${pad2(i + 1)} | \`${key}\` | ${slide.title} | ${slide.type} | ${slide.duration}s${slide.optional ? ' · opcional' : ''} | ${slide.objective} |`;
     })
     .join('\n');
 
@@ -96,6 +174,7 @@ export function buildGuion(spec) {
 
 - **Tecla:** \`${key}\`
 - **Tipo:** ${slide.type}
+- **Modo:** ${slide.optional ? 'práctica opcional' : 'recorrido base'}
 - **Duración:** ${slide.duration}s
 - **Objetivo:** ${slide.objective}
 ${source}
@@ -110,7 +189,7 @@ ${source}
 
 Generado desde \`deck.json\`. No editar a mano: se reescribe en cada build.
 
-- **Duración total:** ${totalMinutes(spec)} minutos.
+- **Duración total:** ${totalMinutes(spec)} minutos base${practiceSeconds(spec) ? ` + ${formatClock(practiceSeconds(spec))} de práctica opcional` : ''}.
 - **Láminas:** ${spec.slides.length}.
 - **Público:** ${audience}
 - **Orden:** ${order}

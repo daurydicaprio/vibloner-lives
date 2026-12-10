@@ -29,6 +29,7 @@ Con la escala actual, a 1366×768 el texto renderizado mide:
 | Portada | `clamp(2.9rem, 5.55vw, 6.7rem)` | 75.8 px | 106.6 px | 46.4 px |
 | Cifra de tesis | `clamp(2.1rem, 4.2vw, 3.8rem)` | 57.4 px | 60.8 px | 33.6 px |
 | Terminal | `clamp(1.32rem, 1.9vw, 1.6rem)` | 25.9 px | 25.6 px | 21.1 px |
+| Terminal de práctica | `clamp(0.98rem, 1.25vw, 1.12rem)` | 17.1 px | 17.9 px | 15.7 px |
 | Etiquetas y tablas | 0.86–1.08 rem | 13.8–17.3 px | 13.8–17.3 px | 12 px |
 | Fuente al pie | `0.72rem` | 11.5 px | 11.5 px | excepción |
 | Chrome | 0.68–0.72 rem | 10.9–11.5 px | 10.9–11.5 px | excepción |
@@ -36,6 +37,12 @@ Con la escala actual, a 1366×768 el texto renderizado mide:
 Los SVG se miden por su tamaño efectivo: `font-size` del viewBox multiplicado
 por la escala del `getScreenCTM()`. Un `18px` dentro de un `viewBox="0 0 1140
 370"` que se pinta a 1140 px mide 18 px; un `11px` mide 11 px y no pasa.
+
+La **terminal de práctica** usa una escala menor que la terminal de concepto:
+los comandos reales son largos y cada fila debe seguir completa y copiable. A
+1366×768 mide 17,1 px, casi el doble del piso de 12 px; la fila completa manda
+sobre el tamaño de la letra. Si un comando no cabe a esa escala, se parte en dos
+líneas físicas con continuación, no se baja más el `font-size`.
 
 ---
 

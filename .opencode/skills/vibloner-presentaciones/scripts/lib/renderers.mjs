@@ -17,6 +17,10 @@ export function esc(value) {
   return String(value ?? '').replace(/[&<>"']/g, (ch) => ESC[ch]);
 }
 
+function inline(value) {
+  return esc(value).replace(/`([^`]+)`/g, '<code>$1</code>');
+}
+
 function ico(name, cls = 'icon') {
   const classes = cls.split(/\s+/).includes('icon') ? cls : `icon ${cls}`;
   return `<svg class="${esc(classes)}" aria-hidden="true"><use href="#i-${esc(name)}"></use></svg>`;
@@ -301,43 +305,24 @@ function requirements(slide) {
   const { copy } = slide;
   const items = copy.items
     .map(
-      (item, i) => `        <li class="req__item" style="--i:${i}">
+      (item, i) => `        <li class="req__item anim d${Math.min(i + 1, 4)}" style="--i:${i}">
           <span class="req__icon">${ico(item.icon)}</span>
           <span class="req__copy">
             <b>${esc(item.label)}</b>
             <span>${esc(item.text)}</span>
           </span>
-          <span class="req__num" aria-hidden="true">0${i + 1}</span>
         </li>`
-    )
-    .join('\n');
-
-  const units = copy.items
-    .map(
-      (item, i) => `            <g class="req__unit" style="--i:${i}">
-              <rect x="96" y="${54 + i * 56}" width="168" height="42" rx="9"></rect>
-              <circle class="req__led" cx="114" cy="${75 + i * 56}" r="4"></circle>
-              <path class="req__trace" d="M132 ${75 + i * 56}h112"></path>
-            </g>`
     )
     .join('\n');
 
   return stage(
     `${header(copy, 'h2', true)}
-      <div class="req">
-        <div class="req__art anim d2">
-          <svg viewBox="0 0 360 400" role="img" aria-label="Servidor con CPU, RAM, disco, red y una IP propia">
-            <rect class="req__body" x="62" y="18" width="236" height="364" rx="20"></rect>
-            <rect class="req__screen" x="96" y="330" width="168" height="30" rx="6"></rect>
-${units}
-            <path class="req__signal" d="M112 345h16l8-7 8 14 8-7h42"></path>
-          </svg>
-        </div>
-        <ul class="req__list">
+      <ul class="req__list">
 ${items}
-        </ul>
-      </div>
+      </ul>
       ${copy.note ? `<p class="specs__note anim d4">${esc(copy.note)}</p>` : ''}`
+    ,
+    'stage stage--req'
   );
 }
 
@@ -557,6 +542,10 @@ function shared(slide) {
               <rect class="share__quota-fill" x="78" y="184" width="196" height="12" rx="6"></rect>
             </svg>
           </div>
+          <div class="share__legend">
+            <span><i class="share__swatch share__swatch--hot"></i>Tu web</span>
+            <span><i class="share__swatch"></i>Otros sitios</span>
+          </div>
           <div class="share__copy">
             <h3 class="share__title">${esc(copy.shared.name)}</h3>
             <p class="share__line">${esc(copy.shared.line)}</p>
@@ -575,6 +564,10 @@ function shared(slide) {
               <path class="share__gauge" d="M78 184h214"></path>
               <path class="share__gauge-fill" d="M78 184h82"></path>
             </svg>
+          </div>
+          <div class="share__legend">
+            <span><i class="share__swatch share__swatch--vps"></i>Tu web</span>
+            <span><i class="share__swatch share__swatch--free"></i>Recursos libres</span>
           </div>
           <div class="share__copy">
             <h3 class="share__title share__title--vps">${esc(copy.vps.name)}</h3>
@@ -624,7 +617,7 @@ ${items}
 function coverage(slide, ctx) {
   const { copy } = slide;
   const W = 950;
-  const H = 520;
+  const H = 620;
   const p = copy.projection || {
     xScale: W / 360,
     xOffset: W / 2,
@@ -655,8 +648,11 @@ function coverage(slide, ctx) {
     return `<circle class="${cls}" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r}"></circle>`;
   };
 
+  const home = copy.home || { name: 'República Dominicana', lon: -69.93, lat: 18.47 };
+  const homePoint = project(home.lon, home.lat);
+
   const labels = allPoints
-    .filter((point) => point.label)
+    .filter((point) => point.name === home.name && point.label)
     .map((point) => {
       const base = project(point.lon, point.lat);
       const cx = base.x + (point.offset?.[0] || 0) + (point.labelOffset?.[0] || 0);
@@ -664,9 +660,6 @@ function coverage(slide, ctx) {
       return `<text class="cov__label" x="${cx.toFixed(1)}" y="${cy.toFixed(1)}" text-anchor="${esc(point.anchor || 'start')}">${esc(point.label)}</text>`;
     })
     .join('\n            ');
-
-  const home = copy.home || { name: 'Santo Domingo', lon: -69.93, lat: 18.47 };
-  const homePoint = project(home.lon, home.lat);
 
   const arcs = (copy.arcs || [])
     .map((name) => {
@@ -697,9 +690,8 @@ function coverage(slide, ctx) {
               <span class="cov__row-head">
                 <span class="cov__dot cov__dot--${esc(row.tone)}" aria-hidden="true"></span>
                 <b>${esc(row.name)}</b>
-                <span class="cov__row-value">${row.regions}</span>
+                <span class="cov__row-value">${row.regions} ${row.regions === 1 ? 'región' : 'regiones'}</span>
               </span>
-              <span class="cov__row-bar" role="img" aria-label="${row.regions} regiones en América Latina"><i style="--fill:${Math.min(1, row.regions / 3)}"></i></span>
               <span class="cov__row-note">${esc(row.note)}</span>
             </li>`
     )
@@ -711,19 +703,14 @@ function coverage(slide, ctx) {
         <div class="cov__mapcol">
           <div class="cov__map anim d2">
             <img class="cov__world" src="${ctx.asset('world-map.svg')}" alt="Mapa del mundo con las regiones de Vultr, DigitalOcean y Hetzner" />
-            <svg class="cov__pins" viewBox="0 0 950 520" role="img" aria-label="Santo Domingo y las regiones de Vultr, DigitalOcean y Hetzner sobre el mapa del mundo">
+            <svg class="cov__pins" viewBox="0 0 950 620" role="img" aria-label="República Dominicana y las regiones de Vultr, DigitalOcean y Hetzner sobre el mapa del mundo">
               ${arcs}
-              <circle class="cov__pulse" cx="${homePoint.x.toFixed(1)}" cy="${homePoint.y.toFixed(1)}" r="11"></circle>
-              <circle class="cov__pulse cov__pulse--late" cx="${homePoint.x.toFixed(1)}" cy="${homePoint.y.toFixed(1)}" r="11"></circle>
-              <circle class="cov__pin cov__pin--home" cx="${homePoint.x.toFixed(1)}" cy="${homePoint.y.toFixed(1)}" r="8.5"></circle>
+              <circle class="cov__pulse" cx="${homePoint.x.toFixed(1)}" cy="${homePoint.y.toFixed(1)}" r="7"></circle>
+              <circle class="cov__pulse cov__pulse--late" cx="${homePoint.x.toFixed(1)}" cy="${homePoint.y.toFixed(1)}" r="7"></circle>
+              <circle class="cov__pin cov__pin--home" cx="${homePoint.x.toFixed(1)}" cy="${homePoint.y.toFixed(1)}" r="5"></circle>
               ${pins}
               ${labels}
             </svg>
-          </div>
-          <div class="cov__legend anim d3" aria-hidden="true">
-            <span><i class="cov__dot cov__dot--vultr"></i>Vultr</span>
-            <span><i class="cov__dot cov__dot--do"></i>DigitalOcean</span>
-            <span><i class="cov__dot cov__dot--hetzner"></i>Hetzner</span>
           </div>
         </div>
         <div class="cov__side">
@@ -770,10 +757,8 @@ function mailgate(slide) {
       <div class="mail__body anim d3">
         <div class="mail__steps">
 ${steps}
-        </div>
-        <div class="mail__ok">
-          ${ico('check')}
-          <div>
+          <div class="mail__ok anim d4">
+            <span class="mail__step-icon">${ico('check')}</span>
             <b>${esc(copy.okTitle)}</b>
             <span>${esc(copy.okText)}</span>
           </div>
@@ -812,34 +797,36 @@ ${rows}
 function ssh(slide) {
   const { copy } = slide;
   return stage(
-    `${header(copy)}
+    `${header(copy, 'h2', true)}
       <div class="ssh">
         <div class="ssh__term anim d2">
           <div class="term__bar"><span></span><span></span><span></span></div>
-          <pre class="term__code"><span class="term__prompt">$</span> ${esc(copy.command)}</pre>
-          <div class="ssh__keys">
-            <div class="ssh__key ssh__key--private">
-              ${ico('lock')}
-              <div><b>${esc(copy.private.label)}</b><span>${esc(copy.private.text)}</span></div>
-            </div>
-            <div class="ssh__key ssh__key--public">
-              ${ico('key-round')}
-              <div><b>${esc(copy.public.label)}</b><span>${esc(copy.public.text)}</span></div>
-            </div>
-          </div>
+          <pre class="term__code term__code--two">
+            <span class="term__line"><span class="term__prompt">$</span> ${esc(copy.command)}</span>
+            <span class="term__line"><span class="term__prompt">$</span> ${esc(copy.copyCommand)}</span>
+            <span class="term__line"><span class="term__prompt">$</span> ${esc(copy.connect)}</span>
+          </pre>
         </div>
         <div class="ssh__diagram anim d3">
-          <div class="ssh__node">
+          <div class="ssh__node ssh__node--local">
             ${ico('terminal')}
             <span>Tu máquina</span>
+            <span class="ssh__keytag ssh__keytag--private">
+              ${ico('lock')} ${esc(copy.private.label)}
+            </span>
+            <small>${esc(copy.private.text)}</small>
           </div>
-          <div class="ssh__travel">
-            <span class="ssh__dash"></span>
-            ${ico('key-round', 'ssh__flying')}
+          <div class="ssh__link" aria-hidden="true">
+            <span class="ssh__link-line"></span>
+            <span class="ssh__fly">${ico('key-round')}</span>
           </div>
           <div class="ssh__node ssh__node--server">
             ${ico('server')}
             <span>El VPS</span>
+            <span class="ssh__keytag ssh__keytag--public">
+              ${ico('key-round')} ${esc(copy.public.label)}
+            </span>
+            <small>${esc(copy.public.text)}</small>
           </div>
         </div>
         <ul class="ssh__points anim d4">
@@ -871,10 +858,6 @@ function sshuser(slide) {
     .map((line) => `<span>${esc(line)}</span>`)
     .join('\n            ');
 
-  const checks = copy.checks
-    .map((check) => `<span class="user__check">${ico('check')} ${esc(check)}</span>`)
-    .join('\n          ');
-
   return stage(
     `${header(copy, 'h2', true)}
       <div class="user">
@@ -889,16 +872,84 @@ ${steps}
           <pre class="term__code term__code--tight">
             ${lines}
           </pre>
-          <div class="user__checks">
-          ${checks}
-          </div>
         </div>
       </div>`
   );
 }
 
 /* ------------------------------------------------------------------ */
-/* 19 · Firewall                                                      */
+/* 19 · Práctica de terminal                                          */
+/* ------------------------------------------------------------------ */
+function terminal(slide) {
+  const { copy } = slide;
+  const lines = Array.isArray(copy.lines) ? copy.lines : [];
+
+  const rows = lines
+    .map((line, i) => {
+      const item = typeof line === 'string' ? { cmd: line } : line || {};
+      const kind = item.kind === 'file' ? 'file' : item.kind === 'comment' ? 'comment' : 'cmd';
+      const prompt = kind === 'file' ? '' : kind === 'comment' ? '#' : '$';
+      return `          <div class="term__row term__row--${kind}" style="--i:${i}">
+            <span class="term__prompt" aria-hidden="true">${prompt ? esc(prompt) : '&nbsp;'}</span>
+            <span class="term__cmd">${esc(item.cmd || '')}</span>
+          </div>`;
+    })
+    .join('\n');
+
+  const notes = (copy.notes || [])
+    .map(
+      (note) => `          <div class="practice__note">
+            <span class="practice__note-icon">${ico(note.icon || 'check')}</span>
+            <p><b>${esc(note.title)}</b><span>${inline(note.text)}</span></p>
+          </div>`
+    )
+    .join('\n');
+
+  const web = copy.web
+    ? `            <div class="practice__web">
+              <span class="practice__note-icon">${ico(copy.web.icon || 'globe')}</span>
+              <p><b>${esc(copy.web.title)}</b><span>${inline(copy.web.text)}</span></p>
+            </div>`
+    : '';
+
+  const aside = copy.aside
+    ? `            <div class="practice__aside">
+              <span class="practice__note-icon">${ico(copy.aside.icon || 'arrow-right')}</span>
+              <p><b>${esc(copy.aside.title)}</b><span>${inline(copy.aside.text)}</span></p>
+            </div>`
+    : '';
+
+  const extra = web || aside
+    ? `        <div class="practice__extra">
+${[web, aside].filter(Boolean).join('\n')}
+        </div>`
+    : '';
+
+  return stage(
+    `${header(copy, 'h2', true)}
+      <div class="practice">
+        <div class="practice__term anim d2">
+          <div class="term__bar"><span></span><span></span><span></span></div>
+          <div class="term__screen" role="group" aria-label="Secuencia de comandos">
+${rows}
+          </div>
+        </div>
+        <div class="practice__foot anim d3">
+          <div class="practice__notes">
+${notes}
+          </div>
+          <div class="practice__check">
+            <span class="practice__note-icon">${ico('check')}</span>
+            <p><b>Antes de seguir</b><span>${inline(copy.checkpoint)}</span></p>
+          </div>
+${extra}
+        </div>
+      </div>`
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* 20 · Firewall                                                      */
 /* ------------------------------------------------------------------ */
 function firewall(slide) {
   const { copy } = slide;
@@ -935,6 +986,7 @@ function cloudpanel(slide) {
   const reqs = copy.requirements
     .map(
       (req, i) => `          <div class="panel__req anim d${Math.min(i + 2, 4)}">
+            <span class="panel__req-icon">${ico(req.icon)}</span>
             <b>${esc(req.value)}</b><span>${esc(req.unit)}</span>
             <small>${esc(req.label)}</small>
           </div>`
@@ -944,6 +996,10 @@ function cloudpanel(slide) {
   const command = copy.command
     .map((line) => `<span>${esc(line)}</span>`)
     .join('\n            ');
+
+  const access = copy.access
+    ? `          <p class="panel__access anim d3">${ico('shield-check')} <span>${inline(copy.access)}</span></p>`
+    : '';
 
   const stats = copy.panel.stats
     .map(
@@ -970,6 +1026,7 @@ ${reqs}
             ${command}
             </pre>
           </div>
+${access}
         </div>
         <div class="panel__right anim d2">
           <div class="browser">
@@ -1000,9 +1057,11 @@ ${stats}
 function wordpress(slide, ctx) {
   const { copy } = slide;
   const usage = Number(copy.usage) || 0;
-  const circumference = 2 * Math.PI * 88;
-  const dash = (circumference * (1 - usage / 100)).toFixed(1);
-  const circ = circumference.toFixed(1);
+  const filled = Math.round(usage);
+  const blocks = Array.from({ length: 100 }, (_, i) => {
+    const on = i < filled ? ' is-on' : '';
+    return `<span class="wp__block${on}" style="--i:${i}"></span>`;
+  }).join('');
   const reasons = (copy.reasons || [])
     .map(
       (reason, i) => `            <li class="wp__reason anim d${Math.min(i + 2, 4)}">${ico('check')} <span>${esc(reason)}</span></li>`
@@ -1013,33 +1072,23 @@ function wordpress(slide, ctx) {
     `${header(copy, 'h2', true)}
       <div class="wp">
         <div class="wp__chart anim d2">
-          <div class="wp__ring-wrap">
-            <svg class="wp__ring" viewBox="0 0 220 220" role="img" aria-label="WordPress está en el ${esc(String(copy.usage).replace('.', ','))} % de todos los sitios web">
-              <circle class="wp__ring-track" cx="110" cy="110" r="88"></circle>
-              <circle class="wp__ring-fill" cx="110" cy="110" r="88" style="--circ:${circ}; --dash:${dash}"></circle>
-            </svg>
-            <div class="wp__ring-center">
-              <span class="wp__pct"><span class="count" data-count="${esc(copy.usage)}" data-decimals="1">${esc(String(copy.usage).replace('.', ','))}</span><small>%</small></span>
-              <span class="wp__pct-label">${esc(copy.usageLabel)}</span>
-            </div>
+          <div class="wp__pct-row">
+            <span class="wp__pct"><span class="count" data-count="${esc(copy.usage)}" data-decimals="1">${esc(String(copy.usage).replace('.', ','))}</span><small>%</small></span>
+            <span class="wp__pct-label">${esc(copy.usageLabel)}</span>
           </div>
+          <div class="wp__waffle" role="img" aria-label="WordPress está en el ${esc(String(copy.usage).replace('.', ','))} % de todos los sitios web: ${filled} de cada 100 bloques">
+${blocks}
+          </div>
+          <p class="wp__legend">Cada bloque es 1 % de los sitios web.</p>
         </div>
         <div class="wp__panel anim d3">
           <div class="wp__brandline">
             <img class="wp__mark" src="${ctx.asset('icons/si-wordpress.svg')}" alt="" />
-            <div>
-              <b>WordPress</b>
-              <span>${esc(copy.stack)}</span>
-            </div>
+            <b>WordPress</b>
           </div>
           <ul class="wp__reasons">
 ${reasons}
           </ul>
-        </div>
-        <div class="wp__cms anim d4">
-          <span class="wp__cms-label">${esc(copy.cmsLabel)}</span>
-          <span class="wp__cms-track" aria-hidden="true"><i style="--w:${pct(copy.cmsShare, 100).toFixed(1)}%"></i></span>
-          <b class="wp__cms-value">${esc(String(copy.cmsShare).replace('.', ','))} %</b>
         </div>
       </div>`,
     'stage stage--wp'
@@ -1149,8 +1198,7 @@ function verdict(slide) {
   const columns = copy.columns
     .map(
       (column, i) => `        <div class="verdict__col verdict__col--${esc(column.tone)} anim d${i + 2}">
-          ${column.tone === 'accent' ? '<span class="verdict__frame" aria-hidden="true"></span>' : ''}
-          <div class="verdict__head">
+${column.tone === 'accent' ? '          <span class="verdict__frame" aria-hidden="true"></span>\n' : ''}          <div class="verdict__head">
             <h3>${esc(column.name)}</h3>
             <span>${esc(column.tag)}</span>
           </div>
@@ -1273,6 +1321,33 @@ function closing(slide, ctx) {
   );
 }
 
+/* ------------------------------------------------------------------ */
+/* 18 · Qué puede fallar                                              */
+/* ------------------------------------------------------------------ */
+function troubleshoot(slide) {
+  const { copy } = slide;
+  const rows = copy.items
+    .map(
+      (item, i) => `        <div class="fail__row anim d${Math.min(i + 1, 4)}">
+          <span class="fail__symptom">${ico(item.icon)} <b>${esc(item.label)}</b></span>
+          <span class="fail__fix">${esc(item.text)}</span>
+        </div>`
+    )
+    .join('\n');
+
+  return stage(
+    `${header(copy, 'h2', true)}
+      <div class="fail">
+        <div class="fail__head anim d1">
+          <span>Síntoma</span>
+          <span>Qué haces</span>
+        </div>
+${rows}
+      </div>
+      ${copy.note ? `<p class="fail__note anim d4">${esc(copy.note)}</p>` : ''}`
+  );
+}
+
 const RENDERERS = {
   cover,
   statement,
@@ -1289,8 +1364,10 @@ const RENDERERS = {
   coverage,
   mailgate,
   ladder,
+  troubleshoot,
   ssh,
   sshuser,
+  terminal,
   firewall,
   cloudpanel,
   wordpress,
@@ -1313,11 +1390,12 @@ export function renderSlide(slide, ctx) {
   const dataSource = slide.source
     ? ` data-source="${esc(slide.source)}"`
     : '';
+  const dataOptional = slide.optional ? ' data-optional="true"' : '';
 
   return `  <!-- ${String(slide.index).padStart(2, '0')} · ${esc(slide.title)} -->
   <section class="${classes.join(' ')}" data-key="${esc(slide.key)}" data-title="${esc(
     slide.title
-  )}" aria-label="${esc(slide.title)}"${dataSource}>
+  )}" aria-label="${esc(slide.title)}"${dataSource}${dataOptional}>
 ${renderer(slide, ctx)}
   </section>`;
 }

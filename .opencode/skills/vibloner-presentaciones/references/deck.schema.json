@@ -54,6 +54,7 @@
               "ladder",
               "ssh",
               "sshuser",
+              "terminal",
               "firewall",
               "cloudpanel",
               "wordpress",
@@ -65,6 +66,8 @@
             ]
           },
           "duration": { "type": "number", "minimum": 1 },
+          "optional": { "type": "boolean" },
+          "practice": { "type": "number" },
           "objective": { "type": "string" },
           "source": {
             "oneOf": [

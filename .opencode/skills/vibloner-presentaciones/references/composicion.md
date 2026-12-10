@@ -225,20 +225,34 @@ La “vida” la pone el movimiento del gráfico, no un adorno.
 
 ### 3.16 `ssh` — Llave SSH
 
-- Terminal con el comando `ssh-keygen` a la izquierda.
+- Terminal con `ssh-keygen -f ~/.ssh/my-ssh-key`,
+  `ssh-copy-id -i ~/.ssh/my-ssh-key.pub` y la conexión con `-i` y `-p 22`.
 - Debajo, dos llaves: privada (se queda) y pública (viaja).
 - A la derecha, diagrama de tu máquina → VPS con la llave viajando.
-- Tres puntos de cierre: genera, copia, nunca compartas la privada.
+- Cuatro puntos de cierre: genera, copia la pública, conecta con la privada,
+  nunca compartas la privada.
 
 ### 3.17 `sshuser` — Usuario con sudo y SSH endurecido
 
 - Tres pasos numerados con su comando: crear usuario, dar sudo, copiar llave.
-- A la derecha, terminal con `/etc/ssh/sshd_config.d/99-hardening.conf`:
+- A la derecha, terminal con `/etc/ssh/sshd_config.d/00-hardening.conf`:
   `Port 2026`, `PermitRootLogin no`, `PasswordAuthentication no`,
-  `PubkeyAuthentication yes`.
+  `KbdInteractiveAuthentication no`, `PubkeyAuthentication yes`.
 - Cuatro checks en una línea o en 2 × 2: usuario con sudo, puerto 2026, solo
   llave, sin contraseña.
-- Cierra con la prueba `ssh -p 2026 vibloner@MY-IP-SERVER`.
+- Cierra con la prueba `ssh -i ~/.ssh/my-ssh-key -p 2026 vibloner@203.0.113.10`.
+
+### 3.17b `terminal` — Práctica de comandos
+
+- Terminal ancha con una fila por comando, revelado línea por línea al entrar.
+- La línea activa en `--text`; las anteriores en `--muted`; cursor en la activa.
+- Debajo, tres celdas: dos notas con icono, el checkpoint y una salida lateral
+  (web del proveedor, ruta alternativa o advertencia).
+- Tarjeta `term__bar` y fondo `--surface`; sin borde decorativo extra.
+- La fila completa manda: si un comando no cabe, se parte con continuación antes
+  de reducir la letra. Piso de 12 px; escala de práctica 15,7–17,9 px.
+- `A` pausa el revelado; `prefers-reduced-motion` muestra todo, sin cursor.
+- El chrome muestra `PRÁCTICA · OPCIONAL` cuando la lámina lleva `optional`.
 
 ### 3.18 `firewall` — Puertos
 

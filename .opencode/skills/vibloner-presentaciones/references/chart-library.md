@@ -1,6 +1,6 @@
 # Biblioteca de gráficos
 
-Estado: **inventario del deck 001 v10.0.0 (25 láminas)**. Cada gráfico se
+Estado: **inventario del deck 001 v11.1.0 (29 láminas)**. Cada gráfico se
 documenta con la pregunta que responde, su forma de datos y su animación.
 
 Regla común: un gráfico por idea, un solo acento, sin sombras ni 3D, y estado

@@ -3,6 +3,54 @@
 Registro de las decisiones de diseño y su motivo. Sirve para no repetir errores
 y para explicar por qué el deck se ve como se ve.
 
+## 2026-12-10 — Deck 001 v11.1.0: una capa de práctica sin tocar las animaciones
+
+**Contexto.** Las láminas 19–21 explican la llave, el firewall y el usuario con
+animaciones que funcionan en vivo. Faltaba la secuencia real de comandos: el
+orden, el archivo correcto y las comprobaciones antes de cerrar la puerta. La
+propuesta de reemplazar 19–21 se descartó: se pierde lo que mejor se recuerda.
+
+**Decisión.** Se suma un bloque opcional de cuatro terminales después de la 21,
+antes de CloudPanel. El recorrido base sigue en 15 minutos (900 s); la práctica
+suma 3:25 (205 s) y se marca como opcional en el chrome, el índice y el guion.
+Teclas nuevas: `S`, `D`, `G`, `H`; CloudPanel, WordPress, costos y cierre pasan a
+`C`, `V`, `N`, `K`. Total: 29 láminas.
+
+- **22 · La llave en tu máquina.** `ssh-keygen -f ~/.ssh/my-ssh-key`, `cat` de la
+  `.pub` y conexión con `-i` (privada) y `-p 22`. La pública es la que se pega en
+  la web del proveedor; la privada no viaja.
+- **23 · El usuario y su llave.** Actualizar, crear usuario, dar `sudo` y copiar
+  `authorized_keys` con `install` (700/600). La ruta A —root copia la llave— es
+  la principal por rapidez y por menos pasos. La ruta B —segunda llave y
+  `ssh-copy-id`— queda como salida lateral, siempre antes de cerrar la
+  contraseña. El orden es el contenido: sin llave para el usuario, el hardening
+  deja fuera al usuario nuevo.
+- **24 · Cierra el SSH.** `00-hardening.conf` en vez de `99-`: OpenSSH usa el
+  primer valor y un `50-cloud-init.conf` puede ganar. La configuración cierra
+  contraseña y teclado interactivo (`KbdInteractiveAuthentication no`), porque
+  `UsePAM yes` puede dejar abierta esa vía aunque `PasswordAuthentication` esté
+  en `no`. `sshd -t` valida sintaxis; `sshd -T` confirma la configuración
+  efectiva. `systemctl reload ssh` y prueba desde una segunda terminal sin
+  cerrar la primera.
+- **25 · Los puertos en las dos capas.** UFW con 2026, 80/443 y 8443; el firewall
+  del proveedor con los mismos puertos. El 22 se cierra solo cuando el 2026 ya
+  funciona. 8443 se restringe a la IP del panel cuando se pueda.
+- **CloudPanel** conserva su lámina y gana una nota: pide root por los scripts
+  del instalador; otros paneles aceptan `sudo`. La regla es la documentación.
+
+**Animación de terminal.** Revelado línea por línea al entrar: cada comando
+aparece en `--text`, el anterior pasa a `--muted` y el cursor parpadea solo en la
+línea activa. Una pasada, sin bucle; el único bucle es el cursor. `A` pausa y
+`prefers-reduced-motion` muestra todas las líneas de golpe, sin cursor. La
+terminal de práctica mide 17,1 px a 1366×768: por encima del piso de 12 px y por
+debajo de los 21 px de la terminal de concepto, porque aquí manda la longitud de
+los comandos y cada fila debe seguir siendo copiable.
+
+**Costo.** El bloque no se mete en los 15 minutos. Si hay tiempo se hace; si no,
+`C` salta a CloudPanel y la práctica queda en el deck para repetirla. La IP de
+ejemplo se unifica en `203.0.113.10` (rango de documentación) para que los
+comandos de las láminas 19, 21, 22, 23, 24 y 25 sean consistentes.
+
 ## 2026-12-08 — Deck 001 v2.0.0: comparar infraestructura, no instalar
 
 **Contexto.** El deck anterior era un speedrun de instalación: dominio, DNS,
@@ -211,26 +259,25 @@ contraste se mide, no se estima.
 
 ## 2026-12-07 — CloudPanel: requisitos exactos
 
-**Decisión.** La lámina 15 usa los requisitos oficiales, no un resumen vago:
+**Decisión.** La lámina 22 usa los requisitos oficiales, no un resumen vago:
 
 - **Debian 12–13 o Ubuntu 22–26.**
 - **2 GB de RAM mínimo**; con 1 GB el instalador se queda sin aire.
 - **10 GB mínimo, 20 GB recomendado.** El mínimo oficial es 10 GB; 20 GB es el
   consejo para el panel, la base y el primer sitio.
-- **MySQL 8.4** al instalar; MariaDB también vale, pero no se cambia a la
-  ligera.
+- **MariaDB 11.4** al instalar, con `DB_ENGINE=MARIADB_11.4`. Es una opción
+  documentada del instalador para Ubuntu 24.04.
 
-La terminal va como apoyo, con el instalador oficial y la verificación
-`sha256sum -c`:
+La terminal va como apoyo, con el instalador oficial:
 
 ```bash
 curl -sS https://installer.cloudpanel.io/ce/v2/install.sh -o install.sh
-echo "<sha256> install.sh" | sha256sum -c
-sudo DB_ENGINE=MYSQL_8.4 bash install.sh
+sudo DB_ENGINE=MARIADB_11.4 bash install.sh
 ```
 
 **Motivo.** El comando de una línea `curl | sudo bash` era cómodo y peligroso.
-Verificar la huella antes de ejecutar es el hábito que el deck quiere dejar.
+El proyecto usa MariaDB para no atarse a la licencia de MySQL y para que la base
+del sitio sea la misma que se documenta en el resto del curso.
 
 ## 2026-12-07 — WordPress: 38 %, 57 %, GPL y PHP
 
@@ -920,3 +967,56 @@ seguirse con el dedo.
 `title:audit --strict` y `legibility:audit --include-svg --strict` sin
 hallazgos. Capturas de 03, 20, 21 y 22 a 1366×768 y 1920×1080, claro y oscuro.
 Índice revisado a 1366×2400, 1920×1080 y 390 px.
+
+## 2026-12-10 — v11: el live se reordena, se poda y se hace legible
+
+**Problema.** La emisión se alargaba y varias láminas explicaban lo mismo con
+otra forma. El veredicto llegaba antes de la comparación que lo sostenía; la
+escalera de precios repetía la tabla de proveedores y de costos; y la portada
+del índice pesaba más que el live.
+
+**Decisión.**
+
+- **Veredicto en 06**, justo después de «No estoy en contra del compartido».
+  Las teclas se reasignan por posición: `1 2 3 4 5 6 7 8 9 0 q w e r y u i o p
+  z x c v n k`.
+- **«Facturación» se sustituye por «Qué puede fallar» (18).** Cinco síntomas
+  con su arreglo: DNS, 8443, SSL, SSH y correo. Se diagnostica la capa, no se
+  reinstala.
+- **Requisitos (10)** deja de ser una lista con números y pasa a cinco tarjetas
+  horizontales: CPU, RAM, disco, red e IP. El titular es «Alquilas una
+  máquina».
+- **Compartido o VPS (14)** gana leyendas en las ilustraciones y viñetas
+  alineadas a la izquierda; la comparación se lee sin explicar el dibujo.
+- **Cobertura (16)** usa el viewBox real del mapa (950×620), un solo pin local
+  pequeño con pulso y una sola etiqueta: «República Dominicana». Las regiones
+  se cuentan a la derecha; no se dibujan barras.
+- **Correo (17)** convierte los tres pasos y «Si te lo aprueban» en cuatro
+  tarjetas del mismo ancho y alto. La aprobación conserva el color de acento y
+  el check.
+- **Llave SSH (19)** centra titular y bajada, acerca la terminal al diagrama y
+  separa las llaves: privada local en cian, pública en el VPS en el rojo de la
+  lámina anterior. La terminal muestra los tres comandos: generar el par con
+  `-f ~/.ssh/my-ssh-key`, copiar la pública con `ssh-copy-id -i
+  ~/.ssh/my-ssh-key.pub` y conectar con `-i ~/.ssh/my-ssh-key -p 22`. La `.pub`
+  solo se usa para copiar; la conexión usa la privada, que no lleva extensión. Una llavecita viaja por la línea punteada desde tu
+  máquina hasta el VPS, con un halo suave; es el único bucle de la lámina.
+- **Firewall (20)** muestra el puerto **22** por defecto, no el 2026.
+- **Usuario y SSH (21)** integra `nano` en la instalación de lo básico, quita
+  los chips de chequeo y alinea los cinco pasos con la terminal.
+- **CloudPanel (22)** usa **MariaDB 11.4**, requisitos con iconos y una ventana
+  de instalación más ancha.
+- **WordPress (23)** cambia el anillo por un waffle de 100 bloques: 38
+  encendidos. Sin barra de CMS ni stack bajo el nombre.
+- **Costos (24)** separa la tabla del párrafo y usa Hostinger **Unlimited**
+  ($16,99/mes de renovación).
+- **Índice raíz** se reduce a hero corto, un live destacado y una lista de
+  próximos sin miniaturas.
+- **`INDICE.md`** se genera en cada build con posición, tecla, tipo, título,
+  bajada, duración, objetivo, fuente, campos y resumen de datos.
+
+**Motivo.** El live se sigue con el dedo: cada lámina responde una pregunta y
+deja una sola idea. El índice de láminas permite decidir qué se queda sin leer
+el HTML.
+
+**Estado.** 25 láminas, 900 s, v11.0.0.

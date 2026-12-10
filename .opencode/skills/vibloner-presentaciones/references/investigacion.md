@@ -33,7 +33,7 @@ Contenido confirmado por el autor y cerrado en el deck:
   y GoDaddy) para contrastar la renovación.
 - **CloudPanel**, **WordPress**, **OpenSSH** y el firewall: el recorrido técnico
   del live.
-- **15 minutos** y **25 láminas**: recorrido técnico, comparación de costos, el intercambio entre compartido y VPS, y reparto de servicios.
+- **15 minutos base + práctica opcional**: recorrido técnico, comparación de costos, el intercambio entre compartido y VPS, y reparto de servicios.
 - La recomendación de Vultr es editorial; los referidos no se suman al precio.
 
 El detalle de cada cifra y su fuente están en

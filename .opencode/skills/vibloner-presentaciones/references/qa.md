@@ -76,11 +76,11 @@ mide desbordes y guarda las capturas a 390 reales. Ese es el resultado que vale;
 el de `--window-size=390` solo sirve como aproximación. El deck no se valida a
 390: es una pieza 16:9.
 
-Hoja de contacto de las 25 láminas:
+Hoja de contacto de las 29 láminas:
 
 ```bash
 cd /tmp/opencode/vibloner-deck/shots
-montage slide-*.png -tile 5x5 -geometry 480x270+4+4 \
+montage slide-*.png -tile 6x5 -geometry 480x270+4+4 \
   -background '#333' sheet-1366.png
 ```
 
@@ -490,3 +490,37 @@ reducido.
   caben sin desbordar el terminal.
 - **Índice:** 1366×2400, 1920×1080 y 390 px; sin scroll horizontal, sin
   microtexto decorativo y con el tema persistente.
+
+## 11. Registro de la pasada v11.1.0
+
+**Fecha:** 10 de diciembre de 2026. **Deck 001 v11.1.0.** **29 láminas**
+(15 minutos base + 3:25 de práctica opcional).
+
+Cambio: se suma el bloque `terminal` 22–25 después de la 21, sin tocar las
+animaciones de 19–21. CloudPanel, WordPress, costos y cierre se renumeran a
+26–29 y cambian a `C V N K`; la práctica usa `S D G H`.
+
+**Método.** `deck:build -- 001`, `deck:check --strict`,
+`title:audit --strict` y `legibility:audit --include-svg --strict`. Capturas con
+Chromium headless a 1366×768 y 1920×1080, claro y oscuro, con movimiento
+reducido. Se revisó además el revelado sin movimiento reducido con
+`--virtual-time-budget=1300` y `5200`.
+
+**Resultado:**
+
+- **0 hallazgos** en las cuatro validaciones.
+- **22–25:** el terminal, las notas, el checkpoint y la salida lateral caben a
+  1366 y 1920, claro y oscuro. La fila más larga (`install` de
+  `authorized_keys`) se lee completa con el cursor.
+- **Revelado:** a 1,3 s se ven tres líneas; a 5,2 s, todas. Las anteriores pasan
+  a `--muted`, la activa conserva `--text` y el cursor acompaña la línea que
+  acaba de aparecer. Movimiento reducido muestra todo de golpe.
+- **Chrome:** el sello «PRÁCTICA · OPCIONAL» aparece solo en 22–25; los 29 dots
+  caben a 1366.
+- **21 y 26:** el archivo `00-hardening.conf` con
+  `KbdInteractiveAuthentication no` y la nota de root frente a `sudo` caben sin
+  recortar la terminal ni la fuente al pie.
+- **Modal:** «29 láminas» y los rangos `20–21`, `22–25`, `26–29`.
+
+**Alcance:** la portada no cambió; la miniatura del índice no requiere
+regeneración. La práctica no altera los 15 minutos base.

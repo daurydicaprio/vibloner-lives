@@ -4,14 +4,15 @@ Ficha de datos del deck. Cada cifra que aparece en pantalla tiene aquí su
 origen, su fecha de consulta y la cuenta que la respalda. Fecha de corte:
 **9 de diciembre de 2026**.
 
-El live dura 15 minutos y muestra el recorrido completo: dominio, DNS, llave
-SSH, VPS, firewall, CloudPanel, WordPress y correo. La segunda mitad compara el
-costo real del VPS con el del hosting compartido. Los precios cambian: antes de
-repetir el live, vuelve a abrir las URLs y actualiza esta ficha y las láminas
-que dependan del dato.
+El live base dura 15 minutos y muestra el recorrido completo: dominio, DNS,
+llave SSH, VPS, firewall, CloudPanel, WordPress y correo. La segunda mitad compara
+el costo real del VPS con el del hosting compartido. La práctica de las láminas
+22–25 es opcional y suma 3:25. Los precios cambian: antes de repetir el live,
+vuelve a abrir las URLs y actualiza esta ficha y las láminas que dependan del
+dato.
 
-Orden vigente: **25 láminas** (versión 10.0.0). La numeración de esta ficha es la
-del deck actual.
+Orden vigente: **29 láminas** (versión 11.1.0): 15 minutos base + práctica
+opcional. La numeración de esta ficha es la del deck actual.
 
 ---
 
@@ -44,19 +45,18 @@ del deck actual.
 El plan Hatchling se anuncia con promo de **$2,99/mes** para el primer año.
 Fuente: <https://www.hostgator.com/shared-hosting>.
 
-### Hostinger — 48 meses pagados por adelantado
+### Hostinger — renovación a 12 meses
 
-| Plan | Regular | Promo | Renovación (48 meses) |
-|---|---|---|---|
-| Launch | **$12,99/mes** | **$1,99/mes** | **$10,99/mes** |
-| Grow | **$18,99/mes** | **$2,79/mes** | **$16,99/mes** |
-| Scale | **$27,99/mes** | **$7,99/mes** | **$25,99/mes** |
+| Plan | Renovación (12 meses) |
+|---|---|
+| Premium | **$10,99/mes** |
+| Unlimited | **$16,99/mes** |
+| Pro | **$25,99/mes** |
 
-La promo se paga por adelantado: **$95,52**, **$133,92** y **$383,52** por 48
-meses. La columna de renovación es el precio que Hostinger publica para renovar
-48 meses; el precio regular mensual es la referencia sin ese plazo. El deck usa
-**Grow**, el plan intermedio, y lo marca como renovación a 48 meses en la
-fuente. Fuente: <https://www.hostinger.com/web-hosting>.
+La promo se paga por adelantado a 48 meses. El plan Unlimited se anuncia a
+**$2,79/mes**; la renovación se calcula a 12 meses. El deck usa **Unlimited**,
+el plan intermedio, y lo marca como renovación a 12 meses en la fuente.
+Fuente: <https://www.hostinger.com/web-hosting>.
 
 ### SiteGround — 12 meses
 
@@ -118,7 +118,7 @@ menor:
 |---|---|---|---|
 | SiteGround | GrowBig | $29,99 | **$359,88** |
 | HostGator | Baby | $18,89 | **$226,68** |
-| Hostinger | Grow | $16,99 | **$203,88** |
+| Hostinger | Unlimited | $16,99 | **$203,88** |
 | Vultr | 2 GB | $12,00 | **$144,00** |
 
 Solo el VPS lleva acento y corona.
@@ -134,7 +134,7 @@ precio regular sin promo. El chip «VPS» distingue a los segundos.
 | 3 | DreamHost | Crecimiento | $8,99 | $107,88 |
 | 4 | Vultr | 2 GB | $12,00 | $144,00 |
 | 5 | DigitalOcean | 2 GB | $12,00 | $144,00 |
-| 6 | Hostinger | Grow | $16,99 | $203,88 |
+| 6 | Hostinger | Unlimited | $16,99 | $203,88 |
 | 7 | GoDaddy | Básico | ~$16,99 | $203,88 |
 | 8 | Bluehost | Business | $18,29 | $219,48 |
 | 9 | HostGator | Baby | $18,89 | $226,68 |
@@ -279,7 +279,7 @@ tenue del primer año; nunca se usa para calcular el total.
 | Hetzner | 2 GB | — | ~$19,50 | **$1.170,00** |
 | Bluehost | Business | $7,99 | $18,29 | **$1.097,40** |
 | HostGator | Baby | — | $18,89 | **$1.133,40** |
-| Hostinger | Grow | $2,79 | $16,99 | **$1.019,40** |
+| Hostinger | Unlimited | $2,79 | $16,99 | **$1.019,40** |
 | SiteGround | GrowBig | $4,99 | $29,99 | **$1.799,40** |
 
 ```
@@ -300,8 +300,8 @@ Hostinger   2,79 × 12 =  33,48   renovación 16,99 × 12 = 203,88
 SiteGround  4,99 × 12 =  59,88   renovación 29,99 × 12 = 359,88
 ```
 
-Nota: Hostinger Grow usa la renovación de **48 meses** ($16,99); su precio
-regular es **$18,99**. HostGator Baby no tiene promo equivalente verificada en
+Nota: Hostinger Unlimited renueva a **$16,99** por 12 meses; su promo de
+**$2,79** se paga por adelantado a 48 meses. HostGator Baby no tiene promo equivalente verificada en
 la misma fecha; por eso su barra de promo no se dibuja. Las barras se escalan al
 mayor total ($1.799,40). Los planes compartidos son de gama media para que la
 comparación no dependa del plan más barato de cada marca.
@@ -321,61 +321,85 @@ comparación no dependa del plan más barato de cada marca.
 - El deck no vende un registrador ni promete un tiempo exacto de propagación.
 - Referencia: <https://developers.cloudflare.com/dns/manage-dns-records/how-to/create-dns-records/>.
 
-### Llave SSH (lámina 19)
+### Llave SSH (láminas 19 y 22)
 
-- Se genera un par **ed25519** con `ssh-keygen -t ed25519 -C "tu@correo"`.
-- La llave **privada** se queda en la máquina del usuario; la **pública** viaja
-  al servidor.
+- Se genera un par **ed25519** con
+  `ssh-keygen -t ed25519 -C "tu@correo" -f ~/.ssh/my-ssh-key`.
+- La llave **privada** (`my-ssh-key`) se queda en la máquina del usuario; la
+  **pública** (`my-ssh-key.pub`) viaja al servidor o a la web del proveedor.
+- La conexión usa la privada:
+  `ssh -i ~/.ssh/my-ssh-key -p 22 root@203.0.113.10`. La IP es del rango
+  reservado para documentación (TEST-NET-3).
 - Referencia: `man ssh-keygen` y la documentación de OpenSSH.
 
-### Usuario con sudo y SSH endurecido (lámina 20)
+### Usuario con sudo y SSH endurecido (láminas 21, 23 y 24)
 
 Pasos del live:
 
-1. `adduser vibloner` crea el usuario.
-2. `usermod -aG sudo vibloner` le da sudo.
-3. `ssh-copy-id vibloner@MY-IP-SERVER` copia la llave pública.
-4. En `/etc/ssh/sshd_config.d/99-hardening.conf`:
+1. `apt update && apt upgrade -y` actualiza el sistema.
+2. `adduser vibloner` crea el usuario con contraseña.
+3. `usermod -aG sudo vibloner` le da sudo.
+4. `install -d -m 700 -o vibloner -g vibloner /home/vibloner/.ssh` crea la
+   carpeta con permisos correctos.
+5. `install -m 600 -o vibloner -g vibloner ~/.ssh/authorized_keys
+   /home/vibloner/.ssh/authorized_keys` copia la llave de root al usuario.
+   Ruta alternativa: `ssh-copy-id -i ~/.ssh/my-ssh-key.pub
+   vibloner@203.0.113.10`, siempre antes de cerrar la contraseña.
+6. En `/etc/ssh/sshd_config.d/00-hardening.conf`:
 
 ```
-Port 22
+Port 2026
 PermitRootLogin no
 PasswordAuthentication no
+KbdInteractiveAuthentication no
 PubkeyAuthentication yes
 ```
 
-- Se valida con `sshd -t` y se reinicia el servicio.
-- El **SSH se queda en el puerto 22 de fábrica**. Cambiarlo a un puerto alto es
-  una mejora posterior: hay que abrirlo también en el firewall.
+- Se usa **`00-`**: OpenSSH se queda con el primer valor que encuentra y un
+  `50-cloud-init.conf` puede dejar la autenticación por contraseña activa.
+- `KbdInteractiveAuthentication no` cierra la vía de teclado interactivo que
+  `UsePAM yes` puede dejar abierta aunque la contraseña esté desactivada.
+- Se valida con `sshd -t` (sintaxis) y `sshd -T | grep -Ei
+  '^(port|permitrootlogin|passwordauthentication|kbdinteractiveauthentication|pubkeyauthentication)'`
+  (configuración efectiva); después, `systemctl reload ssh`.
+- La prueba se hace desde una segunda terminal, sin cerrar la primera:
+  `ssh -i ~/.ssh/my-ssh-key -p 2026 vibloner@203.0.113.10`.
 - Referencia: <https://documentation.ubuntu.com/server/how-to/security/openssh-server/>
   y `man sshd_config`.
 
-### Firewall (lámina 21)
+### Firewall (láminas 20 y 25)
 
 | Puerto | Servicio | Acceso |
 |---|---|---|
-| 22 | SSH | solo la IP del administrador |
+| 2026 | SSH | solo la IP del administrador |
 | 80 | HTTP | abierto |
 | 443 | HTTPS | abierto |
 | 8443 | CloudPanel | solo la IP del administrador |
 | 25 | Correo saliente | cerrado hasta aprobación |
 
-- CloudPanel documenta los puertos 22, 80, 443 y 8443.
+- UFW se revisa con `ufw status verbose` y se abre con `ufw allow 2026/tcp`,
+  `ufw allow 80,443/tcp`, `ufw allow 8443/tcp` y `ufw enable`.
+- El firewall del proveedor debe abrir los mismos puertos; abrir en una capa no
+  abre en la otra.
+- CloudPanel documenta los puertos 80, 443 y 8443.
 - Algunos proveedores bloquean el puerto 25 incluso al pedirlo; la lámina lo
   advierte y remite a preguntar antes de contratar.
-- Referencia: <https://www.cloudpanel.io/docs/v2/requirements/>.
+- Referencia: `man ufw` y <https://www.cloudpanel.io/docs/v2/requirements/>.
 
-### CloudPanel (lámina 22)
+### CloudPanel (lámina 26)
 
 - Requisitos mínimos: **1 core, 2 GB de RAM y 10 GB de disco**.
 - Sistemas soportados: **Ubuntu 22.04 / 24.04 y Debian 12 / 13**.
-- Se instala sobre un sistema operativo limpio, **como root**.
+- Se instala sobre un sistema operativo limpio, **como root**. El instalador usa
+  `sudo` internamente y crea servicios, usuarios y bases de datos; la
+  documentación de cada panel manda. Algunos paneles aceptan un usuario con
+  `sudo`, CloudPanel documenta root.
 - El panel queda en `https://IP:8443`.
 - Instalación documentada:
   <https://www.cloudpanel.io/docs/v2/getting-started/installation/>.
 - Requisitos: <https://www.cloudpanel.io/docs/v2/requirements/>.
 
-### WordPress (lámina 23)
+### WordPress (lámina 27)
 
 - **38,2 % de todos los sitios web** usa WordPress. Entre los sitios cuyo gestor
   se puede identificar, la participación es **57,4 %**. Datos de W3Techs

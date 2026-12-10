@@ -97,6 +97,7 @@ Reglas:
 | `--cover` | `clamp(2.9rem, 5.55vw, 6.7rem)` | Portada |
 | `--stat` | `clamp(2.1rem, 4.2vw, 3.8rem)` | Cifra de la tesis |
 | `--term` | `clamp(1.32rem, 1.9vw, 1.6rem)` | Terminal SSH |
+| `--term-practice` | `clamp(0.98rem, 1.25vw, 1.12rem)` | Terminal de práctica |
 | `--source` | `0.76rem` | Fuente al pie (excepción) |
 | `--lh-title` | `1.03` | Interlineado de titular |
 | `--lh-body` | `1.4` | Interlineado de bajada |

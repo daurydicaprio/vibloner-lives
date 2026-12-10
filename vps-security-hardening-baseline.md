@@ -117,12 +117,21 @@ Verificación:
 PASO 5
 ENDURECIMIENTO DE SSH
 
-Crear el archivo /etc/ssh/sshd_config.d/99-hardening.conf con estas líneas:
+Crear el archivo /etc/ssh/sshd_config.d/00-hardening.conf con estas líneas:
 
     Port 2026
     PermitRootLogin no
     PasswordAuthentication no
+    KbdInteractiveAuthentication no
     PubkeyAuthentication yes
+
+Nota:
+
+    00- va antes de 50-cloud-init.conf en el orden de lectura. OpenSSH se queda
+    con el primer valor, así que un archivo 99- podría perder contra la imagen
+    del proveedor. Confirma la configuración efectiva con sshd -T.
+    KbdInteractiveAuthentication no cierra el teclado interactivo que UsePAM
+    puede dejar abierto aunque la contraseña esté desactivada.
 
 Validar la configuración y activar el servicio:
 
@@ -166,7 +175,7 @@ ROLLBACK RAPIDO
 
 Si no puedes entrar por el puerto 2026, usa la consola del proveedor.
 Vuelve a abrir el 22 con ufw allow 22/tcp.
-Cambia Port 2026 por Port 22 en /etc/ssh/sshd_config.d/99-hardening.conf.
+Cambia Port 2026 por Port 22 en /etc/ssh/sshd_config.d/00-hardening.conf.
 Ejecuta sshd -t y systemctl restart ssh.service.
 No borres la llave privada hasta confirmar el acceso.
 
