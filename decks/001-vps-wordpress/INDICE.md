@@ -32,11 +32,11 @@ Generado desde `deck.json` en cada build. No editar a mano.
 | 18 | `O` | troubleshoot | Qué puede fallar | Cinco fallos comunes. Todos se diagnostican en minutos, sin reinstalar. | 35s |
 | 19 | `P` | ssh | Llave SSH | La privada se queda contigo; la pública vive en el servidor. Juntas abr… | 40s |
 | 20 | `Z` | firewall | Firewall | Dos capas: proveedor y servidor. El 25 se pide aparte. | 35s |
-| 21 | `X` | sshuser | Usuario y SSH | Usuario con sudo, SSH en el 2026 y prueba desde otra sesión. | 40s |
+| 21 | `X` | sshuser | Usuario y SSH | Usuario con sudo, SSH en el 2026 y el puerto abierto en las dos capas a… | 40s |
 | 22 | `S` | terminal | La llave en tu máquina | Genera el par, copia la pública en la web del proveedor y entra con la … | 50s · opcional |
 | 23 | `D` | terminal | El usuario y su llave | Crea el usuario con sudo y déjale tu llave antes de cerrar la contraseñ… | 60s · opcional |
-| 24 | `G` | terminal | Cierra el SSH | Valida la configuración, recarga el servicio y prueba desde otra termin… | 50s · opcional |
-| 25 | `H` | terminal | Los puertos en las dos capas | Abre los mismos puertos en UFW y en el firewall del proveedor. | 45s · opcional |
+| 24 | `G` | terminal | Cierra el SSH | Abre el 2026 en el proveedor y en UFW antes de recargar SSH. | 50s · opcional |
+| 25 | `H` | terminal | Los puertos en las dos capas | Con el 2026 ya abierto: valida, recarga y prueba desde otra terminal. | 45s · opcional |
 | 26 | `C` | cloudpanel | CloudPanel | El subdominio del panel resuelve primero. CloudPanel se instala como ro… | 40s |
 | 27 | `V` | wordpress | WordPress mueve un tercio de la web | 38,2 % de los sitios web lo usa: hay temas, plugins y ayuda para casi t… | 40s |
 | 28 | `N` | costs | Hosting VPS es más económico a largo plazo | Cinco años de renovación. SiteGround: $1.799,40; un VPS de 2 GB, desde … | 40s |
@@ -276,9 +276,11 @@ Generado desde `deck.json` en cada build. No editar a mano.
 - **Duración:** 40s
 - **Objetivo:** Entender el par de llaves, cuál se usa para conectar y por qué la privada no se comparte.
 - **Fuente:** OpenSSH. Comandos de ejemplo para generar el par ed25519, copiar la pública y conectarse con la privada.
-- **Campos:** `title` · `sub` · `command` · `copyCommand` · `connect` · `private` · `public` · `points`
+- **Campos:** `title` · `sub` · `command` · `show` · `example` · `exampleNote` · `connect` · `private` · `public` · `points`
   - `command`: ssh-keygen -t ed25519 -C "tu@correo" -f ~/.ssh/my-ssh-key
-  - `copyCommand`: ssh-copy-id -i ~/.ssh/my-ssh-key.pub root@203.0.113.10
+  - `show`: cat ~/.ssh/my-ssh-key.pub
+  - `example`: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIK3nQ7fR2xV9pLm4… tu@correo
+  - `exampleNote`: Copia esa línea completa y pégala en el panel del proveedor.
   - `connect`: ssh -i ~/.ssh/my-ssh-key -p 22 root@203.0.113.10
   - `private`: label: Privada · text: Se queda en tu máquina
   - `public`: label: Pública · text: Vive en el VPS
@@ -304,7 +306,7 @@ Generado desde `deck.json` en cada build. No editar a mano.
 - **Objetivo:** Actualizar el sistema, crear el usuario con sudo, cambiar el puerto SSH y probar desde otra sesión sin cerrar la actual.
 - **Fuente:** OpenSSH y guía de endurecimiento de Ubuntu. Puerto 2026; contraseña y teclado interactivo fuera; `sshd -t` antes de reiniciar. Diciembre de 2026.
 - **Campos:** `title` · `sub` · `steps` · `config` · `test`
-  - `steps`: 5 × Actualiza el sistema · Instala lo básico · Crea tu usuario · Dale sudo
+  - `steps`: 6 × Actualiza el sistema · Instala lo básico · Crea tu usuario · Dale sudo
   - `config`: file: /etc/ssh/sshd_config.d/00-hardening.conf · lines: 5 × Port 2026 · PermitRootLogin no · PasswordAuthentication no · KbdInteractiveAuthentication no · validate: sshd -t
   - `test`: ssh -i ~/.ssh/my-ssh-key -p 2026 vibloner@203.0.113.10
 
@@ -317,7 +319,7 @@ Generado desde `deck.json` en cada build. No editar a mano.
 - **Objetivo:** Generar el par de llaves, copiar la pública al proveedor y entrar como root con la privada y el puerto explícito.
 - **Fuente:** OpenSSH. ssh-keygen, cat y conexión con -i y -p. IP de ejemplo 203.0.113.10, del rango reservado para documentación. Diciembre de 2026.
 - **Campos:** `title` · `sub` · `lines` · `notes` · `web` · `checkpoint`
-  - `lines`: 3 × ssh-keygen -t ed25519 -C "tu@correo" -f ~… · cat ~/.ssh/my-ssh-key.pub · ssh -i ~/.ssh/my-ssh-key -p 22 root@203.0…
+  - `lines`: 6 × ssh-keygen -t ed25519 -C "tu@correo" -f ~… · cat ~/.ssh/my-ssh-key.pub · ssh -i ~/.ssh/my-ssh-key -p 22 root@203.0… · out · The authenticity of host '203.0.113…
   - `notes`: 2 × Dos archivos · La pública viaja
   - `web`: icon: globe · title: Web del proveedor · text: Pega la pública y crea el VPS.
   - `checkpoint`: La pública está pegada y el VPS responde.
@@ -345,10 +347,10 @@ Generado desde `deck.json` en cada build. No editar a mano.
 - **Objetivo:** Escribir la configuración, validar sintaxis y configuración efectiva, recargar y probar desde otra terminal sin cerrar la actual.
 - **Fuente:** OpenSSH. sshd_config.d con 00- para ganar el primer valor; sshd -t valida la sintaxis y sshd -T muestra la configuración efectiva. Diciembre de 2026.
 - **Campos:** `title` · `sub` · `lines` · `notes` · `checkpoint` · `aside`
-  - `lines`: 3 × sshd -t · systemctl reload ssh · ssh -i ~/.ssh/my-ssh-key -p 2026 vibloner…
-  - `notes`: 2 × Valida dos veces · Por qué 00-
-  - `checkpoint`: La segunda terminal entra sin contraseña; la primera sigue abierta.
-  - `aside`: icon: triangle-exclamation-point · title: Antes de recargar · text: El 2026 debe estar abierto en el proveedor. Si falla, no cierres la primera.
+  - `lines`: 6 × ufw allow 22/tcp · ufw allow 2026/tcp · ufw allow 80,443/tcp · ufw allow 8443/tcp
+  - `notes`: 2 × Dos capas · El panel no es público
+  - `checkpoint`: 2026, 80, 443 y 8443 abiertos en las dos capas.
+  - `aside`: icon: triangle-exclamation-point · title: Todavía no cierres el 22 · text: El 22 sigue abierto hasta que el 2026 responda.
 
 ### 25 · Los puertos en las dos capas
 
@@ -359,10 +361,10 @@ Generado desde `deck.json` en cada build. No editar a mano.
 - **Objetivo:** Abrir los puertos del panel y la web en UFW, igualar el firewall del proveedor y cerrar el 22 solo cuando el 2026 ya funciona.
 - **Fuente:** Ubuntu Server. UFW: status verbose, allow y enable. El firewall del proveedor debe abrir los mismos puertos. Diciembre de 2026.
 - **Campos:** `title` · `sub` · `lines` · `notes` · `checkpoint` · `aside`
-  - `lines`: 6 × ufw status verbose · ufw allow 2026/tcp · ufw allow 80,443/tcp · ufw allow 8443/tcp
-  - `notes`: 2 × Dos capas · El panel no es público
-  - `checkpoint`: 2026, 80, 443 y 8443 abiertos en las dos capas.
-  - `aside`: icon: door-open · title: Cierra el 22 al final · text: Con el 2026 funcionando: `ufw delete allow 22/tcp`.
+  - `lines`: 3 × sshd -t · systemctl reload ssh · ssh -i ~/.ssh/my-ssh-key -p 2026 vibloner…
+  - `notes`: 2 × Valida dos veces · Por qué 00-
+  - `checkpoint`: La segunda terminal entra sin contraseña; la primera sigue abierta.
+  - `aside`: icon: route · title: Si falla · text: No cierres la primera sesión hasta confirmar el 2026.
 
 ### 26 · CloudPanel
 

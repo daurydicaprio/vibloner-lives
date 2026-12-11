@@ -913,7 +913,9 @@
         "title": "Una llave, no una contraseña",
         "sub": "La privada se queda contigo; la pública vive en el servidor. Juntas abren la puerta.",
         "command": "ssh-keygen -t ed25519 -C \"tu@correo\" -f ~/.ssh/my-ssh-key",
-        "copyCommand": "ssh-copy-id -i ~/.ssh/my-ssh-key.pub root@203.0.113.10",
+        "show": "cat ~/.ssh/my-ssh-key.pub",
+        "example": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIK3nQ7fR2xV9pLm4… tu@correo",
+        "exampleNote": "Copia esa línea completa y pégala en el panel del proveedor.",
         "connect": "ssh -i ~/.ssh/my-ssh-key -p 22 root@203.0.113.10",
         "private": {
           "label": "Privada",
@@ -984,7 +986,7 @@
       "source": "OpenSSH y guía de endurecimiento de Ubuntu. Puerto 2026; contraseña y teclado interactivo fuera; `sshd -t` antes de reiniciar. Diciembre de 2026.",
       "copy": {
         "title": "Entra como tú y prueba el acceso",
-        "sub": "Usuario con sudo, SSH en el 2026 y prueba desde otra sesión.",
+        "sub": "Usuario con sudo, SSH en el 2026 y el puerto abierto en las dos capas antes de recargar.",
         "steps": [
           {
             "num": "01",
@@ -1015,6 +1017,12 @@
             "icon": "key-round",
             "label": "Copia tu llave",
             "code": "ssh-copy-id -i ~/.ssh/my-ssh-key.pub vibloner@203.0.113.10"
+          },
+          {
+            "num": "06",
+            "icon": "door-open",
+            "label": "Abre el 2026",
+            "code": "ufw allow 2026/tcp"
           }
         ],
         "config": {
@@ -1052,6 +1060,18 @@
           },
           {
             "cmd": "ssh -i ~/.ssh/my-ssh-key -p 22 root@203.0.113.10"
+          },
+          {
+            "kind": "out",
+            "cmd": "The authenticity of host '203.0.113.10' can't be established."
+          },
+          {
+            "kind": "out",
+            "cmd": "ED25519 key fingerprint is SHA256:9xQ2m7Lk4Vb1Rw8sTd3yHn6pZa5cJf0gUi2oPl9kM4E."
+          },
+          {
+            "kind": "out",
+            "cmd": "Are you sure you want to continue connecting (yes/no)? yes"
           }
         ],
         "notes": [
@@ -1133,8 +1153,60 @@
       "objective": "Escribir la configuración, validar sintaxis y configuración efectiva, recargar y probar desde otra terminal sin cerrar la actual.",
       "source": "OpenSSH. sshd_config.d con 00- para ganar el primer valor; sshd -t valida la sintaxis y sshd -T muestra la configuración efectiva. Diciembre de 2026.",
       "copy": {
+        "title": "Los puertos en las dos capas",
+        "sub": "Abre el 2026 en el proveedor y en UFW antes de recargar SSH.",
+        "lines": [
+          {
+            "cmd": "ufw allow 22/tcp"
+          },
+          {
+            "cmd": "ufw allow 2026/tcp"
+          },
+          {
+            "cmd": "ufw allow 80,443/tcp"
+          },
+          {
+            "cmd": "ufw allow 8443/tcp"
+          },
+          {
+            "cmd": "ufw enable"
+          },
+          {
+            "cmd": "ufw status verbose"
+          }
+        ],
+        "notes": [
+          {
+            "icon": "shield-check",
+            "title": "Dos capas",
+            "text": "Los mismos puertos en el proveedor y en UFW."
+          },
+          {
+            "icon": "lock",
+            "title": "El panel no es público",
+            "text": "Restringe 8443 a tu IP."
+          }
+        ],
+        "checkpoint": "2026, 80, 443 y 8443 abiertos en las dos capas.",
+        "aside": {
+          "icon": "triangle-exclamation-point",
+          "title": "Todavía no cierres el 22",
+          "text": "El 22 sigue abierto hasta que el 2026 responda."
+        }
+      }
+    },
+    {
+      "key": "h",
+      "title": "Los puertos en las dos capas",
+      "type": "terminal",
+      "duration": 45,
+      "optional": true,
+      "practice": 4,
+      "objective": "Abrir los puertos del panel y la web en UFW, igualar el firewall del proveedor y cerrar el 22 solo cuando el 2026 ya funciona.",
+      "source": "Ubuntu Server. UFW: status verbose, allow y enable. El firewall del proveedor debe abrir los mismos puertos. Diciembre de 2026.",
+      "copy": {
         "title": "Cierra el SSH",
-        "sub": "Valida la configuración, recarga el servicio y prueba desde otra terminal.",
+        "sub": "Con el 2026 ya abierto: valida, recarga y prueba desde otra terminal.",
         "lines": [
           {
             "cmd": "sshd -t"
@@ -1160,61 +1232,9 @@
         ],
         "checkpoint": "La segunda terminal entra sin contraseña; la primera sigue abierta.",
         "aside": {
-          "icon": "triangle-exclamation-point",
-          "title": "Antes de recargar",
-          "text": "El 2026 debe estar abierto en el proveedor. Si falla, no cierres la primera."
-        }
-      }
-    },
-    {
-      "key": "h",
-      "title": "Los puertos en las dos capas",
-      "type": "terminal",
-      "duration": 45,
-      "optional": true,
-      "practice": 4,
-      "objective": "Abrir los puertos del panel y la web en UFW, igualar el firewall del proveedor y cerrar el 22 solo cuando el 2026 ya funciona.",
-      "source": "Ubuntu Server. UFW: status verbose, allow y enable. El firewall del proveedor debe abrir los mismos puertos. Diciembre de 2026.",
-      "copy": {
-        "title": "Los puertos en las dos capas",
-        "sub": "Abre los mismos puertos en UFW y en el firewall del proveedor.",
-        "lines": [
-          {
-            "cmd": "ufw status verbose"
-          },
-          {
-            "cmd": "ufw allow 2026/tcp"
-          },
-          {
-            "cmd": "ufw allow 80,443/tcp"
-          },
-          {
-            "cmd": "ufw allow 8443/tcp"
-          },
-          {
-            "cmd": "ufw enable"
-          },
-          {
-            "cmd": "ufw status verbose"
-          }
-        ],
-        "notes": [
-          {
-            "icon": "shield-check",
-            "title": "Dos capas",
-            "text": "Abre los mismos puertos en el proveedor y en UFW."
-          },
-          {
-            "icon": "lock",
-            "title": "El panel no es público",
-            "text": "Restringe 8443 a tu IP."
-          }
-        ],
-        "checkpoint": "2026, 80, 443 y 8443 abiertos en las dos capas.",
-        "aside": {
-          "icon": "door-open",
-          "title": "Cierra el 22 al final",
-          "text": "Con el 2026 funcionando: `ufw delete allow 22/tcp`."
+          "icon": "route",
+          "title": "Si falla",
+          "text": "No cierres la primera sesión hasta confirmar el 2026."
         }
       }
     },

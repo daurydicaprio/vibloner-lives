@@ -809,6 +809,15 @@ ${rows}
 /* ------------------------------------------------------------------ */
 function ssh(slide) {
   const { copy } = slide;
+  const show = copy.show || copy.copyCommand || '';
+  const example = copy.example
+    ? `
+            <span class="term__line term__line--out">${esc(copy.example)}</span>`
+    : '';
+  const note = copy.exampleNote
+    ? `
+          <p class="term__note">${ico('copy')} <span>${esc(copy.exampleNote)}</span></p>`
+    : '';
   return stage(
     `${header(copy, 'h2', true)}
       <div class="ssh">
@@ -816,9 +825,9 @@ function ssh(slide) {
           <div class="term__bar"><span></span><span></span><span></span></div>
           <pre class="term__code term__code--two">
             <span class="term__line"><span class="term__prompt">$</span> ${esc(copy.command)}</span>
-            <span class="term__line"><span class="term__prompt">$</span> ${esc(copy.copyCommand)}</span>
+            <span class="term__line"><span class="term__prompt">$</span> ${esc(show)}</span>${example}
             <span class="term__line"><span class="term__prompt">$</span> ${esc(copy.connect)}</span>
-          </pre>
+          </pre>${note}
         </div>
         <div class="ssh__diagram anim d3">
           <div class="ssh__node ssh__node--local">
@@ -905,8 +914,11 @@ function terminal(slide) {
   const rows = lines
     .map((line, i) => {
       const item = typeof line === 'string' ? { cmd: line } : line || {};
-      const kind = item.kind === 'file' ? 'file' : item.kind === 'comment' ? 'comment' : 'cmd';
-      const prompt = kind === 'file' ? '' : kind === 'comment' ? '#' : '$';
+      const kind =
+        item.kind === 'file' ? 'file' :
+        item.kind === 'comment' ? 'comment' :
+        item.kind === 'out' ? 'out' : 'cmd';
+      const prompt = kind === 'file' || kind === 'out' ? '' : kind === 'comment' ? '#' : '$';
       return `          <div class="term__row term__row--${kind}" style="--i:${i}">
             <span class="term__prompt" aria-hidden="true">${prompt ? esc(prompt) : '&nbsp;'}</span>
             <span class="term__cmd">${esc(item.cmd || '')}</span>
