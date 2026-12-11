@@ -169,6 +169,8 @@ html, body {
   width: 100%;
   height: 100%;
   overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: pan-y;
   background: var(--bg);
   color: var(--text);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -342,17 +344,17 @@ body.show-ui .chrome { opacity: 1; pointer-events: auto; }
   padding: var(--stage-pad-top) clamp(40px, 6vw, 108px) var(--stage-pad-bottom);
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
+  justify-content: center;
   gap: var(--stage-gap);
 }
 .stage--center { justify-content: center; }
 .stage--cover { align-items: flex-start; justify-content: center; }
 .stage__body {
-  flex: 1;
+  flex: 0 1 auto;
   min-height: 0;
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
+  justify-content: center;
   gap: var(--stage-gap);
 }
 
@@ -1733,8 +1735,70 @@ body.paused *::after { animation-play-state: paused !important; }
   .renew-row__price { grid-column: 2; grid-row: 1; }
   .renew-row__chart { grid-column: 1 / -1; }
 }
-/* iPad horizontal: mantiene las dos columnas del acceso y comprime la terminal. */
+/* iPad horizontal y ventanas estrechas: dos columnas comprimidas, no apiladas. */
 @media (min-width: 900px) and (max-width: 1100px) {
+  :root {
+    --stage-pad-top: 52px;
+    --stage-pad-bottom: 78px;
+    --stage-gap: 14px;
+  }
+  .stage--req { gap: 22px; }
+  .title { font-size: clamp(1.8rem, 4.1vw, 2.55rem); }
+  .sub { font-size: clamp(0.94rem, 1.45vw, 1.08rem); }
+
+  .vps { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: 26px; }
+  .vps__value { font-size: clamp(1.4rem, 2.4vw, 2rem); }
+  .vps__art svg { width: min(100%, 250px); }
+
+  .share { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
+  .share__vs, .trade__vs { display: grid; }
+  .share__card { padding: 16px; gap: 10px; }
+  .share__art svg { width: min(100%, 240px); }
+  .share__title { font-size: 1.5rem; }
+  .share__line { font-size: 0.92rem; }
+  .share__points { font-size: 0.88rem; }
+
+  .trade { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; }
+  .trade__card { padding: 22px 20px; gap: 12px; }
+  .trade__head { font-size: clamp(1.5rem, 3vw, 2rem); }
+  .trade__text { font-size: 0.98rem; }
+  .trade__vs { width: 42px; height: 42px; font-size: 0.72rem; }
+  .trade__decision { font-size: 1.1rem; white-space: normal; }
+
+  .host { flex-direction: row; gap: 18px; }
+
+  .provs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .prov { padding: 18px 16px; }
+  .prov__price { font-size: clamp(2rem, 3.6vw, 2.6rem); margin-top: 8px; }
+  .prov__specs { font-size: 0.92rem; margin-top: 8px; }
+  .prov__next { padding-top: 10px; }
+
+  .cov { grid-template-columns: minmax(0, 1.3fr) minmax(230px, 0.7fr); gap: 18px; }
+  .cov__map { width: min(100%, calc((100vh - 260px) * 950 / 620)); }
+
+  .fw { grid-template-columns: 240px 1fr; gap: 22px; }
+
+  .panel { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 22px; }
+  .panel__req b { font-size: 1.4rem; }
+  .panel__term .term__code { font-size: 0.8rem; }
+
+  .wp { grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); column-gap: 30px; }
+  .wp__pct { font-size: clamp(2.6rem, 4.8vw, 3.6rem); }
+  .wp__waffle { width: min(100%, 300px); }
+  .wp__reason { font-size: 0.92rem; }
+
+  .renew-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 22px; }
+  .renew-list__head { display: grid; }
+  .renew-row {
+    grid-template-columns: minmax(160px, 1.2fr) minmax(80px, 0.7fr) minmax(120px, 0.85fr) minmax(250px, 1.8fr);
+    padding-block: 7px;
+  }
+  .renew-row__plan { grid-column: auto; font-size: 0.94rem; }
+  .renew-row__price { grid-column: auto; grid-row: auto; font-size: 1.2rem; }
+  .renew-row__chart { grid-column: auto; }
+  .renew-row__brand b { font-size: 0.98rem; }
+  .renew-row__year { min-width: 82px; font-size: 0.86rem; }
+
   .user { grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr); gap: 22px; }
   .user__step { grid-template-columns: 24px 30px minmax(0, 1fr); gap: 8px; padding-block: 7px; }
   .user__copy b { font-size: 0.95rem; }
@@ -2121,6 +2185,38 @@ body.paused *::after { animation-play-state: paused !important; }
         blackout.classList.remove('active');
       }
     });
+
+    /* Swipe táctil: un dedo, horizontal y corto. No interfiere con taps ni modal. */
+    let touchX = 0;
+    let touchY = 0;
+    let touchAt = 0;
+    let touchReady = false;
+    document.addEventListener('touchstart', (e) => {
+      touchReady = e.touches.length === 1 && !modal.classList.contains('active');
+      if (!touchReady) return;
+      touchX = e.touches[0].clientX;
+      touchY = e.touches[0].clientY;
+      touchAt = Date.now();
+    }, { passive: true });
+    document.addEventListener('touchmove', (e) => {
+      if (!touchReady || e.touches.length !== 1) return;
+      const t = e.touches[0];
+      const dx = t.clientX - touchX;
+      const dy = t.clientY - touchY;
+      if (Math.abs(dx) > 16 && Math.abs(dx) > Math.abs(dy)) e.preventDefault();
+    }, { passive: false });
+    document.addEventListener('touchcancel', () => { touchReady = false; }, { passive: true });
+    document.addEventListener('touchend', (e) => {
+      if (!touchReady) return;
+      touchReady = false;
+      const t = e.changedTouches[0];
+      if (!t) return;
+      const dx = t.clientX - touchX;
+      const dy = t.clientY - touchY;
+      const dt = Date.now() - touchAt;
+      if (dt > 900 || Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+      goTo(current + (dx < 0 ? 1 : -1));
+    }, { passive: true });
 
     slides.forEach((s) => {
       s.classList.remove('active');
