@@ -1276,6 +1276,15 @@
           "# Copia el SHA-256 de la documentación",
           "sudo DB_ENGINE=MARIADB_11.4 bash install.sh"
         ],
+        "stackTitle": "Compatible con",
+        "stacks": [
+          "WordPress",
+          "Laravel",
+          "Node.js",
+          "PHP",
+          "MariaDB",
+          "SSL"
+        ],
         "panel": {
           "url": "https://panel.tusitioweb.com:8443",
           "brand": "CloudPanel",

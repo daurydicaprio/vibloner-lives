@@ -1020,6 +1020,22 @@ function cloudpanel(slide) {
     .map((line) => `<span>${esc(line)}</span>`)
     .join('\n            ');
 
+  const stacks = (copy.stacks || [])
+    .map(
+      (stack) => `<li><span class="panel__stack-check" aria-hidden="true">✓</span> ${esc(stack)}</li>`
+    )
+    .join('\n                ');
+
+  const stackBox = stacks
+    ? `
+            <div class="panel__stack">
+              <span class="panel__stack-head">${esc(copy.stackTitle || 'Compatible con')}</span>
+              <ul>
+                ${stacks}
+              </ul>
+            </div>`
+    : '';
+
   const access = copy.access
     ? `          <p class="panel__access anim d3">${ico('shield-check')} <span>${inline(copy.access)}</span></p>`
     : '';
@@ -1034,20 +1050,11 @@ function cloudpanel(slide) {
     `${header(copy, 'h2', true)}
       <div class="panel">
         <div class="panel__left">
-          <div class="panel__facts">
-            <div class="panel__reqs">
-${reqs}
-            </div>
-            <div class="panel__os anim d3">
-              <b>${esc(copy.os)}</b>
-              <span>${esc(copy.osNote)}</span>
-            </div>
-          </div>
           <div class="panel__term anim d3">
             <div class="term__bar"><span></span><span></span><span></span></div>
             <pre class="term__code term__code--tight">
             ${command}
-            </pre>
+            </pre>${stackBox}
           </div>
 ${access}
         </div>
@@ -1067,6 +1074,15 @@ ${stats}
                 <span class="browser__site-state">${ico('check')} ${esc(copy.panel.siteState)}</span>
               </div>
               <div class="browser__ports">${ico('network')} ${esc(copy.ports)}</div>
+            </div>
+          </div>
+          <div class="panel__facts anim d3">
+            <div class="panel__reqs">
+${reqs}
+            </div>
+            <div class="panel__os">
+              <b>${esc(copy.os)}</b>
+              <span>${esc(copy.osNote)}</span>
             </div>
           </div>
         </div>

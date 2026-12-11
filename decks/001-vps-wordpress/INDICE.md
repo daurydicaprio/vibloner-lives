@@ -374,11 +374,13 @@ Generado desde `deck.json` en cada build. No editar a mano.
 - **Duración:** 40s
 - **Objetivo:** Presentar CloudPanel como la pieza que convierte el VPS en hosting y mostrar la instalación con el subdominio ya resuelto.
 - **Fuente:** CloudPanel v2: requisitos e instalación con MariaDB 11.4. Subdominio del panel con registro A antes de instalar. Ubuntu 22.04/24.04/26.04 y Debian 12/13. Diciembre de 2026.
-- **Campos:** `title` · `sub` · `requirements` · `os` · `osNote` · `command` · `panel` · `ports` · `site` · `access`
+- **Campos:** `title` · `sub` · `requirements` · `os` · `osNote` · `command` · `stackTitle` · `stacks` · `panel` · `ports` · `site` · `access`
   - `requirements`: 3 × mínimo · de RAM · de disco
   - `os`: Ubuntu 24.04
   - `osNote`: También 22.04 · 26.04 · Debian 12/13
   - `command`: 4 × curl -sS https://installer.cloudpanel.io/… · -o install.sh · # Copia el SHA-256 de la documentación · sudo DB_ENGINE=MARIADB_11.4 bash install.…
+  - `stackTitle`: Compatible con
+  - `stacks`: 6 × WordPress · Laravel · Node.js · PHP
   - `panel`: url: https://panel.tusitioweb.com:8443 · brand: CloudPanel · stats: 3 × Sitio · Base de datos · Certificado · site: tusitioweb.com · siteState: SSL activo
   - `ports`: 80 · 443 · 8443
   - `site`: tusitioweb.com
