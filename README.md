@@ -50,7 +50,8 @@ vibloner-lives/
 │   ├── titulos.md
 │   ├── publicacion.md
 │   ├── paleta.md
-│   └── esquemas.md
+│   ├── esquemas.md
+│   └── handoff-vibloner.md
 └── .opencode/skills/
     ├── vibloner-presentaciones/
     │   ├── SKILL.md

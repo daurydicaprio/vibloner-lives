@@ -124,6 +124,8 @@ todavía no existen en este repositorio.
 - `docs/paleta.md` — tokens y reglas de color.
 - `docs/esquemas.md` — guía de la biblioteca reutilizable de VPS, dominio, DNS,
   Cloudflare, terminal, proveedores y herramientas.
+- `docs/handoff-vibloner.md` — estado de traspaso del repo: qué está hecho, qué
+  queda pendiente y qué reglas sigue el siguiente agente.
 - `.opencode/skills/vibloner-presentaciones/SKILL.md` — sistema visual.
 - `references/design-system.md` — tipografía, espacio, composición y movimiento.
 - `references/legibilidad.md` — piso de 12 px y regla de microtexto.
