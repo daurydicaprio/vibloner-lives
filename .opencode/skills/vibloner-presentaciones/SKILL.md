@@ -171,6 +171,14 @@ El guion se convierte en láminas con estas reglas:
   entiende o decide, se elimina. No se baja la letra para que quepa: se quita el
   texto. Las etiquetas de dato se quedan; los remates, avisos y “desliza” se
   van.
+- **El texto en pantalla es un ancla, no un guion.** Quien presenta habla y
+  amplía; la lámina solo fija el concepto y el dato. La explicación, el matiz y
+  el ejemplo van en la bajada o en la voz del presentador, nunca como
+  descripción dentro del gráfico. Si una frase se puede decir en vivo, no se
+  escribe en la lámina.
+- **Copy simple, claro y preciso.** Frases cortas, palabras de todos los días y
+  una sola lectura posible. Sin eslóganes, sin frases de relleno y sin
+  metáforas que necesiten explicación. El gráfico muestra; el texto nombra.
 - **Titular → una bajada → datos → fuente.** Si una línea no aporta, se
   elimina.
 - **El chrome vive fuera del marco.** Topbar y bottombar en los bordes, se
@@ -290,11 +298,11 @@ El deck 001 usa veinticinco láminas. El detalle operativo vive en
 
 ## 5. Láminas y gráficos
 
-Tipos actuales (live 001 v11.1.0): `cover`, `statement`, `route`, `split`,
-`tradeoff`, `domain`, `dns`, `hosting`, `requirements`, `renewals`, `power`,
-`vps`, `shared`, `providers`, `coverage`, `mailgate`, `ladder`, `verdict`,
-`ssh`, `sshuser`, `terminal`, `firewall`, `cloudpanel`, `wordpress`, `costs`,
-`closing`.
+Tipos actuales (live 001 v12.4.0): `cover`, `fit`, `statement`, `route`,
+`split`, `tradeoff`, `domain`, `dns`, `hosting`, `requirements`, `renewals`,
+`power`, `vps`, `shared`, `providers`, `coverage`, `mailgate`, `ladder`,
+`verdict`, `ssh`, `sshuser`, `terminal`, `firewall`, `cloudpanel`,
+`cloudflare`, `wordpress`, `wpfree`, `costs`, `troubleshoot`, `closing`.
 
 `math` sigue en el renderer, pero el deck 001 ya no lo usa: la lista de
 `renewals` cumple esa función.
@@ -314,10 +322,12 @@ Familias de gráficos:
 | Acceso | ¿Qué está abierto y qué no? | `mailgate`, `firewall` |
 | Cobertura | ¿Dónde está y qué tan cerca? | `coverage` |
 | Contexto | ¿Qué compras? | `domain`, `hosting`, `dns`, `requirements`, `vps`, `coverage` |
+| Servicio | ¿Qué cubre y cuánto cuesta? | `cloudflare`, `wpfree` |
 | Decisión | ¿Qué elijo y por qué? | `verdict`, `tradeoff`, `split`, `closing` |
 
-Las plantillas SVG reutilizables viven en `assets/charts/`. No hay biblioteca
-genérica de runtime: cada gráfico se resuelve con el tipo y el CSS del deck.
+La biblioteca viva está en `references/chart-library.md` (inventario, formas de
+datos y animaciones) y `references/visual-library.md` (estilos, fondos y
+assets). La guía de proyecto, con tokens y componentes, está en `docs/design.md`.
 
 Reglas de figura:
 
@@ -346,6 +356,10 @@ Reglas de figura:
   animación con `A`.
 - En móvil: topbar y bottombar a 16 px, hint oculto, ayuda oculta, dots
   centrados.
+- Swipe táctil en el shell: un dedo, ≤ 900 ms, ≥ 48 px horizontales y
+  dominancia 1.4 sobre el vertical. Avanza o retrocede una lámina, no revela el
+  chrome y se ignora con el modal abierto. Un deck nuevo lo hereda al copiar
+  `shell.html`; el contrato exacto está en `references/shell.md`.
 - El cursor se oculta cuando el chrome se oculta (`cursor: none`), como en una
   presentación.
 
@@ -378,6 +392,8 @@ Contrato completo: `references/shell.md`.
 - Microtexto decorativo: remates, avisos, “desliza”, “usa las flechas”,
   aclaraciones que no cambian la decisión. Si no aporta, se elimina; no se
   encoge.
+- Descripciones dentro del gráfico que el presentador puede decir en voz alta.
+  El gráfico lleva el dato y la etiqueta mínima; la explicación va en la bajada.
 - Colores fuera de `docs/paleta.md`.
 - Animaciones que no explican nada.
 
@@ -431,20 +447,21 @@ Checklist detallado: `references/qa.md`.
 
 ## 9. Cómo añadir un live
 
-1. Crea `decks/<NNN>-<slug>/` con `deck.json`, `shell.html`, `FUENTES.md` y
-   `resources/`. Mientras llega `deck:new`, copia el deck 001 y limpia el
-   contenido.
+1. Ejecuta `npm run deck:new -- 002-slug "Título del live"`. Copia
+   `decks/000-base/` con el shell completo, iconos y logos, y deja número, slug,
+   título, fechas, estado `draft` y versión `0.1.0`. No copia archivos
+   generados.
 2. **Briefing y mapa de flujo.** Pregunta qué se quiere transmitir y cómo será
    el live; entrega el mapa de bloques y pide aprobación.
 3. **Verifica** los pasos técnicos con `vibloner-verificacion`.
-4. Cambia `slug`, `number`, `title`, `shortTitle`, `subtitle` y `meta`.
-5. Define la portada, la tesis y la ruta de etapas del live.
-6. Llena las láminas en `deck.json`, una a una, con `objective` y `source`.
-7. Añade solo los iconos y logos que uses en `resources/`.
-8. Ejecuta `deck:build`, `deck:check`, `title:audit` y `legibility:audit`.
-9. Crea la miniatura 1200×675 en `assets/thumbs/`.
-10. Añade la tarjeta en `index.html` y actualiza el `ItemList`.
-11. Valida los tres anchos y los dos temas.
+4. Ajusta `shortTitle`, `subtitle` y `meta`; escribe la portada, la tesis y la
+   ruta de etapas.
+5. Llena las láminas en `deck.json`, una a una, con `objective` y `source`.
+6. Añade solo los iconos y logos que uses en `resources/`.
+7. Ejecuta `deck:build`, `deck:check`, `title:audit` y `legibility:audit`.
+8. Crea la miniatura 1200×675 en `assets/thumbs/`.
+9. Añade la tarjeta en `index.html` y actualiza el `ItemList`.
+10. Valida los cuatro anchos y los dos temas.
 
 Detalle: `references/indice.md`.
 
@@ -467,7 +484,10 @@ Detalle: `references/indice.md`.
 | `references/indice.md` | Tarjeta, miniatura, JSON-LD y publicación. |
 | `references/paleta.md` | Resumen de tokens y contraste. |
 | `references/bitacora.md` | Decisiones de estilo y su motivo. |
+| `references/esquemas/` | Biblioteca reutilizable: conceptos, terminal, herramientas, animaciones, proveedores y precios. |
 | `references/deck.schema.json` | Esquema JSON de `deck.json`. |
+| `decks/000-base/` | Plantilla: shell completo y seis láminas de ejemplo. |
+| `scripts/new-deck.mjs` | Copia la plantilla y crea un deck en `draft`. |
 | `scripts/build-deck.mjs` | Build por número o slug. |
 | `scripts/check-deck.mjs` | Validación del HTML contra el spec. |
 | `scripts/title-audit.mjs` | Auditoría de titulares y bajadas. |
@@ -478,16 +498,20 @@ Detalle: `references/indice.md`.
 
 ## 11. Estado actual del deck 001
 
-- **29 láminas cerradas**, versión **11.1.0**, 900 s base (15 minutos) + 205 s
+- **31 láminas cerradas**, versión **12.4.0**, 918 s base (15 minutos) + 205 s
   de práctica opcional (3:25).
 - **Promesa canónica:** crear tu propio hosting VPS en 15 minutos.
 - **Portada:** `Crear tu propio hosting VPS` / `en solo 15 minutos`.
-- **Estructura:** apertura y decisión (01–05), conceptos (06–09), el mercado
-  (10–15), el correo (16), la ruta técnica (17–21), la práctica opcional
-  (22–25), panel y WordPress (26–27), el precio real (28) y cierre (29).
-- **Práctica opcional:** 22 llave local, 23 usuario y llave, 24 hardening con
-  `00-hardening.conf`, 25 puertos en UFW y proveedor. Teclas `s d g h`; el
-  chrome muestra «PRÁCTICA · OPCIONAL» y el live puede saltar a `C`.
+- **Filtro de audiencia (02):** `fit` con cuatro señales —aprender, ahorrar,
+  mejores sitios y control— y la nota «No es para todo el mundo». Va después de
+  la portada para cualificar antes de la ruta.
+- **Estructura:** portada y filtro (01–02), ruta y decisión (03–07), conceptos
+  (08–12), el mercado (13–18), diagnóstico (19), la ruta técnica (20–22), la
+  práctica opcional (23–26), panel y WordPress (27–29), el precio real (30) y
+  cierre (31).
+- **Práctica opcional:** 23 llave local, 24 usuario y llave, 25 hardening con
+  `00-hardening.conf`, 26 puertos en UFW y proveedor. Teclas `s d g h`; el
+  chrome muestra «PRÁCTICA · OPCIONAL» y el live puede saltar a `J`.
 - **Flujo:** el mapa de bloques y el orden práctico del campo de batalla viven
   en `references/flujo-live.md`. El DNS del panel va antes de instalar; el
   firewall se abre en dos capas; el SSH se prueba desde otra sesión antes de
@@ -496,24 +520,26 @@ Detalle: `references/indice.md`.
   dos tarjetas de intercambio, anatomía del dominio, zona DNS con A/CNAME/MX/
   TXT, hosting como casa, qué compras, precio real de menor a mayor con VPS y
   compartidos, anillos de rendimiento real, torre de VPS, compartido contra VPS,
-  tres proveedores, mapa de
-  cobertura con rótulos y barras de América Latina, puerto 25, escalera de
-  precios, llave SSH, usuario y hardening, firewall, CloudPanel, WordPress con
-  anillo de uso y TCO de siete filas.
+  tres proveedores, mapa de cobertura con rótulos y barras de América Latina,
+  puerto 25, escalera de precios, llave SSH, usuario y hardening, firewall,
+  CloudPanel con logo, Cloudflare con seis ventajas, WordPress con panel de
+  marca y waffle 10×10, WordPress gratis en dos tarjetas y TCO de siete filas.
 - **Cierre:** wordmark pequeño centrado y el lema “Aprende construyendo.”
 - **Animaciones:** una bola recorre la ruta y enciende cada nodo, los montos
   suben con count-up, la terminal del VPS parpadea, la llave viaja, la práctica
-  revela una línea de comando a la vez con las anteriores en gris, el anillo de
-  WordPress se llena y el fondo deriva despacio. Una por lámina; movimiento
-  reducido deja el estado final.
-- **Teclas:** `1–9 0`, `q w e r y u i o p`, `z x` (20–21), `s d g h` (22–25),
-  `c v n k` (26–29); se evitan las letras que el navegador captura como atajo.
+  revela una línea de comando a la vez con las anteriores en gris, el waffle de
+  WordPress se enciende bloque a bloque y el fondo deriva despacio. En la 02 el
+  icono de advertencia late (`fitWarn`) como único bucle. Una por lámina;
+  movimiento reducido deja el estado final.
+- **Teclas:** `1–9 0`, `q w e r y u i o p` (11–19), `z x n` (20–22),
+  `s d g h` (práctica 23–26), `j k l c v` (27–31); se evitan las letras que el
+  navegador captura como atajo.
 - **Iconos:** sprite Lucide inline con `currentColor`.
 - **Precios:** verificados y fechados en `FUENTES.md` (diciembre de 2026).
 - **Público:** completo novato, español dominicano, tuteo, directo.
-- **QA:** `deck:check` sin hallazgos; `title:audit --strict` sin hallazgos;
-  `legibility:audit` 0 a 1366×768; capturas a 1366×768 y 1920×1080, dark y
-  light.
+- **QA:** `deck:check`, `title:audit --strict` y
+  `legibility:audit --include-svg` sin hallazgos; capturas a 1366×768,
+  1024×768, 1920×1080 y 1366×1024, dark y light.
 - **Verificación:** cada paso técnico tiene ficha en `FUENTES.md` y pasa por la
   skill `vibloner-verificacion` antes de llegar a una lámina.
 

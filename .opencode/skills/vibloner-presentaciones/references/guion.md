@@ -7,7 +7,7 @@ completa, la lámina no se llena: se deja en su forma mínima y se pide el dato.
 Antes de llenar la plantilla, completa el briefing y el mapa de bloques de
 `references/flujo-live.md`. Sin flujo aprobado no se escribe el guion.
 
-Estado: **29 láminas cerradas**, versión 11.1.0, 900 s base (15 minutos) +
+Estado: **31 láminas cerradas**, versión 12.4.0, 918 s base (15 minutos) +
 205 s de práctica opcional (3:25). Fuente de
 cada cifra: `decks/001-vps-wordpress/FUENTES.md`. El guion generado por el build
 vive en `decks/001-vps-wordpress/guion.md`; el índice de láminas, en
@@ -21,10 +21,10 @@ vive en `decks/001-vps-wordpress/guion.md`; el índice de láminas, en
 ### Lámina NN — [nombre]
 - **Tecla:** N
 - **data-title:** …
-- **Tipo:** cover | statement | route | split | tradeoff | verdict | domain |
-  dns | hosting | requirements | renewals | power | vps | shared | providers |
-  coverage | mailgate | troubleshoot | ssh | sshuser | firewall | cloudpanel |
-  wordpress | costs | closing
+- **Tipo:** cover | fit | statement | route | split | tradeoff | verdict |
+  domain | dns | hosting | requirements | renewals | power | vps | shared |
+  providers | coverage | mailgate | troubleshoot | ssh | sshuser | firewall |
+  cloudpanel | cloudflare | wordpress | wpfree | costs | closing
 - **Idea única:** la frase que la persona debe recordar.
 - **Titular:** texto exacto.
 - **Bajada:** una línea. Opcional.
@@ -52,16 +52,16 @@ pantalla.
 
 | Bloque | Láminas | Minutos | Qué hace |
 |---|---|---|---|
-| Apertura y decisión | 01–06 | 3,6 | Portada, tesis, ruta, reparto de servicios, el intercambio honesto y el veredicto. |
-| Conceptos | 07–09 | 1,8 | Dominio, zona DNS y hosting. |
-| La máquina | 10–16 | 4,7 | Qué alquilas, precio real, potencia, qué es un VPS, compartido contra VPS, tres proveedores y cobertura. |
-| El correo y los fallos | 17–18 | 1,1 | El puerto 25 y qué hacer cuando algo no responde. |
-| La ruta técnica | 19–21 y 26–27 | 3,3 | Llave SSH, firewall, usuario, CloudPanel y WordPress. |
-| Práctica opcional | 22–25 | 3,4 | Cuatro terminales: llave local, usuario con sudo, hardening y puertos. Se salta en el live de 15 minutos. |
-| El precio real | 28–29 | 1,2 | TCO a 60 meses y cierre. |
+| Apertura y decisión | 01–07 | 3,7 | Portada, filtro, ruta, reparto, precio real, intercambio y veredicto. |
+| Conceptos | 08–11 | 2,4 | Dominio, zona DNS, Cloudflare y hosting. |
+| La máquina | 12–17 | 4,7 | Qué alquilas, precio real, potencia, qué es un VPS, compartido, proveedores y cobertura. |
+| El correo y los fallos | 18–19 | 1,1 | El puerto 25 y qué hacer cuando algo no responde. |
+| La ruta técnica | 20–22 y 27–29 | 3,3 | Llave SSH, firewall, usuario, CloudPanel, WordPress y WordPress gratis. |
+| Práctica opcional | 23–26 | 3,4 | Cuatro terminales: llave local, usuario con sudo, hardening y puertos. Se salta en el live de 15 minutos. |
+| El precio real | 30–31 | 1,2 | TCO a 60 meses y cierre. |
 
-La práctica de las láminas 22–25 es **opcional** y no cuenta en los 15 minutos
-base. Si hay tiempo, se hace después de la 21 y antes de CloudPanel; si no, se
+La práctica de las láminas 23–26 es **opcional** y no cuenta en los 15 minutos
+base. Si hay tiempo, se hace después de la 22 y antes de CloudPanel; si no, se
 salta con `C` y el deck sigue lineal.
 
 La recomendación es **editorial**. Vultr no paga por aparecer y los referidos no
@@ -71,59 +71,64 @@ se suman al precio. Si alguien pregunta, se dice en voz alta.
 
 ## 3. Orden del live 001
 
+Tabla vigente según `deck.json`. El índice generado, con duración, objetivo y
+fuente por lámina, vive en `decks/001-vps-wordpress/INDICE.md`.
+
 | # | Tecla | `data-title` | Tipo | Idea única |
 |---|---|---|---|---|
-| 01 | `1` | Portada | cover | Crear tu propio hosting VPS en 15 minutos. |
-| 02 | `2` | El hosting barato no es tan barato | statement | La renovación es el precio real. |
-| 03 | `3` | La ruta completa | route | Ocho etapas, en el orden real. |
-| 04 | `4` | Divide y vencerás | split | El VPS se queda con la web. |
-| 05 | `5` | No estoy en contra del compartido | tradeoff | Cada servicio tiene su público; la comodidad se paga. |
-| 06 | `6` | Veredicto | verdict | La decisión no es de marca: es de control, tiempo y costo real. |
-| 07 | `7` | El dominio | domain | El dominio es la dirección, no la web. |
-| 08 | `8` | El DNS | dns | Una zona de registros traduce el nombre a la IP. |
-| 09 | `9` | El hosting | hosting | El hosting es la casa donde viven los archivos. |
-| 10 | `0` | Alquilas una máquina | requirements | No compras hardware: alquilas CPU, RAM, disco, red e IP por mes. |
-| 11 | `q` | El VPS es diferente | renewals | El VPS no renueva: se paga por mes. |
-| 12 | `w` | El VPS no solo es más económico | power | Por $12, el VPS rinde más que un compartido. |
-| 13 | `e` | Qué es un VPS | vps | Una computadora que no duerme. |
-| 14 | `r` | Compartido o VPS | shared | La misma web, distinto dueño de los recursos. |
-| 15 | `y` | Tres VPS, tres facturas | providers | Tres puertas, la misma casa. |
-| 16 | `u` | Más cerca, menos espera | coverage | Si el servidor está cerca, la web responde mejor. |
-| 17 | `i` | ¿Y el puerto para correos electrónicos? | mailgate | El puerto 25 viene cerrado. |
-| 18 | `o` | Qué puede fallar | troubleshoot | Se diagnostica la capa; no se reinstala. |
-| 19 | `p` | Llave SSH | ssh | Una llave, no una contraseña. |
-| 20 | `z` | Firewall | firewall | Abre solo lo que usas. |
-| 21 | `x` | Usuario y SSH | sshuser | Entra como tú y prueba desde otra sesión. |
-| 22 | `s` | La llave en tu máquina | terminal | La llave nace local y la pública viaja al proveedor. |
-| 23 | `d` | El usuario y su llave | terminal | El usuario existe y ya tiene tu llave antes de cerrar la puerta. |
-| 24 | `g` | Cierra el SSH | terminal | Valida, recarga y prueba sin cerrar la sesión actual. |
-| 25 | `h` | Los puertos en las dos capas | terminal | UFW y el proveedor abren los mismos puertos. |
-| 26 | `c` | CloudPanel | cloudpanel | El panel que lo convierte en hosting. |
-| 27 | `v` | WordPress mueve un tercio de la web | wordpress | WordPress está en 38 de cada 100 sitios. |
-| 28 | `n` | Hosting VPS es más económico a largo plazo | costs | El precio real a cinco años. |
-| 29 | `k` | Cierre | closing | Aprende construyendo. |
+| 01 | `1` | Portada | cover | Abrir con la promesa sola, en dos líneas grandes y sin texto pequeño.. |
+| 02 | `2` | Es para ti el hosting VPS | fit | Filtrar a la audiencia: cuatro señales de que el VPS le sirve y una advertencia clara de que no es para todos.. |
+| 03 | `3` | Ruta | route | Mostrar el recorrido completo del live en ocho etapas compactas, con el correo como siguiente paso.. |
+| 04 | `4` | Divide y vencerás | split | Separar responsabilidades: el VPS se queda con la web; DNS, correo y herramientas viven aparte.. |
+| 05 | `5` | El hosting barato no es tan barato | statement | Instalar la idea central con tres precios anuales: el VPS de 2 GB cuesta menos que los compartidos de gama…. |
+| 06 | `6` | No estoy en contra del compartido | tradeoff | Cerrar con honestidad: cada servicio tiene su público; el VPS vale la pena si estás dispuesto a aprender.. |
+| 07 | `7` | Veredicto | verdict | Cerrar la comparación: el VPS gana en control y costo predecible; el compartido, en simplicidad.. |
+| 08 | `8` | El dominio | domain | Separar el nombre de la extensión y dejar claro que el dominio es la dirección, no la web.. |
+| 09 | `9` | El DNS | dns | Mostrar una zona DNS real: el A que lleva al VPS, el CNAME del www y los registros del correo.. |
+| 10 | `0` | Cloudflare | cloudflare | Entender por qué conviene poner el dominio detrás de Cloudflare desde el primer día.. |
+| 11 | `q` | El hosting | hosting | Explicar que el hosting es el lugar donde viven los archivos, la base de datos y el correo.. |
+| 12 | `w` | Alquilas una máquina | vps | Entender qué compra exactamente cuando alquila un VPS y qué significan sus números.. |
+| 13 | `e` | El VPS es diferente | renewals | Comparar el precio mensual real de compartidos y VPS, de menor a mayor, y mostrar que el VPS no renueva.. |
+| 14 | `r` | El VPS no solo es más económico | power | Mostrar que el precio no lo dice todo: un VPS de $12 rinde más que compartidos intermedios que cuestan igua…. |
+| 15 | `y` | Compartido o VPS | shared | Mostrar con dos tarjetas la diferencia entre compartir una cuota y tener la máquina.. |
+| 16 | `u` | Tres VPS, tres facturas | providers | Comparar el mismo plan de 2 GB en Vultr, DigitalOcean y Hetzner, con Vultr como recomendación.. |
+| 17 | `i` | Más cerca, menos espera | coverage | Elegir región por cercanía y latencia medida, con las regiones clave sobre el mapa.. |
+| 18 | `o` | ¿Y el puerto para correos electrónicos? | mailgate | Explicar qué es el puerto 25, por qué viene cerrado y qué pide el proveedor para abrirlo.. |
+| 19 | `p` | Qué puede fallar | troubleshoot | Dar un plan B para los cinco fallos más comunes del directo, sin reinstalar nada.. |
+| 20 | `z` | Llave SSH | ssh | Entender el par de llaves, cuál se usa para conectar y por qué la privada no se comparte.. |
+| 21 | `x` | Firewall | firewall | Mostrar las dos capas del firewall y los puertos que se abren antes de exponer el VPS.. |
+| 22 | `n` | Usuario y SSH | sshuser | Actualizar el sistema, crear el usuario con sudo, cambiar el puerto SSH y probar desde otra sesión sin cerr…. |
+| 23 | `s` | La llave en tu máquina | terminal | Generar el par de llaves, copiar la pública al proveedor y entrar como root con la privada y el puerto expl…. |
+| 24 | `d` | El usuario y su llave | terminal | Actualizar el sistema, crear el usuario con sudo y dejarle la llave pública antes de endurecer SSH.. |
+| 25 | `g` | Los puertos en las dos capas | terminal | Escribir la configuración, validar sintaxis y configuración efectiva, recargar y probar desde otra terminal…. |
+| 26 | `h` | Cierra el SSH | terminal | Abrir los puertos del panel y la web en UFW, igualar el firewall del proveedor y cerrar el 22 solo cuando e…. |
+| 27 | `j` | El panel que convierte el VPS en hosting | cloudpanel | Presentar CloudPanel como la pieza que convierte el VPS en hosting y mostrar la instalación con el subdomin…. |
+| 28 | `k` | WordPress mueve un tercio de la web | wordpress | Mostrar el peso real de WordPress con bloques de 1 % y explicar por qué se recomienda como base del sitio.. |
+| 29 | `l` | WordPress gratis | wpfree | Distinguir el software libre WordPress.org del servicio WordPress.com y saber cuándo conviene pagar.. |
+| 30 | `c` | Hosting VPS es más económico a largo plazo | costs | Comparar el costo a 60 meses de tres VPS y cuatro compartidos de gama media, con la renovación como base.. |
+| 31 | `v` | Cierre | closing | Cerrar con la marca y el lema, sin nota pequeña.. |
 
 ### 3.1 Flujo del campo de batalla
 
 El bloque práctico no se ordena por importancia, sino por dependencia. Este es
-el orden que se explica en vivo; las láminas 19–21 lo acompañan y las 22–25 lo
+el orden que se explica en vivo; las láminas 20–22 lo acompañan y las 23–26 lo
 convierten en comandos.
 
 | Orden | Paso | Qué debe estar listo | Lámina de apoyo |
 |---|---|---|---|
-| 1 | Dominio comprado y DNS con TTL bajo | Registrador y acceso | 07–08 |
-| 2 | Llave SSH creada y probada | Par de llaves | 19, 22 |
-| 3 | Firewall del proveedor con SSH 22, 80, 443 y 8443 | Puertos decididos | 20, 25 |
-| 4 | VPS creado con la llave inyectada | Cuenta verificada, SO soportado | 10, 13 |
-| 5 | Actualizar paquetes e instalar `nano`, `curl`, `wget`, `htop` | Acceso root | 21, 23 |
-| 6 | Usuario con `sudo` y llave copiada | Sesión root abierta | 21, 23 |
-| 7 | Puerto SSH nuevo, root y contraseña fuera | Puerto abierto en las dos capas | 20–21, 24 |
-| 8 | Probar desde otra terminal sin cerrar la actual | Sesión vieja abierta | 21, 24 |
-| 9 | UFW con SSH nuevo, 80, 443 y 8443 | Puertos permitidos antes de `enable` | 20, 25 |
-| 10 | Subdominio del panel resolviendo a la IP | Registro A y TTL | 08, 26 |
-| 11 | CloudPanel sobre sistema limpio y soportado | SO y requisitos vigentes | 26 |
-| 12 | Sitio, TLS y WordPress con el dominio real | DNS propagado | 26–27 |
-| 13 | Correo aparte: puerto 25, PTR, SPF, DKIM y DMARC | Proveedor externo | 17 |
+| 1 | Dominio comprado y DNS con TTL bajo | Registrador y acceso | 08–09 |
+| 2 | Llave SSH creada y probada | Par de llaves | 20, 23 |
+| 3 | Firewall del proveedor con SSH 22, 80, 443 y 8443 | Puertos decididos | 21, 26 |
+| 4 | VPS creado con la llave inyectada | Cuenta verificada, SO soportado | 12, 15 |
+| 5 | Actualizar paquetes e instalar `nano`, `curl`, `wget`, `htop` | Acceso root | 22, 24 |
+| 6 | Usuario con `sudo` y llave copiada | Sesión root abierta | 22, 24 |
+| 7 | Puerto SSH nuevo, root y contraseña fuera | Puerto abierto en las dos capas | 21–22, 25 |
+| 8 | Probar desde otra terminal sin cerrar la actual | Sesión vieja abierta | 22, 25 |
+| 9 | UFW con SSH nuevo, 80, 443 y 8443 | Puertos permitidos antes de `enable` | 21, 26 |
+| 10 | Subdominio del panel resolviendo a la IP | Registro A y TTL | 09, 27 |
+| 11 | CloudPanel sobre sistema limpio y soportado | SO y requisitos vigentes | 27 |
+| 12 | Sitio, TLS y WordPress con el dominio real | DNS propagado | 27–28 |
+| 13 | Correo aparte: puerto 25, PTR, SPF, DKIM y DMARC | Proveedor externo | 18 |
 
 Correcciones que el vivo debe decir:
 
@@ -141,6 +146,10 @@ Mapa completo y briefing: `references/flujo-live.md`.
 ---
 
 ## 4. Detalle por lámina
+
+> **Vigencia.** Las fichas de esta sección son notas editoriales de la versión
+> 11; el guion canónico, actualizado en cada build, está en
+> `decks/001-vps-wordpress/guion.md`.
 
 ### Lámina 01 — Portada
 
@@ -509,5 +518,5 @@ Mapa completo y briefing: `references/flujo-live.md`.
 - **Titular:** «Aprende construyendo».
 - **Datos:** ninguno.
 - **Nota de vivo:** cierra con la promesa: lo que acabas de ver se puede repetir
-  en tu máquina. Si no hiciste la práctica, di que las láminas 22–25 quedan en el
+  en tu máquina. Si no hiciste la práctica, di que las láminas 23–26 quedan en el
   deck para repetirla. Deja claro dónde está el deck y qué sigue.

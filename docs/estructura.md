@@ -12,11 +12,17 @@ vibloner-lives/
 ├── assets/
 │   ├── brand/                         # logos, isotipo y paleta
 │   ├── charts/                        # plantillas SVG reutilizables
-│   ├── icons/                         # iconos compartidos (Fase 2)
+│   ├── icons/                         # iconos compartidos
 │   ├── og/                            # imagen Open Graph
 │   ├── shared/                        # mapas y recursos comunes
 │   └── thumbs/                        # miniaturas 1200×675
 ├── decks/
+│   ├── 000-base/                      # plantilla: no se publica
+│   │   ├── deck.json                  # seis láminas de ejemplo
+│   │   ├── shell.html                 # shell completo
+│   │   ├── README.md                  # cómo usar la plantilla
+│   │   ├── FUENTES.md                 # reglas citadas
+│   │   └── resources/                 # iconos y logos
 │   └── 001-vps-wordpress/
 │       ├── deck.json                  # fuente de verdad
 │       ├── shell.html                 # chrome, CSS y JS del deck
@@ -29,7 +35,9 @@ vibloner-lives/
 │   ├── ciclo-de-vida.md
 │   ├── titulos.md
 │   ├── publicacion.md
-│   └── paleta.md
+│   ├── design.md
+│   ├── paleta.md
+│   └── esquemas.md
 └── .opencode/skills/
     ├── vibloner-presentaciones/
     │   ├── SKILL.md
@@ -43,6 +51,9 @@ vibloner-lives/
 
 - **Número y slug.** `decks/<NNN>-<slug>/`. El número es el prefijo y no se
   repite dentro de la carpeta.
+- **Plantilla.** `decks/000-base/` no se publica ni entra al índice. Es el
+  origen de `npm run deck:new`; `index.html`, `guion.md` e `INDICE.md` no se
+  copian porque se regeneran.
 - **Fuente de verdad.** `deck.json`. El HTML y el guion se regeneran.
 - **Shell.** `shell.html` contiene el chrome, los tokens, el CSS y el JS. Es el
   único archivo que se edita a mano dentro de un deck, además de `deck.json`,
@@ -63,9 +74,11 @@ vibloner-lives/
 | Cambiar el copy de una lámina | `decks/<slug>/deck.json` |
 | Cambiar el chrome o los tokens | `decks/<slug>/shell.html` |
 | Añadir un gráfico reutilizable | skill `scripts/lib/renderers.mjs` + `references/chart-library.md` |
+| Reutilizar dominio, DNS, VPS, terminal o panel | `references/esquemas/` + `docs/esquemas.md` |
 | Añadir una regla de estilo | `references/design-system.md` + bitácora |
 | Definir el flujo de un live | `references/flujo-live.md` + `guion.md` |
 | Verificar un comando o concepto | skill `vibloner-verificacion` |
-| Añadir un live | `npm run deck:new` (Fase 4) o copiar el deck 001 |
+| Añadir un live | `npm run deck:new -- 002-mi-live "Título"` |
+| Cambiar la plantilla | `decks/000-base/` |
 | Cambiar el índice | `index.html` |
 | Publicar | `docs/publicacion.md` |

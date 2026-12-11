@@ -4,9 +4,9 @@ La lámina se mira de pie y en proyección. Si no se entiende en dos segundos, n
 está lista. Una idea, tipografía grande, copy breve, un gráfico que explique y se
 mueva con intención. Nunca una lámina que sea solo texto.
 
-Referencia viva: `decks/001-vps-wordpress/index.html` (29 láminas).
+Referencia viva: `decks/001-vps-wordpress/index.html` (31 láminas).
 
-> **Vigencia.** Recetario actualizado en diciembre de 2026 para la versión 11.2.0
+> **Vigencia.** Recetario actualizado en diciembre de 2026 para la versión 12.4.0
 > del deck 001. Si una receta choca con el HTML, mandan el HTML y
 > `references/bitacora.md`. El deck muestra el recorrido técnico completo —dominio,
 > DNS, llave SSH, VPS, firewall, CloudPanel, WordPress y correo—, cierra con el
@@ -26,6 +26,12 @@ Referencia viva: `decks/001-vps-wordpress/index.html` (29 láminas).
   12 px.
 - Si una línea no aporta nada nuevo, se elimina.
 - El detalle operativo vive en el guion, no en la lámina.
+- **El texto en pantalla es un ancla, no un guion.** El presentador habla y
+  amplía; la lámina fija el concepto y el dato. La explicación y el matiz van en
+  la bajada o en la voz, no como descripción dentro del gráfico. Si se puede
+  decir en vivo, no se escribe.
+- **Copy simple y preciso.** Frase corta, palabra común, una sola lectura. El
+  gráfico muestra; el texto nombra. Sin eslóganes ni frases de relleno.
 
 ### Densidad del live 001
 
@@ -33,6 +39,7 @@ Referencia viva: `decks/001-vps-wordpress/index.html` (29 láminas).
 |---|---|
 | Portada | Promesa en dos líneas. Sin bajada ni meta. |
 | Tesis | Titular + bajada + tres cifras. |
+| Filtro | Titular + cuatro tarjetas con icono y una nota de exclusión. |
 | Ruta | Titular + bajada + ocho etapas animadas. |
 | Contexto | Titular + bajada + cinco piezas o dos columnas. |
 | Comparación | Titular + bajada + barras, tarjetas o tabla con cifras. |
@@ -85,6 +92,17 @@ La “vida” la pone el movimiento del gráfico, no un adorno.
 - Las cifras son el argumento; no se repiten en la bajada.
 - Máximo tres. Si hay cuatro, se agrupan o son dos láminas.
 - La nota de cada cifra es contexto, no letra pequeña de relleno.
+
+### 3.2b `fit` — ¿Es para ti?
+
+- Titular en pregunta + bajada de una línea + cuatro tarjetas 2×2.
+- Cada tarjeta lleva icono Lucide en cian, una etiqueta corta («Quieres
+  aprender») y una frase de una línea.
+- Cierra con una nota cálida, no un botón: «No es para todo el mundo…».
+- La nota lleva borde y fondo `--warn-*`; el icono de advertencia es el único
+  bucle (`fitWarn`). Con movimiento reducido queda quieto.
+- Va después de la portada: cualifica a la audiencia antes de la ruta.
+- No lleva chips, eyebrows ni una quinta tarjeta.
 
 ### 3.3 `route` — Ruta de ocho etapas
 
@@ -173,12 +191,15 @@ La “vida” la pone el movimiento del gráfico, no un adorno.
 
 ### 3.11 `shared` — Compartido contra VPS
 
-- Dos columnas: la izquierda reparte unidades; la derecha entrega el servidor
-  completo.
-- Cada columna lleva nombre, una línea y dos puntos.
-- Una sola animación clara: los sitios del compartido laten; el VPS queda
-  estable.
-- La columna del VPS puede acentuarse; la del compartido no se caricaturiza.
+- Dos tarjetas enfrentadas con `VS` al centro. La diferencia se explica en la
+  bajada; el gráfico muestra, no redacta.
+- Cada tarjeta lleva nombre, dibujo con leyenda de dos colores y tres hechos
+  (`CPU`, `RAM`, `IP`). Compartido: compartida, compartida, compartida. VPS:
+  1 vCPU, 2 GB, propia.
+- El dibujo del compartido reparte ocho sitios en la misma cuota; el del VPS
+  deja una caja grande para tu web y capacidad libre punteada.
+- Sin tags, sin frases dentro del gráfico y sin nota al pie: «si un vecino
+  consume…» y «nadie más usa…» se dicen en la bajada o en vivo.
 
 ### 3.12 `providers` — Tres puertas
 
@@ -273,21 +294,48 @@ La “vida” la pone el movimiento del gráfico, no un adorno.
 
 ### 3.19 `cloudpanel` — CloudPanel
 
-- Izquierda: tres sellos (Gratis, Ligero, Root), requisitos (1 core, 2 GB,
-  10 GB), el sistema operativo en la misma línea que los requisitos y el
-  comando de instalación como root.
-- Derecha: navegador con el panel en `https://IP:8443`, un sitio, una base de
-  datos, un certificado y los puertos 80 · 443 · 8443.
+- Izquierda: terminal con el comando de instalación como root, el comentario de
+  verificación en tinta apagada y el stack en una caja aparte.
+- Derecha: navegador con el logo de CloudPanel junto al nombre en la barra del
+  panel, un sitio, una base de datos, un certificado y los puertos 80 · 443 ·
+  8443.
+- El badge «Usar usuario ROOT» va discreto en la barra de la terminal; el comando
+  no lleva `sudo`. El instalador pide root; la documentación manda.
 - Ambas ventanas se alinean por abajo; el panel es la pieza que convierte el VPS
   en hosting, no un detalle.
-- El comando se muestra completo pero no se ejecuta en vivo.
+- Sin microtextos por requisito: los números y su etiqueta bastan.
+
+### 3.19b `cloudflare` — Cloudflare
+
+- Barra de marca arriba: logo, nombre y chip «Plan gratis».
+- Debajo, seis ventajas en rejilla de tres por dos: icono y título. Sin
+  descripciones, sin tagline y sin nota al pie.
+- DNS, WAF, IP oculta, CDN, SSL y reglas se explican en la bajada o en vivo.
+- El logo identifica la marca; el cian sigue mandando en el resto de la lámina.
 
 ### 3.20 `wordpress` — WordPress
 
-- Anillo grande con el porcentaje de todos los sitios web que usan WordPress.
-- Barra secundaria con la participación entre los gestores conocidos.
-- Tres razones para instalarlo; el stack PHP 8.3 · MySQL 8.4 va en la ficha.
+- Panel de marca a la izquierda: logo, nombre, chip «Open source» y la cifra
+  **38,2 %** con un waffle de 10×10 al lado. El waffle muestra 38 bloques
+  encendidos de 100; sin leyenda ni etiqueta bajo la cifra, la fuente y el
+  titular lo explican.
+- Cinco razones a la derecha, cada una con icono, título y una línea: temas y
+  plugins, CloudPanel lo instala, contenido, actualizaciones y comunidad.
+- La columna de razones se estira a la altura del panel y reparte el aire entre
+  tarjetas (`justify-content: space-between`); el bloque no queda más corto que
+  el panel.
 - La cifra se verifica en W3Techs y se fecha en `FUENTES.md`.
+
+### 3.20b `wpfree` — WordPress gratis, sí y no
+
+- Dos tarjetas: **WordPress.org** (el software, open source, gratis) y
+  **WordPress.com** (el servicio, plan gratis con límites y planes pagos).
+- La bajada integra qué es un CMS y qué significa open source; no se añade un
+  bloque aparte ni puntos debajo.
+- Cada tarjeta lleva etiqueta, badge (`Open source` / `Desde $0`), titular y un
+  párrafo. Sin listas de checks ni decisión al pie.
+- El contraste es de modelo, no de precio: software libre frente a servicio
+  alojado.
 
 ### 3.21 `costs` — TCO a cinco años
 

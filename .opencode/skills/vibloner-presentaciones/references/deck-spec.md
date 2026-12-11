@@ -87,6 +87,7 @@ El build también reescribe `<title>`, `description`, `og:title`,
 | `practice` | No | Número de la práctica (1–4) para ordenar el bloque. |
 | `objective` | Sí | Qué debe entender el público al terminar la lámina. |
 | `source` | No | Fuente en pantalla, máximo 190 caracteres. Debe estar en `FUENTES.md`. |
+| `reuse` | No | ID de la biblioteca `references/esquemas/`. Etiqueta de procedencia; no sustituye el `copy`. |
 | `copy` | Sí | Contenido específico del tipo. |
 
 ### Teclas
@@ -95,9 +96,9 @@ El build también reescribe `<title>`, `description`, `og:title`,
 |---|---|
 | 1–10 | `1` `2` `3` `4` `5` `6` `7` `8` `9` `0` |
 | 11–19 | `q` `w` `e` `r` `y` `u` `i` `o` `p` |
-| 20–21 | `z` `x` |
-| 22–25 | `s` `d` `g` `h` |
-| 26–29 | `c` `v` `n` `k` |
+| 20–22 | `z` `x` `n` |
+| 23–26 | `s` `d` `g` `h` (práctica opcional) |
+| 27–31 | `j` `k` `l` `c` `v` |
 
 Si se reordena o se añade una lámina, se actualizan las teclas, el contador, el
 modal y los rangos de navegación. El build valida duplicados, no la semántica
@@ -118,6 +119,12 @@ Portada. La promesa y nada más.
 ### `statement`
 Tesis con tres cifras grandes.
 `copy`: `title`, `sub`, `stats[]` con `value`, `label`, `note`.
+
+### `fit`
+Filtro de audiencia: cuatro tarjetas 2×2 con icono, etiqueta y una frase, más
+una nota de exclusión con icono de advertencia. La nota usa los tokens
+`--warn-*` (cálida) y su icono late con `fitWarn`. Sin quinta tarjeta ni chips.
+`copy`: `title`, `sub`, `items[]` con `icon`, `label`, `text`, y `note`.
 
 ### `route`
 Ruta de ocho etapas. Las coordenadas están fijas en el renderer y exigen
@@ -166,9 +173,10 @@ Qué es un VPS, con torre animada y ficha técnica.
 `copy`: `title`, `sub`, `ip`, `specs[]` con `icon`, `value`, `unit`, `label`.
 
 ### `shared`
-Compartido frente a VPS, con dos diagramas y dos listas.
-`copy`: `title`, `sub`, `shared` y `vps`, cada uno con `name`, `line`,
-`points[]`.
+Compartido frente a VPS, con dos dibujos, leyenda de dos colores y tres hechos
+por tarjeta. La diferencia se explica en `sub`; el gráfico no redacta.
+`copy`: `title`, `sub`, `shared` y `vps`, cada uno con `name` y `facts[]` con
+`label`, `value` (`CPU`, `RAM`, `IP`).
 
 ### `providers`
 Tres proveedores y sus precios. El primero puede llevar corona.
@@ -229,16 +237,30 @@ puerto 25 se integra en `sub`.
 (`open`, `limit`, `closed`).
 
 ### `cloudpanel`
-CloudPanel: requisitos, sistemas, instalación y panel en el navegador.
+CloudPanel: requisitos, sistemas, instalación y panel en el navegador. El logo
+local vive en `resources/cloudpanel-logo.svg` y el badge «Usar usuario ROOT» en
+`rootBadge`; el comando no lleva `sudo`.
 `copy`: `title`, `sub`, `requirements[]` con `value`, `unit`, `label`; `os`,
-`osNote`, `command[]`, `panel` con `url`, `brand`, `stats[]`, `site`,
-`siteState`; `ports`.
+`osNote`, `command[]`, `stackTitle`, `stacks[]`, `includesTitle`, `includes[]`,
+`panel` con `url`, `brand`, `stats[]`, `site`, `siteState`; `ports`,
+`rootBadge`.
 
 ### `wordpress`
-WordPress: anillo con el porcentaje de uso, barra de participación entre los
-gestores conocidos y las razones para instalarlo.
-`copy`: `title`, `sub`, `site`, `usage`, `usageLabel`, `cmsShare`, `cmsLabel`,
-`reasons[]`, `stack`.
+WordPress: panel de marca con logo, nombre y chip; cifra de uso con waffle
+10×10; y cinco razones con icono, título y una línea.
+`copy`: `title`, `sub`, `brand`, `chip`, `usage`, `reasons[]` con `icon`,
+`title`, `text`.
+
+### `cloudflare`
+Cloudflare: barra de marca con logo, nombre y plan gratis; seis ventajas con
+icono y título, sin descripciones ni nota.
+`copy`: `title`, `sub`, `brand`, `free`, `benefits[]` con `icon`, `title`.
+
+### `wpfree`
+WordPress gratis, sí y no: dos tarjetas, software frente a servicio. El CMS y
+el open source se explican en `sub`, no en un bloque aparte.
+`copy`: `title`, `sub`, `options[]` con `tone` (`org` o `com`), `label`,
+`badge`, `head`, `text`.
 
 ### `costs`
 TCO a cinco años: barras de promo, de renovación anual y de total a 60 meses.
@@ -308,5 +330,5 @@ npm run legibility:audit -- 001 --include-svg
 2. Construye.
 3. Valida HTML, guion y metadatos.
 4. Audita legibilidad.
-5. Revisa a 1366×768 y 1920×1080, dark y light.
-6. Si cambió la portada, regenera la miniatura (Fase 2).
+5. Revisa a 1366×768, 1024×768, 1920×1080 y 1366×1024, dark y light.
+6. Si cambió la portada, regenera la miniatura.

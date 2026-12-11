@@ -425,6 +425,29 @@ las controla una por una: cada lámina define sus `@keyframes` y el estado final
 - El bloque de la terminal conserva scroll horizontal propio; el `body` nunca
   desborda.
 
+### Contrato del swipe
+
+El gesto vive en el shell, no en cada deck. Un deck nuevo lo hereda al copiar
+`shell.html`; no hay que pegar código en las láminas.
+
+| Regla | Valor |
+|---|---|
+| Dedos | Uno; con dos o más no se activa |
+| Duración máxima | 900 ms |
+| Recorrido horizontal mínimo | 48 px |
+| Dominancia horizontal | `abs(dx) ≥ abs(dy) × 1.4` |
+| Bloqueo de scroll | A partir de 16 px horizontales, `preventDefault()` |
+| Modal abierto | El gesto no se activa |
+| Dirección | `dx < 0` avanza; `dx > 0` retrocede |
+
+- `touchstart` guarda origen y hora; `touchmove` decide si el gesto es
+  horizontal; `touchend` compara y llama a `goTo()`.
+- Un toque corto no navega: revela el chrome, igual que `mousemove`.
+- El swipe no muestra el chrome ni reinicia el temporizador de ocultado.
+- `touchcancel` descarta el gesto para no dejar estado sucio.
+- En QA se prueba en un viewport táctil real o emulado: una lámina por gesto,
+  sin dobles saltos y sin revelar la barra.
+
 ## 14. Movimiento reducido
 
 ```css

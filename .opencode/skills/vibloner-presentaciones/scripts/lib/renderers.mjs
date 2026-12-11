@@ -120,9 +120,41 @@ function statement(slide) {
 
   return stage(
     `${header(copy, 'h2', true)}
-      <div class="stats">
+      <div class="stats stats--${Math.min(copy.stats.length, 4)}">
 ${stats}
       </div>`
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* 02 · ¿Es para ti?                                                  */
+/* ------------------------------------------------------------------ */
+function fit(slide) {
+  const { copy } = slide;
+  const items = copy.items
+    .map(
+      (item, i) => `        <li class="fit__card anim d${Math.min(i + 1, 4)}">
+          <span class="fit__icon">${ico(item.icon || 'check')}</span>
+          <span class="fit__copy">
+            <b>${esc(item.label)}</b>
+            <span>${esc(item.text)}</span>
+          </span>
+        </li>`
+    )
+    .join('\n');
+
+  return stage(
+    `${header(copy, 'h2', true)}
+      <div class="fit">
+        <ul class="fit__grid">
+${items}
+        </ul>
+        <p class="fit__note anim d4">
+          <span class="fit__note-icon">${ico('triangle-exclamation-point')}</span>
+          <span>${esc(copy.note)}</span>
+        </p>
+      </div>`,
+    'stage stage--fit'
   );
 }
 
@@ -165,7 +197,7 @@ function route(slide) {
   return stage(
     `${header(copy, 'h2', true)}
       <div class="routewrap anim d2">
-        <svg id="routeSvg" class="route" viewBox="0 0 1140 370" role="img" aria-label="Ruta de ocho etapas: dominio, DNS, llave SSH, VPS, firewall, panel, WordPress y correo próximamente">
+        <svg id="routeSvg" class="route" viewBox="0 0 1140 370" role="img" aria-label="Ruta de ${copy.steps.length} etapas: ${esc(copy.steps.map((step) => step.label).join(', '))}">
           <path id="routePath" class="route__base" d="M120 90 H1020 C1080 90 1080 270 1020 270 H120"></path>
 ${stops}
           <circle class="route__ball-halo" r="17"></circle>
@@ -307,6 +339,37 @@ ${rows}
         </ul>
       </div>
       ${copy.note ? `<p class="zone__note anim d4">${esc(copy.note)}</p>` : ''}`
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* 07b · Cloudflare                                                    */
+/* ------------------------------------------------------------------ */
+function cloudflare(slide, ctx) {
+  const { copy } = slide;
+  const benefits = (copy.benefits || [])
+    .map(
+      (item, i) => `        <article class="cf__item anim d${Math.min(i + 2, 4)}">
+          <span class="cf__icon">${ico(item.icon || 'check')}</span>
+          <b>${esc(item.title)}</b>
+        </article>`
+    )
+    .join('\n');
+
+  return stage(
+    `${header(copy, 'h2', true)}
+      <div class="cf">
+        <div class="cf__brand anim d2">
+          <img class="cf__logo" src="${ctx.asset('cloudflare-logo.svg')}" alt="Cloudflare" />
+          <div class="cf__name">
+            <b>${esc(copy.brand)}</b>
+          </div>
+          <span class="cf__free">${ico('check')} ${esc(copy.free)}</span>
+        </div>
+        <div class="cf__grid">
+${benefits}
+        </div>
+      </div>`
   );
 }
 
@@ -484,6 +547,8 @@ function vps(slide) {
     )
     .join('\n');
 
+  const host = copy.host || 'my-vps-hosting';
+
   return stage(
     `${header(copy, 'h2', true)}
       <div class="vps">
@@ -493,9 +558,9 @@ function vps(slide) {
 ${specs}
           </div>
           <div class="vps__term anim d4">
-            <div class="vps__term-bar"><span></span><span></span><span></span><em>root@vps</em></div>
+            <div class="vps__term-bar"><span></span><span></span><span></span><em>root@${esc(host)}</em></div>
             <div class="vps__term-body">
-              <div class="vps__term-line"><span class="vps__prompt">root@vps:~#</span> <span>uptime</span></div>
+              <div class="vps__term-line"><span class="vps__prompt">root@${esc(host)}:~#</span> <span>uptime</span></div>
               <div class="vps__term-line vps__term-line--out"><span class="vps__up">up 27 days</span> · root · 24/7<span class="vps__cursor" aria-hidden="true"></span></div>
             </div>
           </div>
@@ -523,72 +588,71 @@ ${specs}
 /* ------------------------------------------------------------------ */
 function shared(slide) {
   const { copy } = slide;
-  const blocks = [];
-  const xs = [78, 136, 194, 252];
-  const ys = [74, 134];
+
+  const sites = [];
+  const xs = [62, 124, 186, 248];
+  const ys = [30, 78];
   for (let row = 0; row < 2; row += 1) {
     for (let col = 0; col < 4; col += 1) {
       const n = row * 4 + col;
-      blocks.push(
-        `<rect class="share__site${n === 5 ? ' share__site--hot' : ''}" x="${xs[col]}" y="${ys[row]}" width="42" height="42" rx="8" style="--n:${n}"></rect>`
+      sites.push(
+        `<rect class="share__site${n === 1 ? ' share__site--hot' : ''}" x="${xs[col]}" y="${ys[row]}" width="46" height="34" rx="7"></rect>`
       );
     }
   }
 
-  const empty = [];
-  for (let i = 0; i < 5; i += 1) {
-    empty.push(
-      `<rect class="share__slot" x="${78 + i * 42}" y="186" width="30" height="30" rx="6"></rect>`
-    );
+  const slots = [];
+  for (let row = 0; row < 2; row += 1) {
+    for (let col = 0; col < 3; col += 1) {
+      slots.push(
+        `<rect class="share__slot" x="${212 + col * 34}" y="${42 + row * 34}" width="26" height="26" rx="5"></rect>`
+      );
+    }
   }
+
+  const artShared = `
+            <svg viewBox="0 0 360 150" role="img" aria-label="Ocho sitios comparten la misma cuota de CPU y RAM; tu web compite con los demás">
+              <rect class="share__body" x="26" y="10" width="308" height="130" rx="14"></rect>
+              ${sites.join('\n              ')}
+              <rect class="share__quota" x="62" y="118" width="232" height="8" rx="4"></rect>
+              <rect class="share__quota-fill" x="62" y="118" width="232" height="8" rx="4"></rect>
+            </svg>`;
+
+  const artVps = `
+            <svg viewBox="0 0 360 150" role="img" aria-label="Una máquina con CPU y RAM reservadas para tu web, con capacidad libre">
+              <rect class="share__body share__body--vps" x="26" y="10" width="308" height="130" rx="14"></rect>
+              <rect class="share__site share__site--big" x="62" y="30" width="126" height="82" rx="10"></rect>
+              ${slots.join('\n              ')}
+              <rect class="share__gauge" x="62" y="118" width="232" height="8" rx="4"></rect>
+              <rect class="share__gauge-fill" x="62" y="118" width="72" height="8" rx="4"></rect>
+            </svg>`;
+
+  const card = (side, tone) => {
+    const data = copy[side];
+    const facts = (data.facts || [])
+      .map(
+        (fact) => `<li><span>${esc(fact.label)}</span><b>${esc(fact.value)}</b></li>`
+      )
+      .join('\n              ');
+    const legend = tone === 'vps'
+      ? `<span><i class="share__swatch share__swatch--vps"></i>Tu web</span><span><i class="share__swatch share__swatch--free"></i>Capacidad libre</span>`
+      : `<span><i class="share__swatch share__swatch--hot"></i>Tu web</span><span><i class="share__swatch"></i>Otros sitios</span>`;
+    return `        <article class="share__card share__card--${tone} anim d${tone === 'vps' ? 3 : 2}">
+          <h3 class="share__title${tone === 'vps' ? ' share__title--vps' : ''}">${esc(data.name)}</h3>
+          <div class="share__art">${tone === 'vps' ? artVps : artShared}</div>
+          <div class="share__legend">${legend}</div>
+          <ul class="share__facts">
+              ${facts}
+          </ul>
+        </article>`;
+  };
 
   return stage(
     `${header(copy, 'h2', true)}
       <div class="share">
-        <article class="share__card share__card--shared anim d2">
-          <div class="share__art">
-            <svg viewBox="0 0 370 250" role="img" aria-label="Un servidor con muchos sitios pequeños compitiendo por la misma cuota">
-              <rect class="share__body" x="38" y="24" width="294" height="202" rx="18"></rect>
-              ${blocks.join('\n              ')}
-              <rect class="share__quota" x="78" y="184" width="214" height="12" rx="6"></rect>
-              <rect class="share__quota-fill" x="78" y="184" width="196" height="12" rx="6"></rect>
-            </svg>
-          </div>
-          <div class="share__legend">
-            <span><i class="share__swatch share__swatch--hot"></i>Tu web</span>
-            <span><i class="share__swatch"></i>Otros sitios</span>
-          </div>
-          <div class="share__copy">
-            <h3 class="share__title">${esc(copy.shared.name)}</h3>
-            <p class="share__line">${esc(copy.shared.line)}</p>
-            <ul class="share__points">
-              ${copy.shared.points.map((point) => `<li>${esc(point)}</li>`).join('\n              ')}
-            </ul>
-          </div>
-        </article>
+${card('shared', 'shared')}
         <span class="share__vs" aria-hidden="true">VS</span>
-        <article class="share__card share__card--vps anim d3">
-          <div class="share__art">
-            <svg viewBox="0 0 370 250" role="img" aria-label="Un servidor con un sitio grande y recursos libres para ti">
-              <rect class="share__body share__body--vps" x="38" y="24" width="294" height="202" rx="18"></rect>
-              <rect class="share__site share__site--big" x="78" y="58" width="150" height="94" rx="12"></rect>
-              ${empty.join('\n              ')}
-              <path class="share__gauge" d="M78 184h214"></path>
-              <path class="share__gauge-fill" d="M78 184h82"></path>
-            </svg>
-          </div>
-          <div class="share__legend">
-            <span><i class="share__swatch share__swatch--vps"></i>Tu web</span>
-            <span><i class="share__swatch share__swatch--free"></i>Recursos libres</span>
-          </div>
-          <div class="share__copy">
-            <h3 class="share__title share__title--vps">${esc(copy.vps.name)}</h3>
-            <p class="share__line">${esc(copy.vps.line)}</p>
-            <ul class="share__points share__points--vps">
-              ${copy.vps.points.map((point) => `<li>${esc(point)}</li>`).join('\n              ')}
-            </ul>
-          </div>
-        </article>
+${card('vps', 'vps')}
       </div>`
   );
 }
@@ -810,24 +874,23 @@ ${rows}
 function ssh(slide) {
   const { copy } = slide;
   const show = copy.show || copy.copyCommand || '';
-  const example = copy.example
+  const keyBlock = copy.example
     ? `
-            <span class="term__line term__line--out">${esc(copy.example)}</span>`
-    : '';
-  const note = copy.exampleNote
-    ? `
-          <p class="term__note">${ico('copy')} <span>${esc(copy.exampleNote)}</span></p>`
+            <div class="ssh__key">
+              <code>${esc(copy.example)}</code>
+              <span class="ssh__copy">${ico('copy')} ${esc(copy.copyLabel || 'Copia esto')}</span>
+            </div>`
     : '';
   return stage(
     `${header(copy, 'h2', true)}
       <div class="ssh">
         <div class="ssh__term anim d2">
           <div class="term__bar"><span></span><span></span><span></span></div>
-          <pre class="term__code term__code--two">
+          <div class="term__code term__code--two">
             <span class="term__line"><span class="term__prompt">$</span> ${esc(copy.command)}</span>
-            <span class="term__line"><span class="term__prompt">$</span> ${esc(show)}</span>${example}
+            <span class="term__line"><span class="term__prompt">$</span> ${esc(show)}</span>${keyBlock}
             <span class="term__line"><span class="term__prompt">$</span> ${esc(copy.connect)}</span>
-          </pre>${note}
+          </div>
         </div>
         <div class="ssh__diagram anim d3">
           <div class="ssh__node ssh__node--local">
@@ -917,8 +980,9 @@ function terminal(slide) {
       const kind =
         item.kind === 'file' ? 'file' :
         item.kind === 'comment' ? 'comment' :
-        item.kind === 'out' ? 'out' : 'cmd';
-      const prompt = kind === 'file' || kind === 'out' ? '' : kind === 'comment' ? '#' : '$';
+        item.kind === 'out' ? 'out' :
+        item.kind === 'shell' ? 'shell' : 'cmd';
+      const prompt = kind === 'file' || kind === 'out' || kind === 'shell' ? '' : kind === 'comment' ? '#' : '$';
       return `          <div class="term__row term__row--${kind}" style="--i:${i}">
             <span class="term__prompt" aria-hidden="true">${prompt ? esc(prompt) : '&nbsp;'}</span>
             <span class="term__cmd">${esc(item.cmd || '')}</span>
@@ -1004,7 +1068,7 @@ ${ports}
 /* ------------------------------------------------------------------ */
 /* 20 · CloudPanel                                                    */
 /* ------------------------------------------------------------------ */
-function cloudpanel(slide) {
+function cloudpanel(slide, ctx) {
   const { copy } = slide;
   const reqs = copy.requirements
     .map(
@@ -1017,7 +1081,10 @@ function cloudpanel(slide) {
     .join('\n');
 
   const command = copy.command
-    .map((line) => `<span>${esc(line)}</span>`)
+    .map((line) => {
+      const comment = String(line).trimStart().startsWith('#');
+      return `<span${comment ? ' class="term__comment"' : ''}>${esc(line)}</span>`;
+    })
     .join('\n            ');
 
   const stacks = (copy.stacks || [])
@@ -1036,8 +1103,24 @@ function cloudpanel(slide) {
             </div>`
     : '';
 
-  const access = copy.access
-    ? `          <p class="panel__access anim d3">${ico('shield-check')} <span>${inline(copy.access)}</span></p>`
+  const includes = (copy.includes || [])
+    .map(
+      (item) => `<li><span class="panel__stack-check" aria-hidden="true">✓</span> ${esc(item)}</li>`
+    )
+    .join('\n                ');
+
+  const includesBox = includes
+    ? `
+            <div class="panel__stack panel__stack--includes">
+              <span class="panel__stack-head">${esc(copy.includesTitle || 'Incluye')}</span>
+              <ul>
+                ${includes}
+              </ul>
+            </div>`
+    : '';
+
+  const rootBadge = copy.rootBadge
+    ? `<span class="term__badge">${ico('id-card')} ${esc(copy.rootBadge)}</span>`
     : '';
 
   const stats = copy.panel.stats
@@ -1051,12 +1134,11 @@ function cloudpanel(slide) {
       <div class="panel">
         <div class="panel__left">
           <div class="panel__term anim d3">
-            <div class="term__bar"><span></span><span></span><span></span></div>
+            <div class="term__bar"><span></span><span></span><span></span>${rootBadge}</div>
             <pre class="term__code term__code--tight">
             ${command}
-            </pre>${stackBox}
+            </pre>${stackBox}${includesBox}
           </div>
-${access}
         </div>
         <div class="panel__right anim d2">
           <div class="browser">
@@ -1065,7 +1147,10 @@ ${access}
               <span class="browser__url">${ico('lock')} ${esc(copy.panel.url)}</span>
             </div>
             <div class="browser__body">
-              <div class="browser__brand">${esc(copy.panel.brand)}</div>
+              <div class="browser__brand">
+                <img class="browser__logo" src="${ctx.asset('cloudpanel-logo.svg')}" alt="" />
+                <b>${esc(copy.panel.brand)}</b>
+              </div>
               <div class="browser__stats">
 ${stats}
               </div>
@@ -1103,34 +1188,63 @@ function wordpress(slide, ctx) {
   }).join('');
   const reasons = (copy.reasons || [])
     .map(
-      (reason, i) => `            <li class="wp__reason anim d${Math.min(i + 2, 4)}">${ico('check')} <span>${esc(reason)}</span></li>`
+      (reason, i) => `        <li class="wp__reason anim d${Math.min(i + 2, 4)}">
+          <span class="wp__reason-icon">${ico(reason.icon)}</span>
+          <div>
+            <b>${esc(reason.title)}</b>
+            <span>${esc(reason.text)}</span>
+          </div>
+        </li>`
     )
     .join('\n');
 
   return stage(
     `${header(copy, 'h2', true)}
       <div class="wp">
-        <div class="wp__chart anim d2">
-          <div class="wp__pct-row">
+        <div class="wp__brand anim d2">
+          <img class="wp__mark" src="${ctx.asset('icons/si-wordpress.svg')}" alt="" />
+          <b>${esc(copy.brand)}</b>
+          <span class="wp__chip">${esc(copy.chip)}</span>
+          <div class="wp__figure">
             <span class="wp__pct"><span class="count" data-count="${esc(copy.usage)}" data-decimals="1">${esc(String(copy.usage).replace('.', ','))}</span><small>%</small></span>
-            <span class="wp__pct-label">${esc(copy.usageLabel)}</span>
-          </div>
-          <div class="wp__waffle" role="img" aria-label="WordPress está en el ${esc(String(copy.usage).replace('.', ','))} % de todos los sitios web: ${filled} de cada 100 bloques">
+            <div class="wp__waffle" role="img" aria-label="WordPress está en el ${esc(String(copy.usage).replace('.', ','))} % de los sitios web: ${filled} de cada 100 bloques">
 ${blocks}
+            </div>
           </div>
-          <p class="wp__legend">Cada bloque es 1 % de los sitios web.</p>
         </div>
-        <div class="wp__panel anim d3">
-          <div class="wp__brandline">
-            <img class="wp__mark" src="${ctx.asset('icons/si-wordpress.svg')}" alt="" />
-            <b>WordPress</b>
-          </div>
-          <ul class="wp__reasons">
+        <ul class="wp__reasons">
 ${reasons}
-          </ul>
-        </div>
+        </ul>
       </div>`,
     'stage stage--wp'
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* 21b · WordPress gratis                                             */
+/* ------------------------------------------------------------------ */
+function wpfree(slide) {
+  const { copy } = slide;
+  const cards = (copy.options || [])
+    .map(
+      (opt, i) => `        <article class="wf__card wf__card--${esc(opt.tone)} anim d${i + 2}">
+          <div class="wf__top">
+            <span class="wf__label">${esc(opt.label)}</span>
+            <span class="wf__badge">${esc(opt.badge)}</span>
+          </div>
+          <b class="wf__head">${esc(opt.head)}</b>
+          <p class="wf__text">${esc(opt.text)}</p>
+        </article>`
+    )
+    .join('\n');
+
+  return stage(
+    `${header(copy, 'h2', true)}
+      <div class="wf">
+        <div class="wf__cards">
+${cards}
+        </div>
+      </div>`
   );
 }
 
@@ -1390,10 +1504,12 @@ ${rows}
 const RENDERERS = {
   cover,
   statement,
+  fit,
   route,
   domain,
   hosting,
   dns,
+  cloudflare,
   requirements,
   renewals,
   math,
@@ -1410,6 +1526,7 @@ const RENDERERS = {
   firewall,
   cloudpanel,
   wordpress,
+  wpfree,
   costs,
   power,
   verdict,

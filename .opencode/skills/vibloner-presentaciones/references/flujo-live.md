@@ -53,14 +53,14 @@ la sección 5.
 | Bloque | Pregunta del público | Láminas | Min | En vivo | Prerrequisito | Riesgo |
 |---|---|---|---|---|---|---|
 | Apertura | ¿De qué va esto? | 01–02 | 1,2 | No | — | Ninguno |
-| Ruta y reparto | ¿Qué se queda en el VPS? | 03–05 | 1,8 | No | — | Ninguno |
-| Conceptos | ¿Qué estoy comprando? | 06–09 | 2,4 | No | — | Ninguno |
-| Mercado | ¿Cuánto cuesta de verdad? | 10–16 | 4,1 | No | Precios fechados | Precio volátil |
-| Correo y fallos | ¿Qué me puede trancar? | 17–18 | 1,1 | No | — | Puerto 25 |
-| Práctica base | ¿Cómo se hace? | 19–21 | 3,3 | Opcional | Dominio, DNS, llave, cuenta | Lockout, DNS, panel |
-| Práctica guiada | ¿En qué orden, con qué comandos? | 22–25 | 3,4 | Opcional | Sesión root abierta | Lockout, 2026 cerrado |
-| Panel y sitio | ¿Cómo queda la web? | 26–27 | 1,3 | No | DNS propagado | DNS, SSL |
-| Cierre | ¿Qué me llevo? | 28–29 | 1,2 | No | Cifras cerradas | Ninguno |
+| Ruta y decisión | ¿Qué se queda en el VPS? | 03–07 | 2,0 | No | — | Ninguno |
+| Conceptos | ¿Qué estoy comprando? | 08–11 | 2,4 | No | — | Ninguno |
+| Mercado | ¿Cuánto cuesta de verdad? | 12–17 | 4,1 | No | Precios fechados | Precio volátil |
+| Correo y fallos | ¿Qué me puede trancar? | 18–19 | 1,1 | No | — | Puerto 25 |
+| Práctica base | ¿Cómo se hace? | 20–22 | 3,3 | Opcional | Dominio, DNS, llave, cuenta | Lockout, DNS, panel |
+| Práctica guiada | ¿En qué orden, con qué comandos? | 23–26 | 3,4 | Opcional | Sesión root abierta | Lockout, 2026 cerrado |
+| Panel y sitio | ¿Cómo queda la web? | 27–29 | 1,3 | No | DNS propagado | DNS, SSL |
+| Cierre | ¿Qué me llevo? | 30–31 | 1,2 | No | Cifras cerradas | Ninguno |
 
 Reglas del mapa:
 
@@ -143,22 +143,21 @@ Flujo declarado por el autor, corregido y ordenado:
 
 | # | Bloque | Qué se hace | Láminas |
 |---|---|---|---|
-| 1 | Apertura | Promesa y tesis: el precio real. | 01–02 |
-| 2 | Ruta y reparto | Ocho etapas, qué se queda en el VPS y qué no. | 03–05 |
-| 3 | Conceptos | Dominio, DNS, hosting y qué compras. | 06–09 |
-| 4 | Mercado | Renovación, potencia, VPS, compartido, proveedores y cobertura. | 10–16 |
-| 5 | Correo y fallos | El puerto 25 y qué hacer cuando algo no responde. | 17–18 |
-| 6 | Práctica: acceso y borde | Llave SSH, firewall del proveedor, VPS (concepto en 13). | 19–20 |
-| 7 | Práctica: sistema | Actualizar, herramientas, usuario sudo, SSH y UFW. | 21 |
-| 8 | Práctica guiada (opcional) | Terminales: llave local, usuario con llave, hardening y puertos. | 22–25 |
-| 9 | Práctica: panel y sitio | Subdominio, CloudPanel, DNS explicado, WordPress. | 26–27 |
-| 10 | Cierre | TCO a cinco años y lema. | 28–29 |
+| 1 | Apertura | Promesa y filtro: ¿es para ti el VPS? | 01–02 |
+| 2 | Ruta y decisión | Ocho etapas, reparto, precio real e intercambio honesto. | 03–07 |
+| 3 | Conceptos | Dominio, DNS, Cloudflare y hosting. | 08–11 |
+| 4 | Mercado | VPS, renovación, potencia, compartido, proveedores y cobertura. | 12–17 |
+| 5 | Correo y fallos | El puerto 25 y qué hacer cuando algo no responde. | 18–19 |
+| 6 | Ruta técnica | Llave SSH, firewall y usuario con sudo. | 20–22 |
+| 7 | Práctica guiada (opcional) | Terminales: llave local, usuario con llave, hardening y puertos. | 23–26 |
+| 8 | Panel y sitio | CloudPanel, WordPress y WordPress gratis. | 27–29 |
+| 9 | Cierre | TCO a cinco años y lema. | 30–31 |
 
-**Desfase que hay que decir en vivo.** Las láminas 19–21 explican el «por qué»
-con animaciones; las 22–25 son la práctica opcional con el orden exacto. Si no
+**Desfase que hay que decir en vivo.** Las láminas 20–22 explican el «por qué»
+con animaciones; las 23–26 son la práctica opcional con el orden exacto. Si no
 se hace la práctica, el firewall del proveedor se crea antes del VPS y UFW se
-activa después de probar el SSH nuevo. La lámina 20 es el mapa de puertos, no
-una instrucción de «haz esto ahora»; la secuencia completa vive en la 25.
+activa después de probar el SSH nuevo. La lámina 21 es el mapa de puertos, no
+una instrucción de «haz esto ahora»; la secuencia completa vive en la 26.
 
 Huecos que el mapa actual deja a la vista:
 

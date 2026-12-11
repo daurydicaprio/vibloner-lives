@@ -1,0 +1,109 @@
+{
+  "version": "0.1.0",
+  "updated": "2026-12-11",
+  "status": "registro-inicial",
+  "rule": "Este archivo solo reserva el id, la familia y el estado de cada herramienta. Los comandos, requisitos, puertos y capturas se investigan y verifican al crear la lámina individual. No se copia un comando de aquí a un deck sin hacer esa verificación.",
+  "tools": [
+    {
+      "id": "cloudpanel",
+      "name": "CloudPanel",
+      "category": "panel-lemp",
+      "status": "en-uso",
+      "deck": "001-vps-wordpress",
+      "slide": 27,
+      "reuseId": "herramientas.cloudpanel"
+    },
+    {
+      "id": "wordops",
+      "name": "WordOps",
+      "category": "panel-lemp",
+      "status": "mencionado",
+      "reuseId": "herramientas.wordops"
+    },
+    {
+      "id": "aapanel",
+      "name": "aaPanel",
+      "category": "panel-lemp",
+      "status": "mencionado",
+      "reuseId": "herramientas.aapanel"
+    },
+    {
+      "id": "fastpanel",
+      "name": "FastPanel",
+      "category": "panel-lemp",
+      "status": "mencionado",
+      "reuseId": "herramientas.fastpanel"
+    },
+    {
+      "id": "hestiacp",
+      "name": "HestiaCP",
+      "category": "panel-lemp",
+      "status": "mencionado",
+      "reuseId": "herramientas.hestiacp"
+    },
+    {
+      "id": "coolify",
+      "name": "Coolify",
+      "category": "paas",
+      "status": "mencionado",
+      "reuseId": "herramientas.coolify"
+    },
+    {
+      "id": "dokploy",
+      "name": "Dokploy",
+      "category": "paas",
+      "status": "mencionado",
+      "reuseId": "herramientas.dokploy"
+    },
+    {
+      "id": "easypanel",
+      "name": "Easypanel",
+      "category": "paas",
+      "status": "mencionado",
+      "reuseId": "herramientas.easypanel"
+    },
+    {
+      "id": "n8n",
+      "name": "n8n",
+      "category": "app",
+      "status": "mencionado",
+      "reuseId": "herramientas.n8n"
+    },
+    {
+      "id": "chatwoot",
+      "name": "Chatwoot",
+      "category": "app",
+      "status": "mencionado",
+      "reuseId": "herramientas.chatwoot"
+    }
+  ],
+  "categories": {
+    "panel-lemp": {
+      "label": "Paneles LEMP",
+      "useWhen": "El live convierte un VPS en hosting clásico con sitios, bases de datos y correo.",
+      "deckFamily": "vps-completo"
+    },
+    "paas": {
+      "label": "PaaS sobre Docker",
+      "useWhen": "El live muestra despliegue de contenedores y aplicaciones. No aplica a hosting compartido.",
+      "deckFamily": "vps-herramienta"
+    },
+    "app": {
+      "label": "Aplicaciones con plantilla",
+      "useWhen": "El live muestra una herramienta concreta encima de un VPS o un PaaS.",
+      "deckFamily": "vps-herramienta"
+    }
+  },
+  "reuseIds": [
+    "herramientas.cloudpanel",
+    "herramientas.wordops",
+    "herramientas.aapanel",
+    "herramientas.fastpanel",
+    "herramientas.hestiacp",
+    "herramientas.coolify",
+    "herramientas.dokploy",
+    "herramientas.easypanel",
+    "herramientas.n8n",
+    "herramientas.chatwoot"
+  ]
+}

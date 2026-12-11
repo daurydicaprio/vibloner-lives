@@ -140,9 +140,13 @@ montage slide-*.png -tile 6x5 -geometry 480x270+4+4 \
 - [ ] `Home` / `End`: primera / última.
 - [ ] `1`–`9` y `0`: láminas 1–10 por `data-key`.
 - [ ] `Q` `W` `E` `R` `Y` `U` `I` `O` `P`: láminas 11–19.
-- [ ] `Z` `X` `C` `K` `V`: láminas 20–24; `N`: lámina 25.
+- [ ] `Z` `X` `N`: láminas 20–22; `S` `D` `G` `H`: práctica 23–26;
+      `J` `K` `L` `C` `V`: láminas 27–31.
 - [ ] Los dots cambian de lámina.
-- [ ] El swipe cambia de lámina en móvil.
+- [ ] El swipe cambia de lámina en móvil: un dedo, ≤ 900 ms, ≥ 48 px
+      horizontales y dominancia 1.4 sobre el vertical.
+- [ ] Un toque corto revela el chrome; un swipe no.
+- [ ] Con el modal abierto, el swipe no navega.
 - [ ] Contador y barra de progreso sincronizados.
 - [ ] **Al recargar sin parámetros, el deck vuelve a la lámina 1**, incluso si
       la URL trae un hash viejo.

@@ -49,7 +49,8 @@ vibloner-lives/
 │   ├── ciclo-de-vida.md
 │   ├── titulos.md
 │   ├── publicacion.md
-│   └── paleta.md
+│   ├── paleta.md
+│   └── esquemas.md
 └── .opencode/skills/
     ├── vibloner-presentaciones/
     │   ├── SKILL.md
@@ -75,6 +76,7 @@ Luego abre `http://localhost:8000/`.
 ## Comandos
 
 ```bash
+npm run deck:new -- 002-mi-live "Título del live"  # copia la plantilla 000
 npm run deck:build -- 001           # deck.json → index.html + guion.md
 npm run deck:check -- 001           # valida el HTML contra deck.json
 npm run title:audit -- 001 --strict # titulares y bajadas
@@ -83,8 +85,8 @@ npm run legibility:audit -- 001 --include-svg --strict
 npm run deck:build:all              # reconstruye todos los decks
 ```
 
-El build no toca el índice ni las miniaturas. Eso llega en la Fase 4
-(`thumbs:build`, `site:build`, `deck:new`).
+El build no toca el índice ni las miniaturas. `deck:new` copia
+`decks/000-base/` y deja el deck en `draft` con versión `0.1.0`.
 
 ## Navegación
 
@@ -101,7 +103,9 @@ muestra el chrome.
 | `Home` / `End` | Primera / última |
 | `1`–`9` y `0` | Láminas 1–10 |
 | `Q` `W` `E` `R` `Y` `U` `I` `O` `P` | Láminas 11–19 |
-| `Z` `X` `C` `V` `N` `K` | Láminas 20–25 |
+| `Z` `X` `N` | Láminas 20–22 |
+| `S` `D` `G` `H` | Práctica opcional, láminas 23–26 |
+| `J` `K` `L` `C` `V` | Láminas 27–31 |
 | `T` | Cambiar tema |
 | `A` | Pausar o reanudar animaciones |
 | `B` | Pantalla negra |
@@ -125,6 +129,9 @@ recargar, el deck vuelve a la lámina 1: no guarda la lámina en el hash.
   usuario y hardening, puertos del firewall, requisitos de CloudPanel,
   renovaciones, trampa de la promo, barras de precio, escalones, cobertura,
   puerta del puerto 25, TCO y veredicto de dos columnas.
+- **Esquemas reutilizables.** Dominio, DNS, Cloudflare, terminal, SSH, firewall,
+  proveedores y paneles viven en `references/esquemas/`. Se reutilizan por `id`
+  y se actualizan desde la fuente central; la guía está en `docs/esquemas.md`.
 - **Piso de 12 px.** Si no cabe, se acorta el copy o se cambia la forma; no se
   reduce la letra.
 - **`prefers-reduced-motion`** deja todo quieto: las tablas y barras aparecen en
@@ -132,20 +139,19 @@ recargar, el deck vuelve a la lámina 1: no guarda la lámina en el hash.
 
 ## Cómo añadir un live
 
-Mientras llega `deck:new`:
-
-1. Copia `decks/001-vps-wordpress/` a `decks/002-slug/`.
-2. Cambia `slug`, `number`, `title`, `shortTitle`, `subtitle`, `meta` y las
-   láminas en `deck.json`.
+1. Ejecuta `npm run deck:new -- 002-slug "Título del live"` con `--period`,
+   `--date`, `--channel` y `--status` si ya los tienes.
+2. Escribe la portada, la tesis, el recorrido y el cierre en `deck.json`.
 3. Ajusta `shell.html` solo si el nuevo live necesita otro chrome o tokens.
 4. Añade los logos e iconos que uses en `resources/`.
-5. Escribe `FUENTES.md` con cada cifra, URL y fecha de consulta.
+5. Registra cada cifra en `FUENTES.md` con URL y fecha de consulta.
 6. Ejecuta `npm run deck:build -- 002` y `npm run deck:check -- 002`.
-7. Crea la miniatura 1200×675 en `assets/thumbs/` con la portada del deck.
-8. Añade la tarjeta en `index.html` con número, estado, título, descripción,
+7. Mide y revisa a 1366×768, 1024×768, 1920×1080 y 1366×1024, en claro y
+   oscuro.
+8. Crea la miniatura 1200×675 en `assets/thumbs/` con la portada del deck.
+9. Añade la tarjeta en `index.html` con número, estado, título, descripción,
    chips y enlace.
-9. Actualiza el JSON-LD `ItemList` del índice.
-10. Revisa a 1366×768, 1920×1080 y 390 px, en claro y oscuro.
+10. Actualiza el JSON-LD `ItemList` del índice.
 
 El contrato completo está en la skill:
 `references/deck-spec.md`.

@@ -12,9 +12,9 @@
     "author": "vibloner",
     "series": "vibloner lives",
     "status": "ready",
-    "version": "11.2.0",
+    "version": "12.4.0",
     "created": "2026-12-07",
-    "updated": "2026-12-10",
+    "updated": "2026-12-11",
     "audience": "Dueños de proyectos, alumnos y emprendedores. Español dominicano, tuteo.",
     "promise": "15 minutos",
     "description": "Cómo crear tu propio hosting VPS en 15 minutos: dominio, DNS, llave SSH, VPS, firewall, CloudPanel, WordPress y el costo real frente al hosting compartido, con el correo en un servicio aparte."
@@ -34,38 +34,37 @@
     },
     {
       "key": "2",
-      "title": "El hosting barato no es tan barato",
-      "type": "statement",
-      "duration": 40,
-      "objective": "Instalar la idea central con tres precios anuales: el VPS de 2 GB cuesta menos que los compartidos de gama media.",
-      "source": "Renovación anual de SiteGround GrowBig, HostGator Baby, Hostinger Unlimited y Vultr 2 GB, diciembre de 2026. Hostinger Unlimited renueva a $16,99/mes a 12 meses.",
+      "title": "Es para ti el hosting VPS",
+      "type": "fit",
+      "duration": 45,
+      "objective": "Filtrar a la audiencia: cuatro señales de que el VPS le sirve y una advertencia clara de que no es para todos.",
+      "source": "Criterios editoriales del live. Las cifras de costo se verifican en FUENTES.md.",
       "copy": {
-        "title": "El hosting barato no es tan barato",
-        "sub": "La promo dura un año; la renovación, cinco. De mayor a menor.",
-        "stats": [
+        "title": "¿Es para ti el hosting VPS?",
+        "sub": "Cuatro señales claras para decidir sin adornos.",
+        "items": [
           {
-            "value": "$359,88",
-            "label": "SiteGround GrowBig",
-            "note": "$29,99 × 12"
+            "icon": "compass",
+            "label": "Quieres aprender",
+            "text": "Vas a tocar el servidor y entender qué pasa."
           },
           {
-            "value": "$226,68",
-            "label": "HostGator Baby",
-            "note": "$18,89 × 12"
+            "icon": "wallet",
+            "label": "Quieres ahorrar",
+            "text": "Un VPS puede costar menos que varios compartidos."
           },
           {
-            "value": "$203,88",
-            "label": "Hostinger Unlimited",
-            "note": "$16,99 × 12"
+            "icon": "layout-dashboard",
+            "label": "Quieres mejores sitios",
+            "text": "Recursos dedicados y margen para crecer."
           },
           {
-            "value": "$144",
-            "label": "Vultr · 2 GB",
-            "note": "$12 × 12",
-            "tone": "vps",
-            "crown": true
+            "icon": "gauge",
+            "label": "Quieres tener el control",
+            "text": "Tú decides el software, el correo y los respaldos."
           }
-        ]
+        ],
+        "note": "No es para todo el mundo: si no quieres administrar nada, el hosting compartido sigue siendo mejor."
       }
     },
     {
@@ -157,6 +156,43 @@
     },
     {
       "key": "5",
+      "title": "El hosting barato no es tan barato",
+      "type": "statement",
+      "duration": 40,
+      "objective": "Instalar la idea central con tres precios anuales: el VPS de 2 GB cuesta menos que los compartidos de gama media.",
+      "source": "Renovación anual de SiteGround GrowBig, HostGator Baby, Hostinger Unlimited y Vultr 2 GB, diciembre de 2026. Hostinger Unlimited renueva a $16,99/mes a 12 meses.",
+      "reuse": "precios.renovacion",
+      "copy": {
+        "title": "El hosting barato no es tan barato",
+        "sub": "La promo dura un año; la renovación, cinco. De mayor a menor.",
+        "stats": [
+          {
+            "value": "$359,88",
+            "label": "SiteGround GrowBig",
+            "note": "$29,99 × 12"
+          },
+          {
+            "value": "$226,68",
+            "label": "HostGator Baby",
+            "note": "$18,89 × 12"
+          },
+          {
+            "value": "$203,88",
+            "label": "Hostinger Unlimited",
+            "note": "$16,99 × 12"
+          },
+          {
+            "value": "$144",
+            "label": "Vultr · 2 GB",
+            "note": "$12 × 12",
+            "tone": "vps",
+            "crown": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "6",
       "title": "No estoy en contra del compartido",
       "type": "tradeoff",
       "duration": 40,
@@ -183,7 +219,7 @@
       }
     },
     {
-      "key": "6",
+      "key": "7",
       "title": "Veredicto",
       "type": "verdict",
       "duration": 35,
@@ -228,12 +264,13 @@
       }
     },
     {
-      "key": "7",
+      "key": "8",
       "title": "El dominio",
       "type": "domain",
       "duration": 30,
       "objective": "Separar el nombre de la extensión y dejar claro que el dominio es la dirección, no la web.",
       "source": "Anatomía de una URL y registro de dominios. Ejemplo ilustrativo: tusitioweb.com, diciembre de 2026.",
+      "reuse": "dominio.anatomia",
       "copy": {
         "title": "El dominio es tu dirección",
         "sub": "Un nombre y una extensión. Eso es lo que compras.",
@@ -250,12 +287,13 @@
       }
     },
     {
-      "key": "8",
+      "key": "9",
       "title": "El DNS",
       "type": "dns",
       "duration": 50,
       "objective": "Mostrar una zona DNS real: el A que lleva al VPS, el CNAME del www y los registros del correo.",
       "source": "Ejemplo de zona DNS en Cloudflare. Dominio e IP de documentación, diciembre de 2026.",
+      "reuse": "dns.zona",
       "copy": {
         "title": "El DNS traduce el nombre",
         "sub": "Una tabla convierte el nombre en la IP del servidor. El TTL decide cuánto tarda.",
@@ -315,12 +353,55 @@
       }
     },
     {
-      "key": "9",
+      "key": "0",
+      "title": "Cloudflare",
+      "type": "cloudflare",
+      "duration": 1,
+      "optional": false,
+      "objective": "Entender por qué conviene poner el dominio detrás de Cloudflare desde el primer día.",
+      "source": "Cloudflare: DNS, proxy, WAF, CDN, SSL y plan gratis. cloudflare.com/plans y developers.cloudflare.com, diciembre de 2026.",
+      "reuse": "cloudflare.ventajas",
+      "copy": {
+        "title": "Cloudflare administra el dominio",
+        "sub": "DNS en minutos, proxy que oculta la IP y WAF que filtra ataques antes del VPS.",
+        "brand": "Cloudflare",
+        "free": "Plan gratis",
+        "benefits": [
+          {
+            "icon": "zap",
+            "title": "DNS en minutos"
+          },
+          {
+            "icon": "shield-check",
+            "title": "WAF incluido"
+          },
+          {
+            "icon": "cloud-off",
+            "title": "IP oculta"
+          },
+          {
+            "icon": "globe",
+            "title": "CDN global"
+          },
+          {
+            "icon": "lock",
+            "title": "SSL gratis"
+          },
+          {
+            "icon": "layout-dashboard",
+            "title": "Reglas y caché"
+          }
+        ]
+      }
+    },
+    {
+      "key": "q",
       "title": "El hosting",
       "type": "hosting",
       "duration": 30,
       "objective": "Explicar que el hosting es el lugar donde viven los archivos, la base de datos y el correo.",
       "source": "CloudPanel y estructura de un sitio WordPress. Ejemplo ilustrativo, diciembre de 2026.",
+      "reuse": "hosting.casa",
       "copy": {
         "title": "El hosting es la casa",
         "sub": "El dominio es la dirección; el hosting, la casa. El correo va aparte.",
@@ -346,52 +427,53 @@
       }
     },
     {
-      "key": "0",
+      "key": "w",
       "title": "Alquilas una máquina",
-      "type": "requirements",
+      "type": "vps",
       "duration": 30,
-      "objective": "Separar la máquina del panel y dejar claro que se alquila por mes: CPU, RAM, disco, red e IP.",
-      "source": "Precios de Vultr, DigitalOcean y Hetzner, diciembre de 2026.",
+      "objective": "Entender qué compra exactamente cuando alquila un VPS y qué significan sus números.",
+      "source": "Vultr vhf-1c-2gb: 1 vCPU, 2 GB, 64 GB NVMe y 2 TB de transferencia, diciembre de 2026. La IP 203.0.113.10 es de documentación.",
+      "reuse": "vps.maquina",
       "copy": {
         "title": "Alquilas una máquina",
-        "sub": "No compras hardware: pagas por mes CPU, RAM, disco, red y una IP.",
-        "items": [
+        "sub": "Pagas por CPU, RAM, disco, red e IP. Una máquina solo para ti, siempre encendida.",
+        "ip": "203.0.113.10",
+        "specs": [
           {
             "icon": "cpu",
-            "label": "CPU",
-            "text": "Cuántos núcleos"
+            "value": "1",
+            "unit": "vCPU",
+            "label": "Procesador"
           },
           {
             "icon": "memory-stick",
-            "label": "RAM",
-            "text": "Cuánta memoria"
+            "value": "2",
+            "unit": "GB",
+            "label": "Memoria"
           },
           {
             "icon": "hard-drive",
-            "label": "Disco",
-            "text": "NVMe o SSD"
+            "value": "64",
+            "unit": "GB NVMe",
+            "label": "Disco"
           },
           {
             "icon": "network",
-            "label": "Red",
-            "text": "Tráfico incluido"
-          },
-          {
-            "icon": "map-pin",
-            "label": "IP",
-            "text": "Una dirección propia"
+            "value": "2",
+            "unit": "TB",
+            "label": "Red"
           }
-        ],
-        "note": "Se paga por mes. No hay hardware que comprar."
+        ]
       }
     },
     {
-      "key": "q",
+      "key": "e",
       "title": "El VPS es diferente",
       "type": "renewals",
       "duration": 50,
       "objective": "Comparar el precio mensual real de compartidos y VPS, de menor a mayor, y mostrar que el VPS no renueva.",
       "source": "Renovación de compartidos y precio mensual de VPS, diciembre de 2026. Hetzner no tiene plan de 1 GB; su mínimo es 2 GB. Sin IVA.",
+      "reuse": "precios.renovacion",
       "copy": {
         "title": "El VPS es diferente",
         "sub": "Sin promo ni contrato: se paga por mes. De menor a mayor.",
@@ -516,12 +598,13 @@
       "sub": "No renueva ni da promo: se paga por mes, sin contrato. Compartidos y VPS, de menor a mayor."
     },
     {
-      "key": "w",
+      "key": "r",
       "type": "power",
       "title": "El VPS no solo es más económico",
       "objective": "Mostrar que el precio no lo dice todo: un VPS de $12 rinde más que compartidos intermedios que cuestan igual o más.",
       "source": "Estimación editorial de rendimiento relativo, diciembre de 2026. VPS de $12 = 100 %. No es un benchmark.",
       "duration": 35,
+      "reuse": "vps.recursos",
       "copy": {
         "title": "El VPS no solo es más económico",
         "sub": "Un VPS de $12 rinde más que compartidos que prometen más núcleos.",
@@ -567,79 +650,60 @@
       }
     },
     {
-      "key": "e",
-      "title": "Qué es un VPS",
-      "type": "vps",
-      "duration": 30,
-      "objective": "Entender que un VPS es una máquina propia, con IP y root.",
-      "source": "Vultr vhf-1c-2gb, diciembre de 2026. La IP 203.0.113.10 es de documentación.",
-      "copy": {
-        "title": "Una computadora que no duerme",
-        "sub": "Una máquina solo para ti, con IP propia y acceso root.",
-        "ip": "203.0.113.10",
-        "specs": [
-          {
-            "icon": "cpu",
-            "value": "1",
-            "unit": "vCPU",
-            "label": "Procesador"
-          },
-          {
-            "icon": "memory-stick",
-            "value": "2",
-            "unit": "GB",
-            "label": "Memoria"
-          },
-          {
-            "icon": "hard-drive",
-            "value": "64",
-            "unit": "GB NVMe",
-            "label": "Disco"
-          },
-          {
-            "icon": "network",
-            "value": "2",
-            "unit": "TB",
-            "label": "Red"
-          }
-        ]
-      }
-    },
-    {
-      "key": "r",
+      "key": "y",
       "title": "Compartido o VPS",
       "type": "shared",
       "duration": 35,
       "objective": "Mostrar con dos tarjetas la diferencia entre compartir una cuota y tener la máquina.",
       "source": "",
+      "reuse": "hosting.compartido-vs-vps",
       "copy": {
         "title": "Compartido o VPS",
-        "sub": "En compartido, tu web compite por CPU y RAM. En un VPS, esos recursos son tuyos.",
+        "sub": "Compartido: tu web compite por CPU y RAM; si un vecino consume, espera. VPS: son tuyos.",
         "shared": {
           "name": "Compartido",
-          "line": "Muchos sitios, una cuota.",
-          "points": [
-            "Tu web compite por CPU y RAM",
-            "Si otro sitio consume, tu web espera"
+          "facts": [
+            {
+              "label": "CPU",
+              "value": "Compartida"
+            },
+            {
+              "label": "RAM",
+              "value": "Compartida"
+            },
+            {
+              "label": "IP",
+              "value": "Compartida"
+            }
           ]
         },
         "vps": {
           "name": "VPS",
-          "line": "Tu máquina, tus recursos.",
-          "points": [
-            "CPU y RAM reservadas para ti",
-            "Tú decides qué corre"
+          "facts": [
+            {
+              "label": "CPU",
+              "value": "1 vCPU"
+            },
+            {
+              "label": "RAM",
+              "value": "2 GB"
+            },
+            {
+              "label": "IP",
+              "value": "Propia"
+            }
           ]
         }
       }
     },
     {
-      "key": "y",
+      "key": "u",
       "title": "Tres VPS, tres facturas",
       "type": "providers",
       "duration": 40,
       "objective": "Comparar el mismo plan de 2 GB en Vultr, DigitalOcean y Hetzner, con Vultr como recomendación.",
       "source": "Precios sin IVA, diciembre de 2026. Hetzner en euros (€1 ≈ $1,08). Planes de 2 GB en EE. UU.",
+      "reuse": "proveedores.tres-vps",
       "copy": {
         "title": "Tres VPS, tres facturas",
         "sub": "Dos gigas de RAM en Vultr, DigitalOcean y Hetzner.",
@@ -679,12 +743,13 @@
       }
     },
     {
-      "key": "u",
+      "key": "i",
       "title": "Más cerca, menos espera",
       "type": "coverage",
       "duration": 25,
       "objective": "Elegir región por cercanía y latencia medida, con las regiones clave sobre el mapa.",
       "source": "Regiones de Vultr, DigitalOcean y Hetzner, diciembre de 2026. La región más cercana no siempre es la más rápida.",
+      "reuse": "proveedores.cobertura",
       "copy": {
         "title": "Más cerca, menos espera",
         "sub": "El ping mide el viaje de ida y vuelta. Menos milisegundos, menos espera.",
@@ -830,7 +895,7 @@
       }
     },
     {
-      "key": "i",
+      "key": "o",
       "title": "¿Y el puerto para correos electrónicos?",
       "type": "mailgate",
       "duration": 30,
@@ -863,7 +928,7 @@
       }
     },
     {
-      "key": "o",
+      "key": "p",
       "type": "troubleshoot",
       "title": "Qué puede fallar",
       "duration": 35,
@@ -903,19 +968,19 @@
       }
     },
     {
-      "key": "p",
+      "key": "z",
       "title": "Llave SSH",
       "type": "ssh",
       "duration": 40,
       "objective": "Entender el par de llaves, cuál se usa para conectar y por qué la privada no se comparte.",
-      "source": "OpenSSH. Comandos de ejemplo para generar el par ed25519, copiar la pública y conectarse con la privada.",
+      "source": "OpenSSH. Ejemplo ficticio de llave pública y conexión con -i y -p a la IP 203.0.113.10. El prompt muestra el hostname my-vps-hosting. Diciembre de 2026.",
+      "reuse": "ssh.llave",
       "copy": {
         "title": "Una llave, no una contraseña",
         "sub": "La privada se queda contigo; la pública vive en el servidor. Juntas abren la puerta.",
         "command": "ssh-keygen -t ed25519 -C \"tu@correo\" -f ~/.ssh/my-ssh-key",
         "show": "cat ~/.ssh/my-ssh-key.pub",
         "example": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIK3nQ7fR2xV9pLm4… tu@correo",
-        "exampleNote": "Copia esa línea completa y pégala en el panel del proveedor.",
         "connect": "ssh -i ~/.ssh/my-ssh-key -p 22 root@203.0.113.10",
         "private": {
           "label": "Privada",
@@ -930,16 +995,18 @@
           "Copia la pública",
           "Conecta con la privada",
           "Nunca la compartas"
-        ]
+        ],
+        "copyLabel": "Copia esto"
       }
     },
     {
-      "key": "z",
+      "key": "x",
       "title": "Firewall",
       "type": "firewall",
       "duration": 35,
       "objective": "Mostrar las dos capas del firewall y los puertos que se abren antes de exponer el VPS.",
       "source": "Puertos 22 (SSH), 80, 443 y 8443; el 25 se pide aparte. El firewall del proveedor y UFW son capas distintas. Diciembre de 2026.",
+      "reuse": "ssh.firewall",
       "copy": {
         "title": "Abre solo lo que usas",
         "sub": "Dos capas: proveedor y servidor. El 25 se pide aparte.",
@@ -978,12 +1045,13 @@
       }
     },
     {
-      "key": "x",
+      "key": "n",
       "title": "Usuario y SSH",
       "type": "sshuser",
       "duration": 40,
       "objective": "Actualizar el sistema, crear el usuario con sudo, cambiar el puerto SSH y probar desde otra sesión sin cerrar la actual.",
-      "source": "OpenSSH y guía de endurecimiento de Ubuntu. Puerto 2026; contraseña y teclado interactivo fuera; `sshd -t` antes de reiniciar. Diciembre de 2026.",
+      "source": "OpenSSH y guía de endurecimiento de Ubuntu. Puerto 2026 y llave con la IP 203.0.113.10. El prompt toma el hostname my-vps-hosting. Diciembre de 2026.",
+      "reuse": "ssh.usuario",
       "copy": {
         "title": "Entra como tú y prueba el acceso",
         "sub": "Usuario con sudo, SSH en el 2026 y el puerto abierto en las dos capas antes de recargar.",
@@ -1047,7 +1115,8 @@
       "optional": true,
       "practice": 1,
       "objective": "Generar el par de llaves, copiar la pública al proveedor y entrar como root con la privada y el puerto explícito.",
-      "source": "OpenSSH. ssh-keygen, cat y conexión con -i y -p. IP de ejemplo 203.0.113.10, del rango reservado para documentación. Diciembre de 2026.",
+      "source": "OpenSSH. ssh-keygen, cat, primera conexión a 203.0.113.10 con fingerprint y prompt del host my-vps-hosting. Diciembre de 2026.",
+      "reuse": "ssh.llave",
       "copy": {
         "title": "La llave en tu máquina",
         "sub": "Genera el par, copia la pública en la web del proveedor y entra con la privada.",
@@ -1072,6 +1141,10 @@
           {
             "kind": "out",
             "cmd": "Are you sure you want to continue connecting (yes/no)? yes"
+          },
+          {
+            "kind": "shell",
+            "cmd": "root@my-vps-hosting:~#"
           }
         ],
         "notes": [
@@ -1103,6 +1176,7 @@
       "practice": 2,
       "objective": "Actualizar el sistema, crear el usuario con sudo y dejarle la llave pública antes de endurecer SSH.",
       "source": "Ubuntu Server. adduser, usermod e install; copia de authorized_keys con permisos 700 y 600. Diciembre de 2026.",
+      "reuse": "ssh.usuario",
       "copy": {
         "title": "El usuario y su llave",
         "sub": "Crea el usuario con sudo y déjale tu llave antes de cerrar la contraseña.",
@@ -1145,13 +1219,14 @@
     },
     {
       "key": "g",
-      "title": "Cierra el SSH",
+      "title": "Los puertos en las dos capas",
       "type": "terminal",
       "duration": 50,
       "optional": true,
       "practice": 3,
       "objective": "Escribir la configuración, validar sintaxis y configuración efectiva, recargar y probar desde otra terminal sin cerrar la actual.",
-      "source": "OpenSSH. sshd_config.d con 00- para ganar el primer valor; sshd -t valida la sintaxis y sshd -T muestra la configuración efectiva. Diciembre de 2026.",
+      "source": "Ubuntu Server. UFW: status verbose, allow y enable. El firewall del proveedor debe abrir los mismos puertos. Diciembre de 2026.",
+      "reuse": "ssh.hardening",
       "copy": {
         "title": "Los puertos en las dos capas",
         "sub": "Abre el 2026 en el proveedor y en UFW antes de recargar SSH.",
@@ -1197,13 +1272,14 @@
     },
     {
       "key": "h",
-      "title": "Los puertos en las dos capas",
+      "title": "Cierra el SSH",
       "type": "terminal",
       "duration": 45,
       "optional": true,
       "practice": 4,
       "objective": "Abrir los puertos del panel y la web en UFW, igualar el firewall del proveedor y cerrar el 22 solo cuando el 2026 ya funciona.",
-      "source": "Ubuntu Server. UFW: status verbose, allow y enable. El firewall del proveedor debe abrir los mismos puertos. Diciembre de 2026.",
+      "source": "Ubuntu Server. SSH: sshd -t, relé y conexión a 203.0.113.10 con el puerto nuevo. El prompt toma el hostname my-vps-hosting. Diciembre de 2026.",
+      "reuse": "ssh.firewall",
       "copy": {
         "title": "Cierra el SSH",
         "sub": "Con el 2026 ya abierto: valida, recarga y prueba desde otra terminal.",
@@ -1216,6 +1292,10 @@
           },
           {
             "cmd": "ssh -i ~/.ssh/my-ssh-key -p 2026 vibloner@203.0.113.10"
+          },
+          {
+            "kind": "shell",
+            "cmd": "vibloner@my-vps-hosting:~$"
           }
         ],
         "notes": [
@@ -1239,15 +1319,16 @@
       }
     },
     {
-      "key": "c",
-      "title": "CloudPanel",
+      "key": "j",
+      "title": "El panel que convierte el VPS en hosting",
       "type": "cloudpanel",
       "duration": 40,
       "objective": "Presentar CloudPanel como la pieza que convierte el VPS en hosting y mostrar la instalación con el subdominio ya resuelto.",
-      "source": "CloudPanel v2: requisitos e instalación con MariaDB 11.4. Subdominio del panel con registro A antes de instalar. Ubuntu 22.04/24.04/26.04 y Debian 12/13. Diciembre de 2026.",
+      "source": "CloudPanel v2: requisitos, verificación SHA-256 e instalación con MariaDB 11.4. Subdominio con registro A. Ubuntu 22.04/24.04/26.04 y Debian 12/13. Diciembre de 2026.",
+      "reuse": "herramientas.cloudpanel",
       "copy": {
-        "title": "El panel que lo convierte en hosting",
-        "sub": "El subdominio del panel resuelve primero. CloudPanel se instala como root.",
+        "title": "El panel que convierte el VPS en hosting",
+        "sub": "El subdominio del panel resuelve primero; se instala como root y queda listo.",
         "requirements": [
           {
             "icon": "cpu",
@@ -1271,10 +1352,10 @@
         "os": "Ubuntu 24.04",
         "osNote": "También 22.04 · 26.04 · Debian 12/13",
         "command": [
-          "curl -sS https://installer.cloudpanel.io/ce/v2/install.sh \\",
-          "  -o install.sh",
-          "# Copia el SHA-256 de la documentación",
-          "sudo DB_ENGINE=MARIADB_11.4 bash install.sh"
+          "curl -sS https://installer.cloudpanel.io/ce/v2/install.sh -o install.sh",
+          "sha256sum install.sh",
+          "# Compara el hash con la documentación",
+          "DB_ENGINE=MARIADB_11.4 bash install.sh"
         ],
         "stackTitle": "Compatible con",
         "stacks": [
@@ -1282,8 +1363,15 @@
           "Laravel",
           "Node.js",
           "PHP",
-          "MariaDB",
-          "SSL"
+          "Python",
+          "MariaDB"
+        ],
+        "includesTitle": "Incluye",
+        "includes": [
+          "Panel web",
+          "SSL automático",
+          "Backups",
+          "Varios sitios"
         ],
         "panel": {
           "url": "https://panel.tusitioweb.com:8443",
@@ -1298,36 +1386,88 @@
         },
         "ports": "80 · 443 · 8443",
         "site": "tusitioweb.com",
-        "access": "CloudPanel pide root: su instalador crea servicios, usuarios y bases de datos. Otros paneles aceptan `sudo`. Manda la documentación del panel."
+        "rootBadge": "Usar usuario ROOT"
       }
     },
     {
-      "key": "v",
+      "key": "k",
       "title": "WordPress mueve un tercio de la web",
       "type": "wordpress",
       "duration": 40,
       "objective": "Mostrar el peso real de WordPress con bloques de 1 % y explicar por qué se recomienda como base del sitio.",
-      "source": "W3Techs, uso de WordPress, 9 de diciembre de 2026: 38,2 % de todos los sitios web.",
+      "source": "W3Techs, uso de WordPress, diciembre de 2026: 38,2 % de todos los sitios web.",
       "copy": {
         "title": "WordPress mueve un tercio de la web",
-        "sub": "38,2 % de los sitios web lo usa: hay temas, plugins y ayuda para casi todo.",
-        "site": "tusitioweb.com",
-        "usage": 38.2,
-        "usageLabel": "de todos los sitios web",
+        "sub": "Es un CMS open source: gratis, con miles de temas y plugins para casi cualquier sitio.",
+        "brand": "WordPress",
+        "chip": "Open source",
+        "usage": "38.2",
         "reasons": [
-          "El gestor más usado: hay temas, plugins y tutoriales para casi todo.",
-          "CloudPanel crea el sitio, la base de datos y el SSL en un clic.",
-          "La comunidad responde: es fácil encontrar ayuda y mantenerlo."
+          {
+            "icon": "layout-dashboard",
+            "title": "Temas y plugins",
+            "text": "Hay miles de diseños y funciones listas."
+          },
+          {
+            "icon": "box",
+            "title": "CloudPanel lo instala",
+            "text": "Sitio, base de datos y SSL en un clic."
+          },
+          {
+            "icon": "layers",
+            "title": "Contenido",
+            "text": "Publicas entradas y páginas sin tocar código."
+          },
+          {
+            "icon": "refresh-cw",
+            "title": "Actualizaciones",
+            "text": "El núcleo y los plugins se actualizan desde el panel."
+          },
+          {
+            "icon": "users",
+            "title": "Comunidad",
+            "text": "Tutoriales y ayuda para casi cualquier problema."
+          }
         ]
       }
     },
     {
-      "key": "n",
+      "key": "l",
+      "title": "WordPress gratis",
+      "type": "wpfree",
+      "duration": 2,
+      "optional": false,
+      "objective": "Distinguir el software libre WordPress.org del servicio WordPress.com y saber cuándo conviene pagar.",
+      "source": "WordPress.org: software libre bajo GPL. WordPress.com: plan gratis y planes pagos con dominio propio y soporte. wordpress.org y wordpress.com/pricing, diciembre de 2026.",
+      "copy": {
+        "title": "WordPress es gratis, sí y no",
+        "sub": "WordPress es un CMS open source: el software es gratis; WordPress.com es el servicio.",
+        "options": [
+          {
+            "tone": "org",
+            "label": "WordPress.org",
+            "badge": "Open source",
+            "head": "El software",
+            "text": "Lo descargas, lo instalas en tu VPS y decides todo: temas, plugins, hosting y dominio. El software no cuesta; el servidor y el dominio sí."
+          },
+          {
+            "tone": "com",
+            "label": "WordPress.com",
+            "badge": "Desde $0",
+            "head": "El servicio",
+            "text": "Creas el sitio en su plataforma. El plan gratis vive en un subdominio y tiene límites; los pagos quitan la publicidad, permiten dominio propio y añaden soporte."
+          }
+        ]
+      }
+    },
+    {
+      "key": "c",
       "title": "Hosting VPS es más económico a largo plazo",
       "type": "costs",
       "duration": 40,
       "objective": "Comparar el costo a 60 meses de tres VPS y cuatro compartidos de gama media, con la renovación como base.",
       "source": "Renovaciones y precios de diciembre de 2026; 60 meses = renovación × 60. Sin IVA. Hostinger Unlimited renueva a $16,99/mes por 12 meses.",
+      "reuse": "precios.tco60",
       "copy": {
         "title": "Hosting VPS es más económico a largo plazo",
         "sub": "Cinco años de renovación. SiteGround: $1.799,40; un VPS de 2 GB, desde $720.",
@@ -1402,7 +1542,7 @@
       }
     },
     {
-      "key": "k",
+      "key": "v",
       "title": "Cierre",
       "type": "closing",
       "duration": 30,

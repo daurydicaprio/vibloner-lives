@@ -1,0 +1,284 @@
+{
+  "version": "1.0.0",
+  "updated": "2026-12-11",
+  "priceCutoff": "2026-12-09",
+  "reviewed": "2026-12-11",
+  "currency": "USD",
+  "usdPerEur": 1.08,
+  "taxNote": "Precios sin IVA ni impuestos, en la moneda del proveedor. El deck redondea en pantalla, pero no cambia el orden ni esconde la renovación.",
+  "sourceDeck": "decks/001-vps-wordpress/FUENTES.md",
+  "rules": [
+    "En compartidos se usa la renovación; la promo solo se dibuja como referencia tenue.",
+    "En VPS se usa el precio mensual regular: no hay promo ni renovación.",
+    "Hetzner publica en euros; se convierte a dólares con usdPerEur y se marca con «~».",
+    "No se inventa una cifra única cuando la página publica un rango.",
+    "Antes de reutilizar un precio se revisa priceCutoff y se abre la URL del proveedor."
+  ],
+  "vps": [
+    {
+      "id": "vultr",
+      "name": "Vultr",
+      "tone": "vultr",
+      "kind": "vps",
+      "featured": true,
+      "recommended": true,
+      "region": "US (Atlanta y Miami)",
+      "billing": "Por hora o por mes, sin contrato.",
+      "source": "https://www.vultr.com/pricing/",
+      "locationsSource": "https://www.vultr.com/features/datacenter-locations/",
+      "plans": [
+        {
+          "id": "vhf-1c-1gb",
+          "name": "1 GB",
+          "vcpu": 1,
+          "ramGb": 1,
+          "diskGb": 32,
+          "diskType": "NVMe",
+          "transferTb": 1,
+          "priceMonthlyUsd": 6.0
+        },
+        {
+          "id": "vhf-1c-2gb",
+          "name": "2 GB",
+          "vcpu": 1,
+          "ramGb": 2,
+          "diskGb": 64,
+          "diskType": "NVMe",
+          "transferTb": 2,
+          "priceMonthlyUsd": 12.0,
+          "deckDefault": true
+        },
+        {
+          "id": "vhf-2c-4gb",
+          "name": "4 GB",
+          "vcpu": 2,
+          "ramGb": 4,
+          "diskGb": 128,
+          "diskType": "NVMe",
+          "transferTb": 3,
+          "priceMonthlyUsd": 24.0
+        },
+        {
+          "id": "vhf-3c-8gb",
+          "name": "8 GB",
+          "vcpu": 3,
+          "ramGb": 8,
+          "diskGb": 256,
+          "diskType": "NVMe",
+          "transferTb": 4,
+          "priceMonthlyUsd": 48.0
+        }
+      ]
+    },
+    {
+      "id": "digitalocean",
+      "name": "DigitalOcean",
+      "tone": "do",
+      "kind": "vps",
+      "featured": true,
+      "region": "US (Atlanta, Nueva York y San Francisco)",
+      "billing": "Por hora o por mes, sin contrato.",
+      "source": "https://www.digitalocean.com/pricing/droplets",
+      "plans": [
+        {
+          "id": "basic-1gb",
+          "name": "1 GB",
+          "vcpu": 1,
+          "ramGb": 1,
+          "diskGb": "25–35",
+          "diskType": "SSD/NVMe",
+          "transferTb": 1,
+          "priceMonthlyUsd": 6.0
+        },
+        {
+          "id": "basic-2gb",
+          "name": "2 GB",
+          "vcpu": 1,
+          "ramGb": 2,
+          "diskGb": "50–70",
+          "diskType": "SSD/NVMe",
+          "transferTb": 2,
+          "priceMonthlyUsd": 12.0,
+          "deckDefault": true
+        },
+        {
+          "id": "basic-4gb",
+          "name": "4 GB",
+          "vcpu": 2,
+          "ramGb": 4,
+          "diskGb": "80–120",
+          "diskType": "SSD/NVMe",
+          "transferTb": 4,
+          "priceMonthlyUsd": 24.0
+        },
+        {
+          "id": "basic-8gb",
+          "name": "8 GB",
+          "vcpu": 4,
+          "ramGb": 8,
+          "diskGb": "160–240",
+          "diskType": "SSD/NVMe",
+          "transferTb": 5,
+          "priceMonthlyUsd": 48.0
+        }
+      ]
+    },
+    {
+      "id": "hetzner",
+      "name": "Hetzner",
+      "tone": "hetzner",
+      "kind": "vps",
+      "featured": true,
+      "region": "US East (Ashburn, VA)",
+      "billing": "Por hora o por mes, sin contrato. El precio incluye €0,50/mes por IPv4.",
+      "source": "https://www.hetzner.com/cloud/",
+      "note": "No hay plan de 1 GB: CPX11 es el mínimo publicado. Los planes Cost-Optimized (CX/CAX) no estaban disponibles para nuevos despliegues en diciembre de 2026.",
+      "plans": [
+        {
+          "id": "cpx11",
+          "name": "2 GB · mínimo",
+          "vcpu": 2,
+          "ramGb": 2,
+          "diskGb": 40,
+          "diskType": "SSD",
+          "transferTb": 1,
+          "priceMonthlyEur": 17.99,
+          "priceMonthlyUsd": 19.5,
+          "deckDefault": true
+        },
+        {
+          "id": "cpx21",
+          "name": "4 GB",
+          "vcpu": 3,
+          "ramGb": 4,
+          "diskGb": 80,
+          "diskType": "SSD",
+          "transferTb": 2,
+          "priceMonthlyEur": 32.49,
+          "priceMonthlyUsd": 35.1
+        },
+        {
+          "id": "cpx31",
+          "name": "8 GB",
+          "vcpu": 4,
+          "ramGb": 8,
+          "diskGb": 160,
+          "diskType": "SSD",
+          "transferTb": 3,
+          "priceMonthlyEur": 62.49,
+          "priceMonthlyUsd": 67.5
+        }
+      ]
+    }
+  ],
+  "shared": [
+    {
+      "id": "hostgator",
+      "name": "HostGator",
+      "tone": "hostgator",
+      "termMonths": 36,
+      "source": "https://www.hostgator.com/shared-hosting",
+      "plans": [
+        { "name": "Hatchling", "promoMonthlyUsd": 2.99, "promoMonths": 12, "renewalMonthlyUsd": 12.79 },
+        { "name": "Baby", "renewalMonthlyUsd": 18.89, "deckDefault": true },
+        { "name": "Business", "renewalMonthlyUsd": 25.29 },
+        { "name": "Pro", "renewalMonthlyUsd": 33.89 }
+      ]
+    },
+    {
+      "id": "hostinger",
+      "name": "Hostinger",
+      "tone": "hostinger",
+      "termMonths": 12,
+      "source": "https://www.hostinger.com/web-hosting",
+      "note": "La promo se paga por adelantado a 48 meses; la renovación se calcula a 12 meses.",
+      "plans": [
+        { "name": "Premium", "renewalMonthlyUsd": 10.99 },
+        { "name": "Unlimited", "promoMonthlyUsd": 2.79, "promoMonths": 48, "renewalMonthlyUsd": 16.99, "deckDefault": true },
+        { "name": "Pro", "renewalMonthlyUsd": 25.99 }
+      ]
+    },
+    {
+      "id": "siteground",
+      "name": "SiteGround",
+      "tone": "siteground",
+      "termMonths": 12,
+      "source": "https://www.siteground.com/web-hosting.htm",
+      "plans": [
+        { "name": "StartUp", "promoMonthlyUsd": 2.99, "promoMonths": 12, "renewalMonthlyUsd": 17.99 },
+        { "name": "GrowBig", "promoMonthlyUsd": 4.99, "promoMonths": 12, "renewalMonthlyUsd": 29.99, "deckDefault": true },
+        { "name": "GoGeek", "promoMonthlyUsd": 7.99, "promoMonths": 12, "renewalMonthlyUsd": 44.99 }
+      ]
+    },
+    {
+      "id": "bluehost",
+      "name": "Bluehost",
+      "tone": "bluehost",
+      "termMonths": 12,
+      "source": "https://www.bluehost.com/hosting/shared",
+      "plans": [
+        { "name": "Starter", "promoMonthlyUsd": 4.99, "promoMonths": 12, "renewalMonthlyUsd": 13.79 },
+        { "name": "Business", "promoMonthlyUsd": 7.99, "promoMonths": 12, "renewalMonthlyUsd": 18.29, "deckDefault": true },
+        { "name": "eCommerce", "promoMonthlyUsd": 15.99, "promoMonths": 12, "renewalMonthlyUsd": 27.49 }
+      ]
+    },
+    {
+      "id": "dreamhost",
+      "name": "DreamHost",
+      "tone": "dreamhost",
+      "termMonths": 12,
+      "source": "https://www.dreamhost.com/hosting/shared/",
+      "note": "La página publica un rango; el deck usa el extremo bajo.",
+      "plans": [
+        { "name": "Inicial", "renewalMonthlyUsdRange": [7.99, 10.99], "renewalMonthlyUsd": 7.99 },
+        { "name": "Crecimiento", "renewalMonthlyUsdRange": [8.99, 12.99], "renewalMonthlyUsd": 8.99, "deckDefault": true }
+      ]
+    },
+    {
+      "id": "godaddy",
+      "name": "GoDaddy",
+      "tone": "godaddy",
+      "termMonths": 12,
+      "source": "https://www.godaddy.com/hosting/web-hosting",
+      "note": "Solo el plan Básico tiene una cifra de renovación verificable. Los planes superiores escalan según configuración.",
+      "plans": [
+        { "name": "Básico", "renewalMonthlyUsd": 16.99, "approximate": true, "deckDefault": true },
+        { "name": "Negocio y tienda", "renewalMonthlyUsd": null }
+      ]
+    }
+  ],
+  "usage": {
+    "renewals": {
+      "type": "renewals",
+      "deck": "001-vps-wordpress",
+      "slide": 13,
+      "mix": "Compartidos y VPS de menor a mayor por precio mensual; los VPS llevan chip.",
+      "source": "Lámina 12 del 001 y sección 3 de FUENTES.md."
+    },
+    "providers": {
+      "type": "providers",
+      "deck": "001-vps-wordpress",
+      "slide": 16,
+      "mix": "Vultr, DigitalOcean y Hetzner a 2 GB en Estados Unidos.",
+      "source": "Sección 4 de FUENTES.md."
+    },
+    "costs": {
+      "type": "costs",
+      "deck": "001-vps-wordpress",
+      "slide": 30,
+      "mix": "Tres VPS y cuatro compartidos de gama media; renovación × 60 meses.",
+      "source": "Sección 5 de FUENTES.md."
+    },
+    "statement": {
+      "type": "statement",
+      "deck": "001-vps-wordpress",
+      "slide": 5,
+      "mix": "Cuatro renovaciones anuales de mayor a menor.",
+      "source": "Sección 3 de FUENTES.md."
+    }
+  },
+  "futureProviders": {
+    "note": "A futuro se agregan más proveedores sin rehacer la lámina: se añaden aquí y se alimenta el renderer correspondiente.",
+    "candidates": []
+  }
+}

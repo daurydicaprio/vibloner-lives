@@ -1,6 +1,6 @@
 # Biblioteca de gráficos
 
-Estado: **inventario del deck 001 v11.1.0 (29 láminas)**. Cada gráfico se
+Estado: **inventario del deck 001 v12.4.0 (31 láminas)**. Cada gráfico se
 documenta con la pregunta que responde, su forma de datos y su animación.
 
 Regla común: un gráfico por idea, un solo acento, sin sombras ni 3D, y estado
@@ -14,6 +14,7 @@ final completo con `prefers-reduced-motion`.
 |---|---|---|---|---|
 | Portada | `cover` | ¿De qué va el live? | `line1`, `line2` | Entrada suave |
 | Tesis | `statement` | ¿Cuáles son las tres cifras? | `stats[]` | Entrada escalonada |
+| ¿Es para ti? | `fit` | ¿Esta oferta le sirve a esta persona? | `items[]` (4), `note` | Tarjetas escalonadas y pulso del aviso |
 | Ruta | `route` | ¿En qué orden se construye? | `steps[]` (8) | Bola que recorre y enciende cada nodo |
 | Dominio | `domain` | ¿Qué partes tiene una dirección? | `name`, `ext`, `labels[]` | Entrada escalonada |
 | Hosting | `hosting` | ¿Dónde viven los archivos? | `items[]` (correo `detached`) | Entrada escalonada |
@@ -23,7 +24,7 @@ final completo con `prefers-reduced-motion`.
 | Potencia real | `power` | ¿Qué rinde por el mismo dinero? | `rows[]` con `from`, `to` (% del VPS) | Anillos que se llenan |
 | Promo vs realidad (retirado) | `math` | ¿Cómo se forma el salto? | `promo`, `renewal`, `bars[]` | Barras que crecen |
 | Servidor | `vps` | ¿Qué es un VPS? | `specs[]` | LED desfasados y cursor de terminal |
-| Compartido vs VPS | `shared` | ¿Qué reparte y qué te dan entero? | `shared`, `vps` | Pulso de sitios |
+| Compartido vs VPS | `shared` | ¿Qué reparte y qué te dan entero? | `shared`, `vps` con `facts[]` (CPU, RAM, IP) | Pulso de sitios |
 | Proveedores | `providers` | ¿Quién ofrece qué? | `providers[]` | Entrada escalonada |
 | Cobertura | `coverage` | ¿Dónde está y qué tan cerca? | `home`, `points[]`, `arcs[]`, `latam[]`, `note` | Pines y barras sobre el mapa |
 | Puerto 25 | `mailgate` | ¿Qué está abierto y qué falta? | `steps[]` | Entrada escalonada |
@@ -31,8 +32,10 @@ final completo con `prefers-reduced-motion`.
 | Llave SSH | `ssh` | ¿Cómo viaja la llave? | `private`, `public`, `points[]` | Llave que viaja |
 | Usuario y SSH | `sshuser` | ¿Cómo se endurece el acceso? | `steps[]`, `config.lines[]` | Entrada escalonada |
 | Firewall | `firewall` | ¿Qué puerto queda abierto? | `ports[]` | Escaneo del anillo |
-| CloudPanel | `cloudpanel` | ¿Cómo se vuelve hosting? | `requirements[]`, `command[]`, `panel` | Entrada escalonada |
-| WordPress | `wordpress` | ¿Cuánto pesa en la web? | `usage`, `cmsShare`, `reasons[]` | Anillo que se llena y barra que crece |
+| CloudPanel | `cloudpanel` | ¿Cómo se vuelve hosting? | `requirements[]`, `command[]`, `stacks[]`, `panel` | Entrada escalonada |
+| Cloudflare | `cloudflare` | ¿Qué cubre sin pagar? | `benefits[]` (6) | Entrada escalonada |
+| WordPress | `wordpress` | ¿Cuánto pesa y por qué usarlo? | `usage`, `reasons[]` (5), waffle 10×10 | Waffle que se enciende |
+| WordPress gratis | `wpfree` | ¿Software o servicio? | `options[]` (2) | Entrada escalonada |
 | TCO | `costs` | ¿Cuánto cuesta a 60 meses? | `rows[]` | Barras que crecen |
 | Veredicto | `verdict` | ¿Qué elijo y por qué? | `columns[]`, `decision`, `mail` | Entrada escalonada |
 | Intercambio | `tradeoff` | ¿Compartido o VPS, y a qué costo? | `options[]`, `decision` | Entrada escalonada de tarjetas |
@@ -170,8 +173,10 @@ en `renderers.mjs`.
 | Tarjetas enfrentadas | `tradeoff` | El intercambio entre comodidad y costo | Tarjetas fijas, decisión visible |
 | Escaneo del firewall | `firewall` | El escudo revisa el perímetro | Anillo fijo |
 | Barras que crecen | `ladder`, `costs`, `renewals` | Magnitud del gasto | Barras en valor final |
-| Anillo que se llena | `wordpress` | Peso de WordPress en la web | Anillo y barra en valor final |
+| Anillo que se llena | `power` | Potencia relativa al VPS de referencia | Anillo en valor final |
+| Waffle que se enciende | `wordpress` | Peso de WordPress en la web | Waffle completo, sin animación |
 | Riel que recorre | `split` | Reparto de responsabilidades | Riel fijo, sin punto |
+| Pulso del aviso | `fit` | La nota de exclusión | Latido de opacidad y 1 px |
 | Entrada escalonada | `statement`, `renewals`, `providers`, etc. | Orden de lectura | Todo visible |
 
 Una animación por lámina como máximo. `A` pausa; `prefers-reduced-motion` deja

@@ -3,6 +3,100 @@
 Registro de las decisiones de diseño y su motivo. Sirve para no repetir errores
 y para explicar por qué el deck se ve como se ve.
 
+## 2026-12-11 — Deck 001 v12.4.0: ¿Es para ti el hosting VPS?
+
+**Contexto.** El deck abría con la promesa y saltaba a la ruta sin decir para
+quién es el VPS. La audiencia llegaba a la parte técnica sin saber si el live le
+servía, y el mensaje se leía como una recomendación para todos.
+
+**Decisión.** Se añade una lámina `fit` como 02, justo después de la portada:
+titular en pregunta, cuatro tarjetas 2×2 con icono Lucide en cian y una nota
+cálida de exclusión.
+
+- **Quieres aprender:** vas a tocar el servidor y entender qué pasa.
+- **Quieres ahorrar:** un VPS puede costar menos que varios compartidos.
+- **Quieres mejores sitios:** recursos dedicados y margen para crecer.
+- **Quieres tener el control:** tú decides software, correo y respaldos.
+- **Nota:** «No es para todo el mundo: si no quieres administrar nada, el
+  hosting compartido sigue siendo mejor.»
+
+La nota usa `--warn-*` y su icono late con `fitWarn` (4.8 s), el único bucle de
+la lámina. Las tarjetas entran escalonadas con `.anim`. El CSS vive en el shell
+del 001 y en `decks/000-base`, así que la plantilla también hereda el tipo.
+
+**Renumeración.** Al insertar la 02 se recorren las teclas: `1–9 0`, `q w e r y
+u i o p` (11–19), `z x n` (20–22), `s d g h` (práctica 23–26) y `j k l c v`
+(27–31). El modal, el contador y los rangos de QA se actualizan con el deck.
+Base: 918 s, que siguen redondeando a 15 minutos.
+
+**Motivo.** Cualificar antes de enseñar evita que alguien sin interés en
+administrar termine con un VPS que no quiere mantener. La lámina dice que no
+para todo el mundo sin convertir la nota en un botón ni en letra pequeña.
+
+**Estado.** 31 láminas, v12.4.0. `deck:build` y `deck:check` limpios;
+`title:audit` y `legibility:audit` en 0; medida a 1366×768, 1024×768,
+1920×1080 y 1366×1024, dark y light.
+
+## 2026-12-11 — Deck 001 v12.3.0: el texto en pantalla es un ancla, no un guion
+
+**Contexto.** El live se presenta hablando: el presentador amplía cada idea. Las
+láminas 09, 11, 14, 27 y 28 acumulaban descripciones, tags y notas que repetían
+lo que se dice en voz alta, y la 14 ni siquiera dejaba clara la diferencia entre
+compartido y VPS.
+
+**Decisión.** Se establece la regla madre del copy: **la lámina fija el concepto
+y el dato; la explicación va en la bajada o en la voz.** Si una frase se puede
+decir en vivo, no se escribe dentro del gráfico. Se aplica en cinco láminas:
+
+- **09 · Cloudflare.** Solo logo, nombre, chip «Plan gratis» y seis ventajas con
+  icono y título. Sin tagline, descripciones ni nota.
+- **11 · Alquilas una máquina.** Specs, IP y terminal. Sin microtextos por spec
+  ni nota final.
+- **14 · Compartido o VPS.** Dos tarjetas con nombre, dibujo, leyenda y hechos
+  CPU/RAM/IP. La diferencia —«si un vecino consume…» / «nadie más usa…»— pasa a
+  la bajada y al vivo. Se eliminan tags y frases dentro del gráfico.
+- **27 · WordPress.** Panel de marca con logo y chip «Open source», la cifra
+  38,2 % con un waffle 10×10 al lado y cinco razones: temas, CloudPanel,
+  contenido, actualizaciones y comunidad. Se elimina la etiqueta bajo la cifra:
+  no aportaba. El waffle vuelve adaptado al panel.
+- **28 · WordPress gratis.** Dos tarjetas, software frente a servicio. La bajada
+  integra qué es un CMS y qué es open source; se elimina el bloque aparte, los
+  checks y la decisión al pie.
+
+**Motivo.** Menos texto en pantalla deja respirar la figura y devuelve el ritmo
+al presentador. El gráfico muestra; el texto nombra. La regla queda escrita en
+`SKILL.md`, `composicion.md` y `design-system.md`.
+
+**Estado.** 30 láminas, v12.3.0. `deck:build` y `deck:check` limpios; 1366×768 y
+1024×768 sin desbordes reales; 1920×1080 y 1366×1024 limpios en 09, 11, 14, 27 y
+28, claro y oscuro.
+
+## 2026-12-11 — Plantilla 000 y swipe documentado
+
+**Problema.** Cada live nuevo empezaba copiando el 001 a mano, y el swipe táctil
+solo existía en el HTML del deck canónico; la skill no decía cómo heredarlo ni
+qué gesto aceptaba.
+
+**Decisión.**
+
+- **`decks/000-base`** es la plantilla: shell completo, iconos, logos y seis
+  láminas de ejemplo (portada, tesis, recorrido, requisitos, reparto y cierre).
+  No se publica en el índice.
+- **`npm run deck:new`** copia la plantilla, reescribe número, slug, título,
+  período, canal, fechas, estado `draft` y versión `0.1.0`, y no copia
+  `index.html`, `guion.md` ni `INDICE.md`.
+- **El swipe vive en el shell**, no en las láminas: un dedo, ≤ 900 ms, ≥ 48 px
+  horizontales y dominancia 1.4 sobre el vertical. Avanza o retrocede una lámina,
+  no revela el chrome y se ignora con el modal abierto.
+- La biblioteca queda en `chart-library.md` y `visual-library.md`; la guía de
+  proyecto, en `docs/design.md`.
+
+**Motivo.** Un deck nuevo debe nacer con el sistema resuelto y con el gesto
+táctil incluido. La persona que presenta solo aporta tema, recorrido y fuentes.
+
+**Estado.** Plantilla y comando probados con un deck 099 temporal; `deck:build`
+y `deck:check` limpios y legibilidad en 0.
+
 ## 2026-12-10 — Deck 001 v11.1.0: una capa de práctica sin tocar las animaciones
 
 **Contexto.** Las láminas 19–21 explican la llave, el firewall y el usuario con

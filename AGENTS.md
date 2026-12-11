@@ -14,7 +14,7 @@ assets/icons/            # iconos compartidos
 assets/og/               # imagen Open Graph
 assets/shared/           # mapas y recursos comunes
 assets/thumbs/           # miniaturas 1200×675
-docs/                    # estructura, ciclo de vida, títulos, publicación, paleta
+docs/                    # estructura, ciclo de vida, títulos, publicación, paleta, esquemas
 .opencode/skills/vibloner-presentaciones/   # sistema visual, referencias y scripts
 ```
 
@@ -61,7 +61,7 @@ docs/                    # estructura, ciclo de vida, títulos, publicación, pa
     cobertura, correo, fallos, llave SSH, firewall, usuario y SSH, práctica
     opcional de terminal, CloudPanel, WordPress, TCO y cierre. El deck muestra
     comandos y el orden real de instalación; no promete tiempos de propagación
-    ni cifras no verificadas. La práctica 22–25 es opcional y no cuenta en los
+    ni cifras no verificadas. La práctica 23–26 es opcional y no cuenta en los
     15 minutos base. No se copian la secuencia, los datos ni la marca de
     Racionalítico.
 16. **Briefing y mapa antes de láminas.** Antes de escribir copy de un live
@@ -100,6 +100,7 @@ Al cerrar cualquier edición, pregunta:
 ## Comandos
 
 ```bash
+npm run deck:new -- 002-mi-live "Título del live"  # copia la plantilla 000
 npm run deck:build -- 001          # regenera index.html y guion.md
 npm run deck:check -- 001          # valida deck.json contra el HTML generado
 npm run title:audit -- 001 --strict
@@ -108,8 +109,10 @@ npm run legibility:audit -- --all --strict
 npm run deck:build:all             # reconstruye todos los decks
 ```
 
-Los comandos `deck:new`, `deck:qa`, `deck:context`, `deck:find`, `repo:check`,
-`thumbs:build` y `site:build` se añaden en la Fase 4 del plan.
+`deck:new` copia `decks/000-base/` y reescribe número, slug, título, período,
+canal, fechas, estado `draft` y versión `0.1.0`. Los comandos `deck:qa`,
+`deck:context`, `deck:find`, `repo:check`, `thumbs:build` y `site:build`
+todavía no existen en este repositorio.
 
 ## Documentación
 
@@ -117,15 +120,18 @@ Los comandos `deck:new`, `deck:qa`, `deck:context`, `deck:find`, `repo:check`,
 - `docs/ciclo-de-vida.md` — emisión, versión y correcciones.
 - `docs/titulos.md` — voz y títulos llanos.
 - `docs/publicacion.md` — GitHub Pages y releases.
+- `docs/design.md` — guía consolidada de diseño y arranque de un deck.
 - `docs/paleta.md` — tokens y reglas de color.
+- `docs/esquemas.md` — guía de la biblioteca reutilizable de VPS, dominio, DNS,
+  Cloudflare, terminal, proveedores y herramientas.
 - `.opencode/skills/vibloner-presentaciones/SKILL.md` — sistema visual.
 - `references/design-system.md` — tipografía, espacio, composición y movimiento.
 - `references/legibilidad.md` — piso de 12 px y regla de microtexto.
 - `references/flujo-live.md` — briefing, mapa de bloques y campo de batalla.
 - `references/deck-spec.md` — contrato de `deck.json` y catálogo de tipos.
 - `references/titles.md` — patrones de titular y auditoría.
-- `references/chart-library.md` — biblioteca de gráficos (Fase 2).
-- `references/visual-library.md` — catálogo de estilos y animaciones (Fase 2).
+- `references/chart-library.md` — biblioteca de gráficos.
+- `references/visual-library.md` — catálogo de estilos, fondos y animaciones.
 - `references/bitacora.md` — decisiones de estilo.
 - `references/investigacion.md` — fuentes y verificación.
 - `.opencode/skills/vibloner-verificacion/SKILL.md` — verificación técnica y

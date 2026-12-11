@@ -8,6 +8,7 @@ import { resolve } from 'node:path';
 
 export const SLIDE_TYPES = [
   'cover',
+  'fit',
   'watch',
   'branches',
   'route',
@@ -26,6 +27,7 @@ export const SLIDE_TYPES = [
   'firewall',
   'cloudpanel',
   'wordpress',
+  'wpfree',
   'mail',
   'maintenance',
   'costs',

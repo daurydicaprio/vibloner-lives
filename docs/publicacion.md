@@ -27,7 +27,7 @@ Si cambia el usuario, el repositorio o el dominio, se actualizan:
 5. `index.html` con la tarjeta correcta: número, estado, título, descripción,
    chips y enlace.
 6. JSON-LD del índice (`ItemList`) y del deck (`HowTo`) coherentes con el copy.
-7. Revisión a 1366×768 y 1920×1080, dark y light; índice a 390×844.
+7. Revisión a 1366×768, 1024×768, 1920×1080 y 1366×1024, dark y light; índice a 390×844.
 8. Sin `{{SLIDES}}`, sin rutas absolutas y sin recursos remotos.
 
 ## Qué no se publica
@@ -58,5 +58,5 @@ Cada emisión publicada se registra con:
 - resumen de cambios;
 - enlace a `HISTORIAL.md` del deck.
 
-El comando `npm run deck:issue` (Fase 4) automatiza el estado, la versión y el
-registro. Mientras tanto, se hace a mano en `deck.json` y `HISTORIAL.md`.
+El comando `npm run deck:issue` todavía no existe en este repositorio; el
+estado, la versión y el registro se actualizan a mano en `deck.json`.

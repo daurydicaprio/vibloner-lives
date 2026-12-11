@@ -1,0 +1,205 @@
+{
+  "$schema": "../../.opencode/skills/vibloner-presentaciones/references/deck.schema.json",
+  "slug": "000-base",
+  "number": "000",
+  "title": "Plantilla base de un live — vibloner",
+  "shortTitle": "Plantilla base de un live",
+  "subtitle": "Seis láminas de ejemplo con el shell completo: portada, tesis, recorrido, requisitos, reparto y cierre.",
+  "lang": "es-DO",
+  "theme": "dark",
+  "html": "index.html",
+  "meta": {
+    "author": "vibloner",
+    "series": "vibloner lives",
+    "status": "draft",
+    "version": "0.1.0",
+    "created": "2026-12-11",
+    "updated": "2026-12-11",
+    "audience": "Quien va a crear un deck nuevo. Español dominicano, tuteo.",
+    "promise": "15 minutos",
+    "description": "Plantilla base de vibloner lives: seis láminas de ejemplo, shell completo y el comando deck:new para empezar un live nuevo.",
+    "period": "por definir",
+    "channel": "por definir",
+    "issueDate": ""
+  },
+  "slides": [
+    {
+      "key": "1",
+      "title": "Portada",
+      "type": "cover",
+      "duration": 40,
+      "objective": "Abrir con el tema solo, en dos líneas grandes y sin texto pequeño.",
+      "source": "",
+      "copy": {
+        "line1": "Tu próximo live",
+        "line2": "empieza aquí"
+      }
+    },
+    {
+      "key": "2",
+      "title": "Tres reglas del sistema",
+      "type": "statement",
+      "duration": 180,
+      "objective": "Fijar las tres reglas que sostienen cualquier deck: una idea por lámina, piso de lectura y límite de duración.",
+      "source": "Reglas del repositorio: references/design-system.md, references/legibilidad.md y AGENTS.md.",
+      "copy": {
+        "title": "Tres reglas del sistema",
+        "sub": "La plantilla ya resuelve el diseño. Tú decides el tema, el recorrido y la evidencia.",
+        "stats": [
+          {
+            "value": "1",
+            "label": "idea por lámina",
+            "note": "Si necesitas dos frases, son dos láminas."
+          },
+          {
+            "value": "12 px",
+            "label": "piso de lectura",
+            "note": "A 1366×768 nada funcional baja de ahí."
+          },
+          {
+            "value": "30",
+            "label": "láminas como techo",
+            "note": "Un live largo se edita peor que uno corto."
+          }
+        ]
+      }
+    },
+    {
+      "key": "3",
+      "title": "El recorrido de un live",
+      "type": "route",
+      "duration": 150,
+      "objective": "Mostrar las ocho paradas que convierten una idea en un deck publicable.",
+      "source": "Recorrido editorial del repositorio: references/flujo-live.md.",
+      "copy": {
+        "title": "El recorrido de un live",
+        "sub": "De la promesa al cierre: ocho paradas, un solo hilo.",
+        "soonLabel": "próximamente",
+        "steps": [
+          {
+            "label": "Portada",
+            "icon": "flag"
+          },
+          {
+            "label": "Tesis",
+            "icon": "compass"
+          },
+          {
+            "label": "Método",
+            "icon": "route"
+          },
+          {
+            "label": "Concepto",
+            "icon": "layers"
+          },
+          {
+            "label": "Evidencia",
+            "icon": "list-checks"
+          },
+          {
+            "label": "Práctica",
+            "icon": "terminal"
+          },
+          {
+            "label": "Precio",
+            "icon": "wallet"
+          },
+          {
+            "label": "Cierre",
+            "icon": "check"
+          }
+        ]
+      }
+    },
+    {
+      "key": "4",
+      "title": "Antes de escribir",
+      "type": "requirements",
+      "duration": 240,
+      "objective": "Dejar claras las cinco decisiones que evitan reescribir el deck a mitad del live.",
+      "source": "Ciclo de vida del deck: docs/ciclo-de-vida.md y references/deck-spec.md.",
+      "copy": {
+        "title": "Antes de escribir",
+        "sub": "Cinco decisiones que evitan reescribir el deck a mitad del live.",
+        "items": [
+          {
+            "icon": "compass",
+            "label": "Tema",
+            "text": "Una pregunta concreta que se responde en el live."
+          },
+          {
+            "icon": "users",
+            "label": "Público",
+            "text": "A quién le hablas y qué sabe ya."
+          },
+          {
+            "icon": "flag",
+            "label": "Promesa",
+            "text": "El resultado en una frase y un tiempo."
+          },
+          {
+            "icon": "calculator",
+            "label": "Cifras",
+            "text": "Cada dato con fuente y fecha."
+          },
+          {
+            "icon": "check",
+            "label": "Cierre",
+            "text": "Qué se lleva quien se queda hasta el final."
+          }
+        ]
+      }
+    },
+    {
+      "key": "5",
+      "title": "Quién hace qué",
+      "type": "split",
+      "duration": 180,
+      "objective": "Repartir responsabilidades entre el presentador, el deck, las fuentes y la publicación.",
+      "source": "Reparto editorial del repositorio: AGENTS.md y docs/design.md.",
+      "copy": {
+        "title": "Quién hace qué",
+        "sub": "El deck no presenta solo. Cada pieza tiene un dueño y un límite.",
+        "lanes": [
+          {
+            "role": "Guion",
+            "name": "Tú",
+            "text": "Presentas y amplías; la lámina no lee por ti.",
+            "icon": "users",
+            "tone": "accent"
+          },
+          {
+            "role": "Sistema",
+            "name": "Deck",
+            "text": "Titular, bajada y un gráfico por idea.",
+            "icon": "layers"
+          },
+          {
+            "role": "Evidencia",
+            "name": "Fuente",
+            "text": "Cada cifra con enlace y fecha.",
+            "icon": "list-checks"
+          },
+          {
+            "role": "Cierre",
+            "name": "Índice",
+            "text": "Teclas, miniatura y publicación listas.",
+            "icon": "globe"
+          }
+        ]
+      }
+    },
+    {
+      "key": "6",
+      "title": "Cierre",
+      "type": "closing",
+      "duration": 110,
+      "objective": "Cerrar con el lema de vibloner, sin agregar texto nuevo.",
+      "source": "",
+      "copy": {
+        "line": "Aprende",
+        "accent": "construyendo"
+      }
+    }
+  ]
+}

@@ -123,6 +123,9 @@
   --practice-max: 1280px;
   --practice-term-h: clamp(270px, 38vh, 400px);
   --practice-card-min: clamp(86px, 10.5vh, 112px);
+  --term-concept: clamp(0.88rem, 1.08vw, 0.98rem);
+  --term-practice: clamp(0.98rem, 1.25vw, 1.12rem);
+  --term-key: clamp(0.78rem, 0.92vw, 0.86rem);
 
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
@@ -458,6 +461,59 @@ body.paused *::after { animation-play-state: paused !important; }
 .stat--vps .stat__value { color: var(--accent); }
 .stat__label { font-size: clamp(0.94rem, 1vw, 1.1rem); font-weight: 750; color: var(--text-sec); line-height: 1.2; }
 .stat__note { font-size: clamp(0.84rem, 0.9vw, 0.98rem); color: var(--muted); line-height: 1.25; font-variant-numeric: tabular-nums; }
+
+/* ---------- ¿Es para ti? ---------- */
+.stage--fit { gap: clamp(30px, 4.6vh, 48px); }
+.fit { display: flex; flex-direction: column; gap: clamp(18px, 2.6vh, 28px); width: 100%; max-width: 1000px; margin-inline: auto; }
+.fit__grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 1.8vw, 22px);
+}
+.fit__card {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(14px, 1.6vw, 20px);
+  padding: clamp(18px, 2.6vh, 26px) clamp(18px, 2vw, 26px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  min-width: 0;
+}
+.fit__icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 23px;
+}
+.fit__copy { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.fit__copy b { font-size: clamp(1.08rem, 1.25vw, 1.22rem); font-weight: 850; letter-spacing: -0.02em; }
+.fit__copy span { font-size: clamp(0.94rem, 1vw, 1.02rem); color: var(--muted); line-height: 1.35; }
+.fit__note {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: clamp(12px, 1.8vh, 16px) clamp(16px, 1.8vw, 22px);
+  border: 1px solid var(--warn-line);
+  border-radius: 14px;
+  background: var(--warn-soft);
+  color: var(--warn-ink);
+  font-size: clamp(0.94rem, 1vw, 1.02rem);
+  font-weight: 650;
+  line-height: 1.3;
+}
+.fit__note-icon { flex: none; display: grid; place-items: center; font-size: 20px; }
+.slide.active .fit__note-icon { animation: fitWarn 4.8s var(--ease) infinite; }
+@keyframes fitWarn {
+  0%, 100% { opacity: 0.62; transform: none; }
+  50% { opacity: 1; transform: translateY(-1px); }
+}
 
 /* ---------- Ruta ---------- */
 .routewrap { width: 100%; display: flex; justify-content: center; }
@@ -941,9 +997,10 @@ body.paused *::after { animation-play-state: paused !important; }
 /* ---------- VPS ---------- */
 .vps { display: grid; grid-template-columns: minmax(0, 660px) minmax(0, 340px); justify-content: center; align-items: center; gap: clamp(44px, 5vw, 80px); }
 .vps__specs { display: flex; flex-direction: column; gap: clamp(12px, 2vh, 20px); }
-.vps__ip { display: inline-flex; align-items: center; gap: 8px; font-size: 0.95rem; color: var(--muted); }
+.vps__ip { display: inline-flex; align-items: baseline; gap: 8px; font-size: 0.95rem; color: var(--muted); }
 .vps__ip b { color: var(--text); font-variant-numeric: tabular-nums; }
-.vps__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 2.4vh, 26px) clamp(18px, 3vw, 40px); }
+.vps__ip-note { font-size: 0.88rem; color: var(--muted); }
+.vps__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(18px, 2.8vh, 30px) clamp(18px, 3vw, 40px); }
 .vps__spec { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 12px; align-items: center; }
 .vps__icon { grid-row: span 2; font-size: 28px; color: var(--accent-text); }
 .vps__value { font-size: clamp(1.7rem, 2.8vw, 2.5rem); font-weight: 900; letter-spacing: -0.05em; line-height: 1; }
@@ -979,17 +1036,16 @@ body.paused *::after { animation-play-state: paused !important; }
 @keyframes blink { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
 
 /* ---------- Compartido o VPS ---------- */
-.share { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); max-width: 1240px; margin-inline: auto; gap: clamp(34px, 5vw, 76px); align-items: stretch; }
+.share { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); max-width: 1180px; margin-inline: auto; gap: clamp(34px, 5vw, 76px); align-items: stretch; }
 .share__card {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: clamp(20px, 2.8vh, 28px);
-  padding: clamp(26px, 3.4vh, 38px) clamp(22px, 2.8vw, 38px) clamp(28px, 3.6vh, 40px);
-  border-radius: 22px;
+  gap: clamp(12px, 1.8vh, 17px);
+  padding: clamp(20px, 2.8vh, 28px) clamp(20px, 2.2vw, 28px);
+  border-radius: 20px;
   background: var(--surface);
   box-shadow: inset 0 0 0 1px var(--border);
+  min-width: 0;
 }
 .share__card--vps { background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent-line); }
 .share__vs {
@@ -1000,43 +1056,31 @@ body.paused *::after { animation-play-state: paused !important; }
   font-size: 0.82rem; font-weight: 900; letter-spacing: 0.06em; color: var(--muted);
   z-index: 2;
 }
+.share__title { font-size: clamp(1.7rem, 2.6vw, 2.15rem); font-weight: 900; letter-spacing: -0.045em; line-height: 1; }
+.share__title--vps { color: var(--accent); }
 .share__art { width: 100%; display: flex; justify-content: center; }
-.share__art svg { width: min(100%, 320px); height: auto; }
-.share__legend {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin-top: -6px;
-  font-size: 0.86rem;
-  color: var(--muted);
-}
-.share__legend span { display: inline-flex; align-items: center; gap: 6px; }
-.share__swatch { width: 10px; height: 10px; border-radius: 3px; background: var(--elevated); box-shadow: inset 0 0 0 1px var(--border-strong); display: inline-block; }
-.share__swatch--hot { background: rgba(255, 120, 90, 0.22); box-shadow: inset 0 0 0 1px #FF8A6B; }
-.share__swatch--vps { background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
-.share__swatch--free { background: transparent; box-shadow: inset 0 0 0 1px var(--border); }
+.share__art svg { width: min(100%, 340px); height: auto; }
 .share__body { fill: var(--elevated); stroke: var(--border-strong); stroke-width: 2; }
 .share__body--vps { stroke: var(--accent-line); }
-.share__site { fill: var(--elevated); stroke: var(--border); stroke-width: 1; }
-.slide.active .share__site { animation: sitePulse 3.4s ease-in-out infinite; animation-delay: calc(var(--n) * 0.18s); }
+.share__site { fill: var(--surface); stroke: var(--border-strong); stroke-width: 1; }
 .share__site--hot { fill: rgba(255, 120, 90, 0.22); stroke: #FF8A6B; }
-.share__site--big { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; animation: none; }
-.share__slot { fill: none; stroke: var(--border); stroke-width: 1; stroke-dasharray: 3 4; }
+.share__site--big { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+.share__slot { fill: none; stroke: var(--border-strong); stroke-width: 1; stroke-dasharray: 3 4; }
 .share__quota { fill: var(--border); }
-.share__quota-fill { fill: #FF8A6B; opacity: 0.75; }
-.share__gauge { stroke: var(--border); stroke-width: 8; stroke-linecap: round; }
-.share__gauge-fill { stroke: var(--accent); stroke-width: 8; stroke-linecap: round; }
-@keyframes sitePulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
-.share__copy { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-.share__title { font-size: clamp(1.8rem, 2.8vw, 2.4rem); font-weight: 900; letter-spacing: -0.045em; line-height: 1; }
-.share__title--vps { color: var(--accent); }
-.share__line { font-size: clamp(1.04rem, 1.3vw, 1.2rem); color: var(--text-sec); font-weight: 650; line-height: 1.35; }
-.share__points { list-style: none; display: flex; flex-direction: column; align-items: stretch; gap: 10px; margin-top: 10px; width: 100%; max-width: 330px; margin-inline: auto; }
-.share__points li { font-size: clamp(0.98rem, 1.1vw, 1.08rem); color: var(--muted); padding-left: 16px; position: relative; line-height: 1.35; text-align: left; }
-.share__points li::before { content: ""; position: absolute; left: 0; top: 0.58em; width: 6px; height: 6px; border-radius: 50%; background: var(--muted); }
-.share__points--vps li::before { background: var(--accent); }
+.share__quota-fill { fill: #FF8A6B; opacity: 0.8; }
+.share__gauge { fill: var(--border); }
+.share__gauge-fill { fill: var(--accent); }
+.share__legend { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 14px; font-size: 0.82rem; color: var(--muted); }
+.share__legend span { display: inline-flex; align-items: center; gap: 6px; }
+.share__swatch { width: 10px; height: 10px; border-radius: 3px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border-strong); display: inline-block; }
+.share__swatch--hot { background: rgba(255, 120, 90, 0.22); box-shadow: inset 0 0 0 1px #FF8A6B; }
+.share__swatch--vps { background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+.share__swatch--free { background: transparent; box-shadow: inset 0 0 0 1px var(--border-strong); }
+.share__facts { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; }
+.share__facts li { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border-radius: 9px; background: var(--elevated); min-width: 0; }
+.share__card--vps .share__facts li { background: var(--surface); }
+.share__facts span { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+.share__facts b { font-size: 1.02rem; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* ---------- Proveedores ---------- */
 .stage--providers { gap: clamp(34px, 5vh, 58px); }
@@ -1258,23 +1302,49 @@ body.paused *::after { animation-play-state: paused !important; }
 
 /* ---------- SSH ---------- */
 .ssh { display: flex; flex-direction: column; align-items: center; gap: clamp(16px, 2.4vh, 28px); width: 100%; max-width: 1060px; margin-inline: auto; }
-.term__bar { display: flex; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--border); }
-.term__bar span { width: 9px; height: 9px; border-radius: 50%; background: var(--border-strong); }
-.term__bar span:first-child { background: #FF7B72; }
-.term__bar span:nth-child(2) { background: #E8B25C; }
-.term__bar span:nth-child(3) { background: #6BD59A; }
+.term__bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--border); }
+.term__bar > span:not(.term__badge) { width: 9px; height: 9px; border-radius: 50%; background: var(--border-strong); }
+.term__bar > span:not(.term__badge):first-child { background: #FF7B72; }
+.term__bar > span:not(.term__badge):nth-child(2) { background: #E8B25C; }
+.term__bar > span:not(.term__badge):nth-child(3) { background: #6BD59A; }
 .ssh__term { width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
 .term__code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: clamp(1.18rem, 1.7vw, 1.5rem); line-height: 1.5; color: var(--text); padding: 20px 24px; overflow: hidden; }
 .term__code--two {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  font-size: clamp(1rem, 1.42vw, 1.3rem);
-  line-height: 1.45;
-  padding: 14px 22px 16px;
+  gap: 6px;
+  font-size: var(--term-concept);
+  line-height: 1.5;
+  padding: 16px 22px 18px;
 }
 .term__line { display: block; white-space: nowrap; }
 .term__line--out { white-space: normal; overflow-wrap: anywhere; color: var(--muted); }
+.ssh__key {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 0 4px 1.4em;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--elevated);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+  min-width: 0;
+}
+.ssh__key code { flex: 1; min-width: 0; font-family: inherit; font-size: var(--term-key); color: var(--text-sec); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ssh__copy {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent-line);
+}
+.ssh__copy .icon { font-size: 14px; }
 .term__note { display: flex; gap: 7px; align-items: flex-start; padding: 0 22px 14px; font-size: 0.84rem; line-height: 1.4; color: var(--muted); }
 .term__note .icon { color: var(--accent-text); font-size: 15px; margin-top: 1px; flex: none; }
 .term__prompt { color: var(--accent); }
@@ -1350,21 +1420,22 @@ body.paused *::after { animation-play-state: paused !important; }
 .term__screen {
   padding: clamp(18px, 2.4vh, 26px) clamp(20px, 2.2vw, 30px);
   font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  font-size: clamp(0.98rem, 1.25vw, 1.12rem);
+  font-size: var(--term-practice);
   line-height: 1.46;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  gap: clamp(4px, 0.7vh, 8px);
+  gap: clamp(3px, 0.5vh, 6px);
   flex: 1;
   overflow: hidden;
 }
-.term__row { display: grid; grid-template-columns: 1.4em minmax(0, 1fr); gap: 0; min-height: 1.75em; align-items: center; opacity: 0; color: var(--text); }
+.term__row { display: grid; grid-template-columns: 1.4em minmax(0, 1fr); gap: 0; min-height: 1.64em; align-items: center; opacity: 0; color: var(--text); }
 .term__prompt { color: var(--accent); font-weight: 800; }
 .term__cmd { white-space: pre-wrap; overflow-wrap: normal; min-width: 0; }
 .term__row--file .term__cmd { color: var(--text-sec); }
 .term__row--out { color: var(--muted); }
 .term__row--out .term__cmd { font-size: 0.92em; overflow-wrap: anywhere; }
+.term__row--shell { color: var(--accent-text); font-weight: 700; }
 .slide.active .term__row { animation: termReveal 0.26s var(--ease) forwards; animation-delay: calc(var(--i) * 440ms + 0.2s); }
 .slide.active .term__row:not(:last-child) {
   animation-name: termReveal, termDim;
@@ -1452,45 +1523,48 @@ body.paused *::after { animation-play-state: paused !important; }
 .fw__port--closed .fw__num, .fw__port--closed .fw__state { color: var(--warn-ink); }
 
 /* ---------- CloudPanel ---------- */
-.panel { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr); gap: clamp(34px, 4.4vw, 62px); align-items: start; width: 100%; max-width: 1220px; margin-inline: auto; }
+.panel { display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.72fr); gap: clamp(34px, 4.4vw, 62px); align-items: stretch; width: 100%; max-width: 1220px; margin-inline: auto; }
 .panel__left { display: flex; flex-direction: column; gap: clamp(22px, 3.2vh, 32px); min-width: 0; }
-.panel__right { display: flex; flex-direction: column; gap: clamp(14px, 2vh, 20px); min-width: 0; }
+.panel__right { display: flex; flex-direction: column; justify-content: space-between; gap: clamp(14px, 2vh, 20px); min-width: 0; }
 .panel__facts { display: flex; flex-direction: column; gap: 12px; }
-.panel__reqs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 16px); }
+.panel__reqs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 18px); }
 .panel__req {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 2px 6px;
-  padding: clamp(12px, 1.8vh, 16px) clamp(12px, 1.4vw, 16px);
+  gap: 3px 7px;
+  padding: clamp(16px, 2.4vh, 22px) clamp(14px, 1.5vw, 18px);
   border-radius: 12px;
   background: var(--surface);
   box-shadow: inset 0 0 0 1px var(--border);
   min-width: 0;
 }
-.panel__req-icon { flex-basis: 100%; color: var(--accent-text); font-size: 22px; margin-bottom: 4px; }
-.panel__req b { font-size: clamp(1.7rem, 2.4vw, 2.1rem); font-weight: 900; letter-spacing: -0.05em; line-height: 1; }
-.panel__req > span { font-size: 0.95rem; font-weight: 800; color: var(--text-sec); }
-.panel__req small { flex-basis: 100%; font-size: 0.84rem; color: var(--muted); }
+.panel__req-icon { flex-basis: 100%; color: var(--accent-text); font-size: 24px; margin-bottom: 5px; }
+.panel__req b { font-size: clamp(2rem, 2.8vw, 2.5rem); font-weight: 900; letter-spacing: -0.05em; line-height: 1; }
+.panel__req > span { font-size: 1rem; font-weight: 800; color: var(--text-sec); }
+.panel__req small { flex-basis: 100%; font-size: 0.9rem; color: var(--muted); }
 .panel__os { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
 .panel__os b { font-size: 1.04rem; font-weight: 850; }
 .panel__os span { font-size: 0.9rem; color: var(--muted); }
-.panel__term { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: 0 18px 44px rgba(0,0,0,0.18); }
+.panel__term { flex: 1; display: flex; flex-direction: column; justify-content: space-between; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: 0 18px 44px rgba(0,0,0,0.18); }
 .panel__term .term__code { font-size: clamp(0.94rem, 1.1vw, 1.04rem); line-height: 1.75; }
-.panel__stack { border-top: 1px solid var(--border); padding: 11px 18px 14px; }
-.panel__stack-head { display: block; font-size: 0.86rem; font-weight: 750; color: var(--muted); }
-.panel__stack ul { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 14px; margin-top: 7px; }
-.panel__stack li { display: flex; align-items: center; gap: 7px; font-size: clamp(0.86rem, 0.96vw, 0.94rem); color: var(--text-sec); }
+.panel__term .term__code--tight { flex: 0 0 auto; }
+.panel__stack { border-top: 1px solid var(--border); padding: 14px 20px 18px; }
+.panel__stack-head { display: block; font-size: 0.92rem; font-weight: 750; color: var(--muted); }
+.panel__stack ul { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 18px; margin-top: 10px; }
+.panel__stack li { display: flex; align-items: center; gap: 8px; font-size: clamp(0.92rem, 1.05vw, 1rem); color: var(--text-sec); }
 .panel__stack-check { color: var(--accent); font-weight: 900; font-size: 0.95em; }
-.panel__access { display: flex; gap: 8px; align-items: flex-start; font-size: clamp(0.88rem, 0.96vw, 0.96rem); line-height: 1.45; color: var(--muted); }
-.panel__access .icon { color: var(--accent-text); font-size: 17px; margin-top: 1px; flex: none; }
-.browser { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; box-shadow: 0 26px 60px rgba(0,0,0,0.22); }
+.term__badge { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; font-size: 0.76rem; font-weight: 800; letter-spacing: 0.02em; color: var(--accent-text); }
+.term__badge .icon { font-size: 13px; }
+.browser { flex: 1; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; box-shadow: 0 26px 60px rgba(0,0,0,0.22); }
 .browser__bar { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--border); }
 .browser__dots { display: flex; gap: 5px; }
 .browser__dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--border-strong); }
 .browser__url { display: inline-flex; align-items: center; gap: 5px; font-size: 0.78rem; color: var(--muted); font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
-.browser__body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 16px; }
-.browser__brand { font-size: 1.35rem; font-weight: 900; letter-spacing: -0.04em; color: var(--accent); }
+.browser__body { flex: 1; padding: 18px 20px 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+.browser__brand { display: flex; align-items: center; gap: 9px; font-size: 1.35rem; font-weight: 900; letter-spacing: -0.04em; color: var(--accent); }
+.browser__logo { width: 26px; height: 26px; flex: none; }
+.term__comment { color: var(--muted); font-style: italic; }
 .browser__stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .panel__stat { background: var(--elevated); border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; }
 .panel__stat b { font-size: 1.2rem; display: flex; }
@@ -1502,28 +1576,52 @@ body.paused *::after { animation-play-state: paused !important; }
 .browser__ports { font-size: 0.82rem; color: var(--muted); display: inline-flex; align-items: center; gap: 5px; }
 
 /* ---------- WordPress ---------- */
-.stage--wp { gap: clamp(34px, 4.6vh, 52px); }
-.wp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.96fr); column-gap: clamp(48px, 6vw, 96px); align-items: center; width: 100%; max-width: 1150px; margin-inline: auto; }
-.wp__chart { display: flex; flex-direction: column; align-items: flex-start; gap: clamp(16px, 2.4vh, 22px); }
-.wp__pct-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 14px; }
-.wp__pct { font-size: clamp(3.2rem, 5.6vw, 4.8rem); font-weight: 900; letter-spacing: -0.06em; line-height: 0.88; color: var(--text); font-variant-numeric: tabular-nums; }
-.wp__pct small { font-size: 0.4em; color: var(--accent-text); margin-left: 4px; }
-.wp__pct-label { font-size: clamp(1rem, 1.2vw, 1.1rem); font-weight: 700; color: var(--text-sec); line-height: 1.3; max-width: 16ch; }
-.wp__waffle { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: clamp(3px, 0.36vw, 4px); width: min(100%, clamp(320px, 40vh, 430px)); }
-.wp__block { aspect-ratio: 1; border-radius: 3px; background: var(--border); }
-.wp__block.is-on { background: var(--accent); }
-.slide.active .wp__block { animation: wpIn 0.34s var(--ease) both; animation-delay: calc(var(--i) * 6ms); }
-@keyframes wpIn { from { opacity: 0; transform: scale(0.4); } to { opacity: 1; transform: none; } }
-.wp__legend { font-size: 0.86rem; color: var(--muted); }
-.wp__panel { display: flex; flex-direction: column; gap: clamp(24px, 3.4vh, 36px); }
-.wp__brandline { display: flex; align-items: center; gap: 16px; }
-.wp__mark { width: 52px; height: 52px; }
+.stage--wp { gap: clamp(38px, 5vh, 56px); }
+.wp { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); column-gap: clamp(40px, 6vw, 90px); align-items: stretch; width: 100%; max-width: 1080px; margin-inline: auto; }
+.wp__brand { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(8px, 1.2vh, 12px); padding: clamp(20px, 3vh, 30px) clamp(20px, 2.4vw, 30px); border-radius: 20px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); }
+.wp__mark { width: clamp(64px, 7.5vw, 88px); height: auto; }
 [data-theme="light"] .wp__mark { filter: invert(1); }
-.wp__brandline b { font-size: 1.64rem; letter-spacing: -0.03em; line-height: 1.1; }
-.wp__reasons { list-style: none; display: flex; flex-direction: column; gap: clamp(20px, 3vh, 28px); }
-.wp__reason { display: flex; align-items: flex-start; gap: 13px; font-size: clamp(1.04rem, 1.2vw, 1.15rem); line-height: 1.55; color: var(--text-sec); }
-.wp__reason .icon { color: var(--accent); margin-top: 0.24em; flex: none; }
+.wp__brand b { font-size: clamp(1.7rem, 2.4vw, 2.15rem); letter-spacing: -0.045em; line-height: 1; }
+.wp__chip { font-size: 0.94rem; font-weight: 800; padding: 6px 12px; border-radius: 999px; color: var(--accent-text); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent-line); }
+.wp__figure { display: flex; align-items: center; justify-content: center; gap: clamp(14px, 2vw, 24px); width: 100%; }
+.wp__pct { font-size: clamp(2.4rem, 4vw, 3.2rem); font-weight: 900; letter-spacing: -0.055em; line-height: 0.92; font-variant-numeric: tabular-nums; }
+.wp__pct small { font-size: 0.4em; color: var(--accent-text); margin-left: 3px; }
+.wp__waffle { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; width: min(46%, 158px); flex: none; }
+.wp__block { aspect-ratio: 1; border-radius: 2px; background: var(--border); }
+.wp__block.is-on { background: var(--accent); }
+.slide.active .wp__block { animation: wpIn 0.34s var(--ease) both; animation-delay: calc(var(--i) * 5ms); }
+@keyframes wpIn { from { opacity: 0; transform: scale(0.4); } to { opacity: 1; transform: none; } }
+.wp__reasons { list-style: none; display: flex; flex-direction: column; justify-content: space-between; height: 100%; gap: clamp(10px, 1.6vh, 18px); }
+.wp__reason { display: flex; align-items: flex-start; gap: 16px; }
+.wp__reason-icon { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: var(--accent-soft); color: var(--accent-text); font-size: 23px; }
+.wp__reason b { display: block; font-size: 1.2rem; font-weight: 850; letter-spacing: -0.02em; line-height: 1.2; }
+.wp__reason span { display: block; margin-top: 4px; font-size: 1rem; line-height: 1.45; color: var(--muted); }
 
+
+/* ---------- Cloudflare ---------- */
+.cf { display: flex; flex-direction: column; gap: clamp(20px, 3vh, 30px); width: 100%; max-width: 1080px; margin-inline: auto; }
+.cf__brand { display: flex; align-items: center; gap: 16px; padding: clamp(18px, 2.6vh, 24px) clamp(20px, 2.2vw, 28px); border-radius: 16px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); }
+.cf__logo { width: clamp(52px, 5.4vw, 64px); height: auto; flex: none; }
+.cf__name b { font-size: clamp(1.5rem, 2.1vw, 1.8rem); font-weight: 900; letter-spacing: -0.03em; }
+.cf__free { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px; font-size: 0.98rem; font-weight: 800; color: var(--accent-text); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent-line); white-space: nowrap; }
+.cf__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 18px); }
+.cf__item { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 12px; padding: clamp(20px, 3vh, 28px) clamp(16px, 1.6vw, 20px); border-radius: 14px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); }
+.cf__icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--accent-soft); color: var(--accent-text); font-size: 22px; }
+.cf__item b { font-size: 1.08rem; font-weight: 850; letter-spacing: -0.02em; }
+
+/* ---------- WordPress gratis ---------- */
+.wf { display: flex; flex-direction: column; justify-content: center; width: 100%; max-width: 1120px; margin-inline: auto; }
+.wf__cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 2.6vw, 32px); }
+.wf__card { display: flex; flex-direction: column; gap: 12px; padding: clamp(26px, 3.6vh, 36px) clamp(24px, 2.6vw, 34px); border-radius: 18px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); }
+.wf__card--org { box-shadow: inset 0 0 0 1px var(--accent-line); }
+.wf__card--com { box-shadow: inset 0 0 0 1px var(--warn-line); }
+.wf__top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.wf__label { font-size: 1rem; font-weight: 850; letter-spacing: 0.02em; color: var(--muted); }
+.wf__badge { font-size: 0.92rem; font-weight: 850; padding: 5px 12px; border-radius: 999px; white-space: nowrap; }
+.wf__card--org .wf__badge { color: var(--accent-text); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent-line); }
+.wf__card--com .wf__badge { color: var(--warn-ink); background: var(--warn-soft); box-shadow: inset 0 0 0 1px var(--warn-line); }
+.wf__head { font-size: clamp(1.6rem, 2.4vw, 2rem); font-weight: 900; letter-spacing: -0.04em; }
+.wf__text { font-size: 1.06rem; line-height: 1.55; color: var(--text-sec); }
 
 /* ---------- Costos ---------- */
 .tco { display: flex; flex-direction: column; gap: 4px; width: 100%; max-width: 1280px; margin-inline: auto; }
@@ -1789,14 +1887,25 @@ body.paused *::after { animation-play-state: paused !important; }
 
   .fw { grid-template-columns: 240px 1fr; gap: 22px; }
 
-  .panel { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 22px; }
-  .panel__req b { font-size: 1.4rem; }
+  .panel { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 22px; }
+  .panel__req { padding: 12px; }
+  .panel__req b { font-size: 1.7rem; }
+  .panel__stack li { font-size: 0.88rem; }
   .panel__term .term__code { font-size: 0.8rem; }
 
-  .wp { grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); column-gap: 30px; }
-  .wp__pct { font-size: clamp(2.6rem, 4.8vw, 3.6rem); }
-  .wp__waffle { width: min(100%, 300px); }
-  .wp__reason { font-size: 0.92rem; }
+  .cf__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cf__item { padding: 16px; }
+  .wf__cards { gap: 16px; }
+  .wf__card { padding: 20px; }
+  .wf__text { font-size: 1rem; }
+
+  .wp { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); column-gap: 26px; }
+  .wp__brand { padding: 20px 18px; gap: 8px; }
+  .wp__mark { width: 60px; }
+  .wp__pct { font-size: 2rem; }
+  .wp__waffle { width: min(48%, 132px); }
+  .wp__reason b { font-size: 1.08rem; }
+  .wp__reason span { font-size: 0.95rem; }
 
   .renew-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 22px; }
   .renew-list__head { display: grid; }
@@ -1822,7 +1931,7 @@ body.paused *::after { animation-play-state: paused !important; }
   .fail__head, .fail__row { grid-template-columns: 1fr; gap: 4px; }
   .fail__head span:last-child { display: none; }
   .ssh { max-width: none; }
-  .wp__waffle { width: min(100%, 360px); }
+  .fit__grid { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1909,7 +2018,7 @@ body.paused *::after { animation-play-state: paused !important; }
   <div class="slide-meta">
     <a class="ui-btn ui-btn--home" href="../../index.html" title="Volver al índice de lives" aria-label="Volver al índice de lives">← INICIO</a>
     <span class="practice-tag" id="practiceTag" hidden>PRÁCTICA · OPCIONAL</span>
-    <span id="slideCounter">01 / 29</span>
+    <span id="slideCounter">01 / 31</span>
     <button class="ui-btn" id="themeBtn" type="button" aria-label="Cambiar a tema claro">TEMA (T)</button>
     <button class="ui-btn ui-btn--help" id="helpBtn" type="button" aria-label="Ver atajos del deck">ATAJOS (M)</button>
   </div>
@@ -1928,40 +2037,50 @@ body.paused *::after { animation-play-state: paused !important; }
     </div>
   </section>
 
-  <!-- 02 · El hosting barato no es tan barato -->
-  <section class="slide" data-key="2" data-title="El hosting barato no es tan barato" aria-label="El hosting barato no es tan barato" data-source="Renovación anual de SiteGround GrowBig, HostGator Baby, Hostinger Unlimited y Vultr 2 GB, diciembre de 2026. Hostinger Unlimited renueva a $16,99/mes a 12 meses.">
-    <div class="stage">
+  <!-- 02 · Es para ti el hosting VPS -->
+  <section class="slide" data-key="2" data-title="Es para ti el hosting VPS" aria-label="Es para ti el hosting VPS" data-source="Criterios editoriales del live. Las cifras de costo se verifican en FUENTES.md.">
+    <div class="stage stage--fit">
       <div class="head head--center">
-        <h2 class="title anim">El hosting barato no es tan barato</h2>
-        <p class="sub anim d1">La promo dura un año; la renovación, cinco. De mayor a menor.</p>
+        <h2 class="title anim">¿Es para ti el hosting VPS?</h2>
+        <p class="sub anim d1">Cuatro señales claras para decidir sin adornos.</p>
       </div><!--head-end-->
       <div class="stage__body">
 
-      <div class="stats">
-        <div class="stat anim d2">
-          
-          <span class="stat__value">$359,88</span>
-          <span class="stat__label">SiteGround GrowBig</span>
-          <span class="stat__note">$29,99 × 12</span>
-        </div>
-        <div class="stat anim d3">
-          
-          <span class="stat__value">$226,68</span>
-          <span class="stat__label">HostGator Baby</span>
-          <span class="stat__note">$18,89 × 12</span>
-        </div>
-        <div class="stat anim d4">
-          
-          <span class="stat__value">$203,88</span>
-          <span class="stat__label">Hostinger Unlimited</span>
-          <span class="stat__note">$16,99 × 12</span>
-        </div>
-        <div class="stat stat--vps anim d4">
-          <svg class="icon stat__crown" aria-hidden="true"><use href="#i-crown"></use></svg>
-          <span class="stat__value">$144</span>
-          <span class="stat__label">Vultr · 2 GB</span>
-          <span class="stat__note">$12 × 12</span>
-        </div>
+      <div class="fit">
+        <ul class="fit__grid">
+        <li class="fit__card anim d1">
+          <span class="fit__icon"><svg class="icon" aria-hidden="true"><use href="#i-compass"></use></svg></span>
+          <span class="fit__copy">
+            <b>Quieres aprender</b>
+            <span>Vas a tocar el servidor y entender qué pasa.</span>
+          </span>
+        </li>
+        <li class="fit__card anim d2">
+          <span class="fit__icon"><svg class="icon" aria-hidden="true"><use href="#i-wallet"></use></svg></span>
+          <span class="fit__copy">
+            <b>Quieres ahorrar</b>
+            <span>Un VPS puede costar menos que varios compartidos.</span>
+          </span>
+        </li>
+        <li class="fit__card anim d3">
+          <span class="fit__icon"><svg class="icon" aria-hidden="true"><use href="#i-layout-dashboard"></use></svg></span>
+          <span class="fit__copy">
+            <b>Quieres mejores sitios</b>
+            <span>Recursos dedicados y margen para crecer.</span>
+          </span>
+        </li>
+        <li class="fit__card anim d4">
+          <span class="fit__icon"><svg class="icon" aria-hidden="true"><use href="#i-gauge"></use></svg></span>
+          <span class="fit__copy">
+            <b>Quieres tener el control</b>
+            <span>Tú decides el software, el correo y los respaldos.</span>
+          </span>
+        </li>
+        </ul>
+        <p class="fit__note anim d4">
+          <span class="fit__note-icon"><svg class="icon" aria-hidden="true"><use href="#i-triangle-exclamation-point"></use></svg></span>
+          <span>No es para todo el mundo: si no quieres administrar nada, el hosting compartido sigue siendo mejor.</span>
+        </p>
       </div>
       </div>
     </div>
@@ -1977,7 +2096,7 @@ body.paused *::after { animation-play-state: paused !important; }
       <div class="stage__body">
 
       <div class="routewrap anim d2">
-        <svg id="routeSvg" class="route" viewBox="0 0 1140 370" role="img" aria-label="Ruta de ocho etapas: dominio, DNS, llave SSH, VPS, firewall, panel, WordPress y correo próximamente">
+        <svg id="routeSvg" class="route" viewBox="0 0 1140 370" role="img" aria-label="Ruta de 8 etapas: Dominio, DNS, Llave SSH, Firewall, VPS / Servidor web, Panel, WordPress, Correo">
           <path id="routePath" class="route__base" d="M120 90 H1020 C1080 90 1080 270 1020 270 H120"></path>
           <g class="stop" transform="translate(120,90)" data-cx="120" data-cy="90">
             <g class="stop__grow">
@@ -2093,8 +2212,47 @@ body.paused *::after { animation-play-state: paused !important; }
     </div>
   </section>
 
-  <!-- 05 · No estoy en contra del compartido -->
-  <section class="slide" data-key="5" data-title="No estoy en contra del compartido" aria-label="No estoy en contra del compartido" data-source="Comparación editorial de hosting compartido y VPS, diciembre de 2026.">
+  <!-- 05 · El hosting barato no es tan barato -->
+  <section class="slide" data-key="5" data-title="El hosting barato no es tan barato" aria-label="El hosting barato no es tan barato" data-source="Renovación anual de SiteGround GrowBig, HostGator Baby, Hostinger Unlimited y Vultr 2 GB, diciembre de 2026. Hostinger Unlimited renueva a $16,99/mes a 12 meses.">
+    <div class="stage">
+      <div class="head head--center">
+        <h2 class="title anim">El hosting barato no es tan barato</h2>
+        <p class="sub anim d1">La promo dura un año; la renovación, cinco. De mayor a menor.</p>
+      </div><!--head-end-->
+      <div class="stage__body">
+
+      <div class="stats stats--4">
+        <div class="stat anim d2">
+          
+          <span class="stat__value">$359,88</span>
+          <span class="stat__label">SiteGround GrowBig</span>
+          <span class="stat__note">$29,99 × 12</span>
+        </div>
+        <div class="stat anim d3">
+          
+          <span class="stat__value">$226,68</span>
+          <span class="stat__label">HostGator Baby</span>
+          <span class="stat__note">$18,89 × 12</span>
+        </div>
+        <div class="stat anim d4">
+          
+          <span class="stat__value">$203,88</span>
+          <span class="stat__label">Hostinger Unlimited</span>
+          <span class="stat__note">$16,99 × 12</span>
+        </div>
+        <div class="stat stat--vps anim d4">
+          <svg class="icon stat__crown" aria-hidden="true"><use href="#i-crown"></use></svg>
+          <span class="stat__value">$144</span>
+          <span class="stat__label">Vultr · 2 GB</span>
+          <span class="stat__note">$12 × 12</span>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 · No estoy en contra del compartido -->
+  <section class="slide" data-key="6" data-title="No estoy en contra del compartido" aria-label="No estoy en contra del compartido" data-source="Comparación editorial de hosting compartido y VPS, diciembre de 2026.">
     <div class="stage">
       <div class="head head--center">
         <h2 class="title anim">No estoy en contra del compartido</h2>
@@ -2120,8 +2278,8 @@ body.paused *::after { animation-play-state: paused !important; }
     </div>
   </section>
 
-  <!-- 06 · Veredicto -->
-  <section class="slide" data-key="6" data-title="Veredicto" aria-label="Veredicto" data-source="Renovaciones y precios mensuales de las láminas anteriores, diciembre de 2026.">
+  <!-- 07 · Veredicto -->
+  <section class="slide" data-key="7" data-title="Veredicto" aria-label="Veredicto" data-source="Renovaciones y precios mensuales de las láminas anteriores, diciembre de 2026.">
     <div class="stage">
       <div class="head head--center">
         <h2 class="title anim">La decisión no es de marca</h2>
@@ -2168,8 +2326,8 @@ body.paused *::after { animation-play-state: paused !important; }
     </div>
   </section>
 
-  <!-- 07 · El dominio -->
-  <section class="slide" data-key="7" data-title="El dominio" aria-label="El dominio" data-source="Anatomía de una URL y registro de dominios. Ejemplo ilustrativo: tusitioweb.com, diciembre de 2026.">
+  <!-- 08 · El dominio -->
+  <section class="slide" data-key="8" data-title="El dominio" aria-label="El dominio" data-source="Anatomía de una URL y registro de dominios. Ejemplo ilustrativo: tusitioweb.com, diciembre de 2026.">
     <div class="stage">
       <div class="head head--center">
         <h2 class="title anim">El dominio es tu dirección</h2>
@@ -2197,8 +2355,8 @@ body.paused *::after { animation-play-state: paused !important; }
     </div>
   </section>
 
-  <!-- 08 · El DNS -->
-  <section class="slide" data-key="8" data-title="El DNS" aria-label="El DNS" data-source="Ejemplo de zona DNS en Cloudflare. Dominio e IP de documentación, diciembre de 2026.">
+  <!-- 09 · El DNS -->
+  <section class="slide" data-key="9" data-title="El DNS" aria-label="El DNS" data-source="Ejemplo de zona DNS en Cloudflare. Dominio e IP de documentación, diciembre de 2026.">
     <div class="stage">
       <div class="head head--center">
         <h2 class="title anim">El DNS traduce el nombre</h2>
@@ -2271,8 +2429,56 @@ body.paused *::after { animation-play-state: paused !important; }
     </div>
   </section>
 
-  <!-- 09 · El hosting -->
-  <section class="slide" data-key="9" data-title="El hosting" aria-label="El hosting" data-source="CloudPanel y estructura de un sitio WordPress. Ejemplo ilustrativo, diciembre de 2026.">
+  <!-- 10 · Cloudflare -->
+  <section class="slide" data-key="0" data-title="Cloudflare" aria-label="Cloudflare" data-source="Cloudflare: DNS, proxy, WAF, CDN, SSL y plan gratis. cloudflare.com/plans y developers.cloudflare.com, diciembre de 2026.">
+    <div class="stage">
+      <div class="head head--center">
+        <h2 class="title anim">Cloudflare administra el dominio</h2>
+        <p class="sub anim d1">DNS en minutos, proxy que oculta la IP y WAF que filtra ataques antes del VPS.</p>
+      </div><!--head-end-->
+      <div class="stage__body">
+
+      <div class="cf">
+        <div class="cf__brand anim d2">
+          <img class="cf__logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDI0IDEwMjQiPgogICA8Y2lyY2xlIGN4PSI1MTIiIGN5PSI1MTIiIHI9IjUxMiIgc3R5bGU9ImZpbGw6I2YzODAyMCIvPgogICA8cGF0aCBkPSJNNjIwIDYwMi4wN2MzLjUzLTEyLjE0IDIuMTgtMjMuMjYtMy43Mi0zMS41MS01LjM4LTcuNTgtMTQuNDgtMTItMjUuNDMtMTIuNDdsLTIwNy40NC0yLjY5YTMuNzQgMy43NCAwIDAgMS0zLjE5LTEuNzEgNC42NSA0LjY1IDAgMCAxLS41LTMuNzIgNS43NSA1Ljc1IDAgMCAxIDQuODgtMy43NGwyMDkuMy0yLjY5YzI0LjgtMS4xNyA1MS43NS0yMS4yNSA2MS4xOC00NS44NWwxMi0zMS4xOGE2LjQ5IDYuNDkgMCAwIDAgLjM1LTQgMTM2LjI4IDEzNi4yOCAwIDAgMC0yNjItMTQgNjEuMjggNjEuMjggMCAwIDAtOTcuNzUgNDIuOCA2NC4yNyA2NC4yNyAwIDAgMCAxLjUyIDIxLjQyIDg3LjA2IDg3LjA2IDAgMCAwLTg0LjYgODcuMTMgMTA2Ljg4IDEwNi44OCAwIDAgMCAuODQgMTIuNjMgNC4xOCA0LjE4IDAgMCAwIDQgMy41M2gzODIuODRhNS4yMiA1LjIyIDAgMCAwIDQuODctMy43MmwyLjg1LTEwLjIzem02Ni0xMzMuMjlhNDAuNjkgNDAuNjkgMCAwIDAtNS43MS4yNyAzLjQxIDMuNDEgMCAwIDAtMyAyLjM0bC04LjA5IDI4LjE0Yy0zLjUzIDEyLjE0LTIuMiAyMy4yNiAzLjcgMzEuNTQgNS40IDcuNTggMTQuNTEgMTEuOTMgMjUuNDYgMTIuNDVsNDQuMTcgMi43MWEzLjcgMy43IDAgMCAxIDMuMTggMS42OCA0Ljg3IDQuODcgMCAwIDEgLjUxIDMuNzQgNS43MyA1LjczIDAgMCAxLTQuODkgMy43MmwtNDYgMi42OWMtMjQuOTQgMS4xNy01MS43MSAyMS4yNC02MS4xNiA0NS44NmwtMy4zNyA4LjU5YTIuNDQgMi40NCAwIDAgMCAyLjM2IDMuMzloMTU4LjA4YTQuMTYgNC4xNiAwIDAgMCA0LTMgMTE1LjU1IDExNS41NSAwIDAgMCA0LjIxLTMwLjY3Qzc5OS41IDUxOS44NiA3NDguNTkgNDY5IDY4Ni4wNyA0NjkiIHN0eWxlPSJmaWxsOiNmZmYiLz4KPC9zdmc+Cg==" alt="Cloudflare" />
+          <div class="cf__name">
+            <b>Cloudflare</b>
+          </div>
+          <span class="cf__free"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Plan gratis</span>
+        </div>
+        <div class="cf__grid">
+        <article class="cf__item anim d2">
+          <span class="cf__icon"><svg class="icon" aria-hidden="true"><use href="#i-zap"></use></svg></span>
+          <b>DNS en minutos</b>
+        </article>
+        <article class="cf__item anim d3">
+          <span class="cf__icon"><svg class="icon" aria-hidden="true"><use href="#i-shield-check"></use></svg></span>
+          <b>WAF incluido</b>
+        </article>
+        <article class="cf__item anim d4">
+          <span class="cf__icon"><svg class="icon" aria-hidden="true"><use href="#i-cloud-off"></use></svg></span>
+          <b>IP oculta</b>
+        </article>
+        <article class="cf__item anim d4">
+          <span class="cf__icon"><svg class="icon" aria-hidden="true"><use href="#i-globe"></use></svg></span>
+          <b>CDN global</b>
+        </article>
+        <article class="cf__item anim d4">
+          <span class="cf__icon"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg></span>
+          <b>SSL gratis</b>
+        </article>
+        <article class="cf__item anim d4">
+          <span class="cf__icon"><svg class="icon" aria-hidden="true"><use href="#i-layout-dashboard"></use></svg></span>
+          <b>Reglas y caché</b>
+        </article>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 · El hosting -->
+  <section class="slide" data-key="q" data-title="El hosting" aria-label="El hosting" data-source="CloudPanel y estructura de un sitio WordPress. Ejemplo ilustrativo, diciembre de 2026.">
     <div class="stage">
       <div class="head head--center">
         <h2 class="title anim">El hosting es la casa</h2>
@@ -2319,59 +2525,69 @@ body.paused *::after { animation-play-state: paused !important; }
     </div>
   </section>
 
-  <!-- 10 · Alquilas una máquina -->
-  <section class="slide" data-key="0" data-title="Alquilas una máquina" aria-label="Alquilas una máquina" data-source="Precios de Vultr, DigitalOcean y Hetzner, diciembre de 2026.">
-    <div class="stage stage--req">
+  <!-- 12 · Alquilas una máquina -->
+  <section class="slide" data-key="w" data-title="Alquilas una máquina" aria-label="Alquilas una máquina" data-source="Vultr vhf-1c-2gb: 1 vCPU, 2 GB, 64 GB NVMe y 2 TB de transferencia, diciembre de 2026. La IP 203.0.113.10 es de documentación.">
+    <div class="stage">
       <div class="head head--center">
         <h2 class="title anim">Alquilas una máquina</h2>
-        <p class="sub anim d1">No compras hardware: pagas por mes CPU, RAM, disco, red y una IP.</p>
+        <p class="sub anim d1">Pagas por CPU, RAM, disco, red e IP. Una máquina solo para ti, siempre encendida.</p>
       </div><!--head-end-->
       <div class="stage__body">
 
-      <ul class="req__list">
-        <li class="req__item anim d1" style="--i:0">
-          <span class="req__icon"><svg class="icon" aria-hidden="true"><use href="#i-cpu"></use></svg></span>
-          <span class="req__copy">
-            <b>CPU</b>
-            <span>Cuántos núcleos</span>
-          </span>
-        </li>
-        <li class="req__item anim d2" style="--i:1">
-          <span class="req__icon"><svg class="icon" aria-hidden="true"><use href="#i-memory-stick"></use></svg></span>
-          <span class="req__copy">
-            <b>RAM</b>
-            <span>Cuánta memoria</span>
-          </span>
-        </li>
-        <li class="req__item anim d3" style="--i:2">
-          <span class="req__icon"><svg class="icon" aria-hidden="true"><use href="#i-hard-drive"></use></svg></span>
-          <span class="req__copy">
-            <b>Disco</b>
-            <span>NVMe o SSD</span>
-          </span>
-        </li>
-        <li class="req__item anim d4" style="--i:3">
-          <span class="req__icon"><svg class="icon" aria-hidden="true"><use href="#i-network"></use></svg></span>
-          <span class="req__copy">
-            <b>Red</b>
-            <span>Tráfico incluido</span>
-          </span>
-        </li>
-        <li class="req__item anim d4" style="--i:4">
-          <span class="req__icon"><svg class="icon" aria-hidden="true"><use href="#i-map-pin"></use></svg></span>
-          <span class="req__copy">
-            <b>IP</b>
-            <span>Una dirección propia</span>
-          </span>
-        </li>
-      </ul>
-      <p class="specs__note anim d4">Se paga por mes. No hay hardware que comprar.</p>
+      <div class="vps">
+        <div class="vps__specs">
+          <div class="vps__ip anim d1"><svg class="icon" aria-hidden="true"><use href="#i-map-pin"></use></svg> <span>IP</span> <b>203.0.113.10</b></div>
+          <div class="vps__grid">
+          <div class="vps__spec anim d1">
+            <span class="vps__icon"><svg class="icon" aria-hidden="true"><use href="#i-cpu"></use></svg></span>
+            <span class="vps__value">1 <small>vCPU</small></span>
+            <span class="vps__label">Procesador</span>
+          </div>
+          <div class="vps__spec anim d2">
+            <span class="vps__icon"><svg class="icon" aria-hidden="true"><use href="#i-memory-stick"></use></svg></span>
+            <span class="vps__value">2 <small>GB</small></span>
+            <span class="vps__label">Memoria</span>
+          </div>
+          <div class="vps__spec anim d3">
+            <span class="vps__icon"><svg class="icon" aria-hidden="true"><use href="#i-hard-drive"></use></svg></span>
+            <span class="vps__value">64 <small>GB NVMe</small></span>
+            <span class="vps__label">Disco</span>
+          </div>
+          <div class="vps__spec anim d4">
+            <span class="vps__icon"><svg class="icon" aria-hidden="true"><use href="#i-network"></use></svg></span>
+            <span class="vps__value">2 <small>TB</small></span>
+            <span class="vps__label">Red</span>
+          </div>
+          </div>
+          <div class="vps__term anim d4">
+            <div class="vps__term-bar"><span></span><span></span><span></span><em>root@my-vps-hosting</em></div>
+            <div class="vps__term-body">
+              <div class="vps__term-line"><span class="vps__prompt">root@my-vps-hosting:~#</span> <span>uptime</span></div>
+              <div class="vps__term-line vps__term-line--out"><span class="vps__up">up 27 days</span> · root · 24/7<span class="vps__cursor" aria-hidden="true"></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="vps__art anim d2">
+          <svg viewBox="0 0 300 330" role="img" aria-label="Servidor VPS de torre encendido">
+            <rect class="srv__body" x="58" y="18" width="184" height="294" rx="18"></rect>
+            <rect class="srv__unit" x="80" y="44" width="140" height="54" rx="8"></rect>
+            <rect class="srv__unit srv__unit--accent" x="80" y="112" width="140" height="54" rx="8"></rect>
+            <rect class="srv__unit" x="80" y="180" width="140" height="54" rx="8"></rect>
+            <rect class="srv__screen" x="80" y="248" width="140" height="38" rx="6"></rect>
+            <circle class="srv__light srv__light--1" cx="98" cy="70" r="4"></circle>
+            <circle class="srv__light srv__light--2" cx="98" cy="138" r="4"></circle>
+            <circle class="srv__light srv__light--3" cx="98" cy="206" r="4"></circle>
+            <path class="srv__line" d="M112 70h88M112 138h88M112 206h88"></path>
+            <path class="srv__signal" d="M120 267h18l10-8 10 16 10-8h32"></path>
+          </svg>
+        </div>
+      </div>
       </div>
     </div>
   </section>
 
-  <!-- 11 · El VPS es diferente -->
-  <section class="slide" data-key="q" data-title="El VPS es diferente" aria-label="El VPS es diferente" data-source="Renovación de compartidos y precio mensual de VPS, diciembre de 2026. Hetzner no tiene plan de 1 GB; su mínimo es 2 GB. Sin IVA.">
+  <!-- 13 · El VPS es diferente -->
+  <section class="slide" data-key="e" data-title="El VPS es diferente" aria-label="El VPS es diferente" data-source="Renovación de compartidos y precio mensual de VPS, diciembre de 2026. Hetzner no tiene plan de 1 GB; su mínimo es 2 GB. Sin IVA.">
     <div class="stage">
       <div class="head head--center">
         <h2 class="title anim">El VPS es diferente</h2>
@@ -2556,8 +2772,8 @@ body.paused *::after { animation-play-state: paused !important; }
     </div>
   </section>
 
-  <!-- 12 · El VPS no solo es más económico -->
-  <section class="slide" data-key="w" data-title="El VPS no solo es más económico" aria-label="El VPS no solo es más económico" data-source="Estimación editorial de rendimiento relativo, diciembre de 2026. VPS de $12 = 100 %. No es un benchmark.">
+  <!-- 14 · El VPS no solo es más económico -->
+  <section class="slide" data-key="r" data-title="El VPS no solo es más económico" aria-label="El VPS no solo es más económico" data-source="Estimación editorial de rendimiento relativo, diciembre de 2026. VPS de $12 = 100 %. No es un benchmark.">
     <div class="stage">
       <div class="head head--center">
         <h2 class="title anim">El VPS no solo es más económico</h2>
@@ -2652,141 +2868,69 @@ body.paused *::after { animation-play-state: paused !important; }
     </div>
   </section>
 
-  <!-- 13 · Qué es un VPS -->
-  <section class="slide" data-key="e" data-title="Qué es un VPS" aria-label="Qué es un VPS" data-source="Vultr vhf-1c-2gb, diciembre de 2026. La IP 203.0.113.10 es de documentación.">
-    <div class="stage">
-      <div class="head head--center">
-        <h2 class="title anim">Una computadora que no duerme</h2>
-        <p class="sub anim d1">Una máquina solo para ti, con IP propia y acceso root.</p>
-      </div><!--head-end-->
-      <div class="stage__body">
-
-      <div class="vps">
-        <div class="vps__specs">
-          <div class="vps__ip anim d1"><svg class="icon" aria-hidden="true"><use href="#i-map-pin"></use></svg> <span>IP</span> <b>203.0.113.10</b></div>
-          <div class="vps__grid">
-          <div class="vps__spec anim d1">
-            <span class="vps__icon"><svg class="icon" aria-hidden="true"><use href="#i-cpu"></use></svg></span>
-            <span class="vps__value">1 <small>vCPU</small></span>
-            <span class="vps__label">Procesador</span>
-          </div>
-          <div class="vps__spec anim d2">
-            <span class="vps__icon"><svg class="icon" aria-hidden="true"><use href="#i-memory-stick"></use></svg></span>
-            <span class="vps__value">2 <small>GB</small></span>
-            <span class="vps__label">Memoria</span>
-          </div>
-          <div class="vps__spec anim d3">
-            <span class="vps__icon"><svg class="icon" aria-hidden="true"><use href="#i-hard-drive"></use></svg></span>
-            <span class="vps__value">64 <small>GB NVMe</small></span>
-            <span class="vps__label">Disco</span>
-          </div>
-          <div class="vps__spec anim d4">
-            <span class="vps__icon"><svg class="icon" aria-hidden="true"><use href="#i-network"></use></svg></span>
-            <span class="vps__value">2 <small>TB</small></span>
-            <span class="vps__label">Red</span>
-          </div>
-          </div>
-          <div class="vps__term anim d4">
-            <div class="vps__term-bar"><span></span><span></span><span></span><em>root@vps</em></div>
-            <div class="vps__term-body">
-              <div class="vps__term-line"><span class="vps__prompt">root@vps:~#</span> <span>uptime</span></div>
-              <div class="vps__term-line vps__term-line--out"><span class="vps__up">up 27 days</span> · root · 24/7<span class="vps__cursor" aria-hidden="true"></span></div>
-            </div>
-          </div>
-        </div>
-        <div class="vps__art anim d2">
-          <svg viewBox="0 0 300 330" role="img" aria-label="Servidor VPS de torre encendido">
-            <rect class="srv__body" x="58" y="18" width="184" height="294" rx="18"></rect>
-            <rect class="srv__unit" x="80" y="44" width="140" height="54" rx="8"></rect>
-            <rect class="srv__unit srv__unit--accent" x="80" y="112" width="140" height="54" rx="8"></rect>
-            <rect class="srv__unit" x="80" y="180" width="140" height="54" rx="8"></rect>
-            <rect class="srv__screen" x="80" y="248" width="140" height="38" rx="6"></rect>
-            <circle class="srv__light srv__light--1" cx="98" cy="70" r="4"></circle>
-            <circle class="srv__light srv__light--2" cx="98" cy="138" r="4"></circle>
-            <circle class="srv__light srv__light--3" cx="98" cy="206" r="4"></circle>
-            <path class="srv__line" d="M112 70h88M112 138h88M112 206h88"></path>
-            <path class="srv__signal" d="M120 267h18l10-8 10 16 10-8h32"></path>
-          </svg>
-        </div>
-      </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 14 · Compartido o VPS -->
-  <section class="slide" data-key="r" data-title="Compartido o VPS" aria-label="Compartido o VPS">
+  <!-- 15 · Compartido o VPS -->
+  <section class="slide" data-key="y" data-title="Compartido o VPS" aria-label="Compartido o VPS">
     <div class="stage">
       <div class="head head--center">
         <h2 class="title anim">Compartido o VPS</h2>
-        <p class="sub anim d1">En compartido, tu web compite por CPU y RAM. En un VPS, esos recursos son tuyos.</p>
+        <p class="sub anim d1">Compartido: tu web compite por CPU y RAM; si un vecino consume, espera. VPS: son tuyos.</p>
       </div><!--head-end-->
       <div class="stage__body">
 
       <div class="share">
         <article class="share__card share__card--shared anim d2">
+          <h3 class="share__title">Compartido</h3>
           <div class="share__art">
-            <svg viewBox="0 0 370 250" role="img" aria-label="Un servidor con muchos sitios pequeños compitiendo por la misma cuota">
-              <rect class="share__body" x="38" y="24" width="294" height="202" rx="18"></rect>
-              <rect class="share__site" x="78" y="74" width="42" height="42" rx="8" style="--n:0"></rect>
-              <rect class="share__site" x="136" y="74" width="42" height="42" rx="8" style="--n:1"></rect>
-              <rect class="share__site" x="194" y="74" width="42" height="42" rx="8" style="--n:2"></rect>
-              <rect class="share__site" x="252" y="74" width="42" height="42" rx="8" style="--n:3"></rect>
-              <rect class="share__site" x="78" y="134" width="42" height="42" rx="8" style="--n:4"></rect>
-              <rect class="share__site share__site--hot" x="136" y="134" width="42" height="42" rx="8" style="--n:5"></rect>
-              <rect class="share__site" x="194" y="134" width="42" height="42" rx="8" style="--n:6"></rect>
-              <rect class="share__site" x="252" y="134" width="42" height="42" rx="8" style="--n:7"></rect>
-              <rect class="share__quota" x="78" y="184" width="214" height="12" rx="6"></rect>
-              <rect class="share__quota-fill" x="78" y="184" width="196" height="12" rx="6"></rect>
-            </svg>
-          </div>
-          <div class="share__legend">
-            <span><i class="share__swatch share__swatch--hot"></i>Tu web</span>
-            <span><i class="share__swatch"></i>Otros sitios</span>
-          </div>
-          <div class="share__copy">
-            <h3 class="share__title">Compartido</h3>
-            <p class="share__line">Muchos sitios, una cuota.</p>
-            <ul class="share__points">
-              <li>Tu web compite por CPU y RAM</li>
-              <li>Si otro sitio consume, tu web espera</li>
-            </ul>
-          </div>
+            <svg viewBox="0 0 360 150" role="img" aria-label="Ocho sitios comparten la misma cuota de CPU y RAM; tu web compite con los demás">
+              <rect class="share__body" x="26" y="10" width="308" height="130" rx="14"></rect>
+              <rect class="share__site" x="62" y="30" width="46" height="34" rx="7"></rect>
+              <rect class="share__site share__site--hot" x="124" y="30" width="46" height="34" rx="7"></rect>
+              <rect class="share__site" x="186" y="30" width="46" height="34" rx="7"></rect>
+              <rect class="share__site" x="248" y="30" width="46" height="34" rx="7"></rect>
+              <rect class="share__site" x="62" y="78" width="46" height="34" rx="7"></rect>
+              <rect class="share__site" x="124" y="78" width="46" height="34" rx="7"></rect>
+              <rect class="share__site" x="186" y="78" width="46" height="34" rx="7"></rect>
+              <rect class="share__site" x="248" y="78" width="46" height="34" rx="7"></rect>
+              <rect class="share__quota" x="62" y="118" width="232" height="8" rx="4"></rect>
+              <rect class="share__quota-fill" x="62" y="118" width="232" height="8" rx="4"></rect>
+            </svg></div>
+          <div class="share__legend"><span><i class="share__swatch share__swatch--hot"></i>Tu web</span><span><i class="share__swatch"></i>Otros sitios</span></div>
+          <ul class="share__facts">
+              <li><span>CPU</span><b>Compartida</b></li>
+              <li><span>RAM</span><b>Compartida</b></li>
+              <li><span>IP</span><b>Compartida</b></li>
+          </ul>
         </article>
         <span class="share__vs" aria-hidden="true">VS</span>
         <article class="share__card share__card--vps anim d3">
+          <h3 class="share__title share__title--vps">VPS</h3>
           <div class="share__art">
-            <svg viewBox="0 0 370 250" role="img" aria-label="Un servidor con un sitio grande y recursos libres para ti">
-              <rect class="share__body share__body--vps" x="38" y="24" width="294" height="202" rx="18"></rect>
-              <rect class="share__site share__site--big" x="78" y="58" width="150" height="94" rx="12"></rect>
-              <rect class="share__slot" x="78" y="186" width="30" height="30" rx="6"></rect>
-              <rect class="share__slot" x="120" y="186" width="30" height="30" rx="6"></rect>
-              <rect class="share__slot" x="162" y="186" width="30" height="30" rx="6"></rect>
-              <rect class="share__slot" x="204" y="186" width="30" height="30" rx="6"></rect>
-              <rect class="share__slot" x="246" y="186" width="30" height="30" rx="6"></rect>
-              <path class="share__gauge" d="M78 184h214"></path>
-              <path class="share__gauge-fill" d="M78 184h82"></path>
-            </svg>
-          </div>
-          <div class="share__legend">
-            <span><i class="share__swatch share__swatch--vps"></i>Tu web</span>
-            <span><i class="share__swatch share__swatch--free"></i>Recursos libres</span>
-          </div>
-          <div class="share__copy">
-            <h3 class="share__title share__title--vps">VPS</h3>
-            <p class="share__line">Tu máquina, tus recursos.</p>
-            <ul class="share__points share__points--vps">
-              <li>CPU y RAM reservadas para ti</li>
-              <li>Tú decides qué corre</li>
-            </ul>
-          </div>
+            <svg viewBox="0 0 360 150" role="img" aria-label="Una máquina con CPU y RAM reservadas para tu web, con capacidad libre">
+              <rect class="share__body share__body--vps" x="26" y="10" width="308" height="130" rx="14"></rect>
+              <rect class="share__site share__site--big" x="62" y="30" width="126" height="82" rx="10"></rect>
+              <rect class="share__slot" x="212" y="42" width="26" height="26" rx="5"></rect>
+              <rect class="share__slot" x="246" y="42" width="26" height="26" rx="5"></rect>
+              <rect class="share__slot" x="280" y="42" width="26" height="26" rx="5"></rect>
+              <rect class="share__slot" x="212" y="76" width="26" height="26" rx="5"></rect>
+              <rect class="share__slot" x="246" y="76" width="26" height="26" rx="5"></rect>
+              <rect class="share__slot" x="280" y="76" width="26" height="26" rx="5"></rect>
+              <rect class="share__gauge" x="62" y="118" width="232" height="8" rx="4"></rect>
+              <rect class="share__gauge-fill" x="62" y="118" width="72" height="8" rx="4"></rect>
+            </svg></div>
+          <div class="share__legend"><span><i class="share__swatch share__swatch--vps"></i>Tu web</span><span><i class="share__swatch share__swatch--free"></i>Capacidad libre</span></div>
+          <ul class="share__facts">
+              <li><span>CPU</span><b>1 vCPU</b></li>
+              <li><span>RAM</span><b>2 GB</b></li>
+              <li><span>IP</span><b>Propia</b></li>
+          </ul>
         </article>
       </div>
       </div>
     </div>
   </section>
 
-  <!-- 15 · Tres VPS, tres facturas -->
-  <section class="slide" data-key="y" data-title="Tres VPS, tres facturas" aria-label="Tres VPS, tres facturas" data-source="Precios sin IVA, diciembre de 2026. Hetzner en euros (€1 ≈ $1,08). Planes de 2 GB en EE. UU.">
+  <!-- 16 · Tres VPS, tres facturas -->
+  <section class="slide" data-key="u" data-title="Tres VPS, tres facturas" aria-label="Tres VPS, tres facturas" data-source="Precios sin IVA, diciembre de 2026. Hetzner en euros (€1 ≈ $1,08). Planes de 2 GB en EE. UU.">
     <div class="stage stage--providers">
       <div class="head head--center">
         <h2 class="title anim">Tres VPS, tres facturas</h2>
@@ -2833,8 +2977,8 @@ body.paused *::after { animation-play-state: paused !important; }
     </div>
   </section>
 
-  <!-- 16 · Más cerca, menos espera -->
-  <section class="slide" data-key="u" data-title="Más cerca, menos espera" aria-label="Más cerca, menos espera" data-source="Regiones de Vultr, DigitalOcean y Hetzner, diciembre de 2026. La región más cercana no siempre es la más rápida.">
+  <!-- 17 · Más cerca, menos espera -->
+  <section class="slide" data-key="i" data-title="Más cerca, menos espera" aria-label="Más cerca, menos espera" data-source="Regiones de Vultr, DigitalOcean y Hetzner, diciembre de 2026. La región más cercana no siempre es la más rápida.">
     <div class="stage">
       <div class="head head--center">
         <h2 class="title anim">Más cerca, menos espera</h2>
@@ -2911,8 +3055,8 @@ body.paused *::after { animation-play-state: paused !important; }
     </div>
   </section>
 
-  <!-- 17 · ¿Y el puerto para correos electrónicos? -->
-  <section class="slide" data-key="i" data-title="¿Y el puerto para correos electrónicos?" aria-label="¿Y el puerto para correos electrónicos?" data-source="Documentación de Vultr sobre SMTP y puerto 25, diciembre de 2026. Requisitos habituales: caso de uso, SPF/DKIM/DMARC y volumen.">
+  <!-- 18 · ¿Y el puerto para correos electrónicos? -->
+  <section class="slide" data-key="o" data-title="¿Y el puerto para correos electrónicos?" aria-label="¿Y el puerto para correos electrónicos?" data-source="Documentación de Vultr sobre SMTP y puerto 25, diciembre de 2026. Requisitos habituales: caso de uso, SPF/DKIM/DMARC y volumen.">
     <div class="stage stage--center">
       <div class="mail anim d1">
         <h2 class="title">¿Y el puerto para correos electrónicos?</h2>
@@ -2949,8 +3093,8 @@ body.paused *::after { animation-play-state: paused !important; }
     </div>
   </section>
 
-  <!-- 18 · Qué puede fallar -->
-  <section class="slide" data-key="o" data-title="Qué puede fallar" aria-label="Qué puede fallar" data-source="OpenSSH, CloudPanel, UFW y documentación de correo, diciembre de 2026. Diagnóstico por capas: DNS, firewall, SSL, acceso y correo.">
+  <!-- 19 · Qué puede fallar -->
+  <section class="slide" data-key="p" data-title="Qué puede fallar" aria-label="Qué puede fallar" data-source="OpenSSH, CloudPanel, UFW y documentación de correo, diciembre de 2026. Diagnóstico por capas: DNS, firewall, SSL, acceso y correo.">
     <div class="stage">
       <div class="head head--center">
         <h2 class="title anim">Qué puede fallar</h2>
@@ -2989,8 +3133,8 @@ body.paused *::after { animation-play-state: paused !important; }
     </div>
   </section>
 
-  <!-- 19 · Llave SSH -->
-  <section class="slide" data-key="p" data-title="Llave SSH" aria-label="Llave SSH" data-source="OpenSSH. Comandos de ejemplo para generar el par ed25519, copiar la pública y conectarse con la privada.">
+  <!-- 20 · Llave SSH -->
+  <section class="slide" data-key="z" data-title="Llave SSH" aria-label="Llave SSH" data-source="OpenSSH. Ejemplo ficticio de llave pública y conexión con -i y -p a la IP 203.0.113.10. El prompt muestra el hostname my-vps-hosting. Diciembre de 2026.">
     <div class="stage">
       <div class="head head--center">
         <h2 class="title anim">Una llave, no una contraseña</h2>
@@ -3001,13 +3145,15 @@ body.paused *::after { animation-play-state: paused !important; }
       <div class="ssh">
         <div class="ssh__term anim d2">
           <div class="term__bar"><span></span><span></span><span></span></div>
-          <pre class="term__code term__code--two">
+          <div class="term__code term__code--two">
             <span class="term__line"><span class="term__prompt">$</span> ssh-keygen -t ed25519 -C &quot;tu@correo&quot; -f ~/.ssh/my-ssh-key</span>
             <span class="term__line"><span class="term__prompt">$</span> cat ~/.ssh/my-ssh-key.pub</span>
-            <span class="term__line term__line--out">ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIK3nQ7fR2xV9pLm4… tu@correo</span>
+            <div class="ssh__key">
+              <code>ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIK3nQ7fR2xV9pLm4… tu@correo</code>
+              <span class="ssh__copy"><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg> Copia esto</span>
+            </div>
             <span class="term__line"><span class="term__prompt">$</span> ssh -i ~/.ssh/my-ssh-key -p 22 root@203.0.113.10</span>
-          </pre>
-          <p class="term__note"><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg> <span>Copia esa línea completa y pégala en el panel del proveedor.</span></p>
+          </div>
         </div>
         <div class="ssh__diagram anim d3">
           <div class="ssh__node ssh__node--local">
@@ -3042,8 +3188,8 @@ body.paused *::after { animation-play-state: paused !important; }
     </div>
   </section>
 
-  <!-- 20 · Firewall -->
-  <section class="slide" data-key="z" data-title="Firewall" aria-label="Firewall" data-source="Puertos 22 (SSH), 80, 443 y 8443; el 25 se pide aparte. El firewall del proveedor y UFW son capas distintas. Diciembre de 2026.">
+  <!-- 21 · Firewall -->
+  <section class="slide" data-key="x" data-title="Firewall" aria-label="Firewall" data-source="Puertos 22 (SSH), 80, 443 y 8443; el 25 se pide aparte. El firewall del proveedor y UFW son capas distintas. Diciembre de 2026.">
     <div class="stage">
       <div class="head head--center">
         <h2 class="title anim">Abre solo lo que usas</h2>
@@ -3089,8 +3235,8 @@ body.paused *::after { animation-play-state: paused !important; }
     </div>
   </section>
 
-  <!-- 21 · Usuario y SSH -->
-  <section class="slide" data-key="x" data-title="Usuario y SSH" aria-label="Usuario y SSH" data-source="OpenSSH y guía de endurecimiento de Ubuntu. Puerto 2026; contraseña y teclado interactivo fuera; `sshd -t` antes de reiniciar. Diciembre de 2026.">
+  <!-- 22 · Usuario y SSH -->
+  <section class="slide" data-key="n" data-title="Usuario y SSH" aria-label="Usuario y SSH" data-source="OpenSSH y guía de endurecimiento de Ubuntu. Puerto 2026 y llave con la IP 203.0.113.10. El prompt toma el hostname my-vps-hosting. Diciembre de 2026.">
     <div class="stage">
       <div class="head head--center">
         <h2 class="title anim">Entra como tú y prueba el acceso</h2>
@@ -3167,8 +3313,8 @@ body.paused *::after { animation-play-state: paused !important; }
     </div>
   </section>
 
-  <!-- 22 · La llave en tu máquina -->
-  <section class="slide" data-key="s" data-title="La llave en tu máquina" aria-label="La llave en tu máquina" data-source="OpenSSH. ssh-keygen, cat y conexión con -i y -p. IP de ejemplo 203.0.113.10, del rango reservado para documentación. Diciembre de 2026." data-optional="true">
+  <!-- 23 · La llave en tu máquina -->
+  <section class="slide" data-key="s" data-title="La llave en tu máquina" aria-label="La llave en tu máquina" data-source="OpenSSH. ssh-keygen, cat, primera conexión a 203.0.113.10 con fingerprint y prompt del host my-vps-hosting. Diciembre de 2026." data-optional="true">
     <div class="stage">
       <div class="head head--center">
         <h2 class="title anim">La llave en tu máquina</h2>
@@ -3204,6 +3350,10 @@ body.paused *::after { animation-play-state: paused !important; }
             <span class="term__prompt" aria-hidden="true">&nbsp;</span>
             <span class="term__cmd">Are you sure you want to continue connecting (yes/no)? yes</span>
           </div>
+          <div class="term__row term__row--shell" style="--i:6">
+            <span class="term__prompt" aria-hidden="true">&nbsp;</span>
+            <span class="term__cmd">root@my-vps-hosting:~#</span>
+          </div>
           </div>
         </div>
         <div class="practice__foot anim d3">
@@ -3229,7 +3379,7 @@ body.paused *::after { animation-play-state: paused !important; }
     </div>
   </section>
 
-  <!-- 23 · El usuario y su llave -->
+  <!-- 24 · El usuario y su llave -->
   <section class="slide" data-key="d" data-title="El usuario y su llave" aria-label="El usuario y su llave" data-source="Ubuntu Server. adduser, usermod e install; copia de authorized_keys con permisos 700 y 600. Diciembre de 2026." data-optional="true">
     <div class="stage">
       <div class="head head--center">
@@ -3287,8 +3437,8 @@ body.paused *::after { animation-play-state: paused !important; }
     </div>
   </section>
 
-  <!-- 24 · Cierra el SSH -->
-  <section class="slide" data-key="g" data-title="Cierra el SSH" aria-label="Cierra el SSH" data-source="OpenSSH. sshd_config.d con 00- para ganar el primer valor; sshd -t valida la sintaxis y sshd -T muestra la configuración efectiva. Diciembre de 2026." data-optional="true">
+  <!-- 25 · Los puertos en las dos capas -->
+  <section class="slide" data-key="g" data-title="Los puertos en las dos capas" aria-label="Los puertos en las dos capas" data-source="Ubuntu Server. UFW: status verbose, allow y enable. El firewall del proveedor debe abrir los mismos puertos. Diciembre de 2026." data-optional="true">
     <div class="stage">
       <div class="head head--center">
         <h2 class="title anim">Los puertos en las dos capas</h2>
@@ -3349,8 +3499,8 @@ body.paused *::after { animation-play-state: paused !important; }
     </div>
   </section>
 
-  <!-- 25 · Los puertos en las dos capas -->
-  <section class="slide" data-key="h" data-title="Los puertos en las dos capas" aria-label="Los puertos en las dos capas" data-source="Ubuntu Server. UFW: status verbose, allow y enable. El firewall del proveedor debe abrir los mismos puertos. Diciembre de 2026." data-optional="true">
+  <!-- 26 · Cierra el SSH -->
+  <section class="slide" data-key="h" data-title="Cierra el SSH" aria-label="Cierra el SSH" data-source="Ubuntu Server. SSH: sshd -t, relé y conexión a 203.0.113.10 con el puerto nuevo. El prompt toma el hostname my-vps-hosting. Diciembre de 2026." data-optional="true">
     <div class="stage">
       <div class="head head--center">
         <h2 class="title anim">Cierra el SSH</h2>
@@ -3373,6 +3523,10 @@ body.paused *::after { animation-play-state: paused !important; }
           <div class="term__row term__row--cmd" style="--i:2">
             <span class="term__prompt" aria-hidden="true">$</span>
             <span class="term__cmd">ssh -i ~/.ssh/my-ssh-key -p 2026 vibloner@203.0.113.10</span>
+          </div>
+          <div class="term__row term__row--shell" style="--i:3">
+            <span class="term__prompt" aria-hidden="true">&nbsp;</span>
+            <span class="term__cmd">vibloner@my-vps-hosting:~$</span>
           </div>
           </div>
         </div>
@@ -3399,24 +3553,24 @@ body.paused *::after { animation-play-state: paused !important; }
     </div>
   </section>
 
-  <!-- 26 · CloudPanel -->
-  <section class="slide" data-key="c" data-title="CloudPanel" aria-label="CloudPanel" data-source="CloudPanel v2: requisitos e instalación con MariaDB 11.4. Subdominio del panel con registro A antes de instalar. Ubuntu 22.04/24.04/26.04 y Debian 12/13. Diciembre de 2026.">
+  <!-- 27 · El panel que convierte el VPS en hosting -->
+  <section class="slide" data-key="j" data-title="El panel que convierte el VPS en hosting" aria-label="El panel que convierte el VPS en hosting" data-source="CloudPanel v2: requisitos, verificación SHA-256 e instalación con MariaDB 11.4. Subdominio con registro A. Ubuntu 22.04/24.04/26.04 y Debian 12/13. Diciembre de 2026.">
     <div class="stage">
       <div class="head head--center">
-        <h2 class="title anim">El panel que lo convierte en hosting</h2>
-        <p class="sub anim d1">El subdominio del panel resuelve primero. CloudPanel se instala como root.</p>
+        <h2 class="title anim">El panel que convierte el VPS en hosting</h2>
+        <p class="sub anim d1">El subdominio del panel resuelve primero; se instala como root y queda listo.</p>
       </div><!--head-end-->
       <div class="stage__body">
 
       <div class="panel">
         <div class="panel__left">
           <div class="panel__term anim d3">
-            <div class="term__bar"><span></span><span></span><span></span></div>
+            <div class="term__bar"><span></span><span></span><span></span><span class="term__badge"><svg class="icon" aria-hidden="true"><use href="#i-id-card"></use></svg> Usar usuario ROOT</span></div>
             <pre class="term__code term__code--tight">
-            <span>curl -sS https://installer.cloudpanel.io/ce/v2/install.sh \</span>
-            <span>  -o install.sh</span>
-            <span># Copia el SHA-256 de la documentación</span>
-            <span>sudo DB_ENGINE=MARIADB_11.4 bash install.sh</span>
+            <span>curl -sS https://installer.cloudpanel.io/ce/v2/install.sh -o install.sh</span>
+            <span>sha256sum install.sh</span>
+            <span class="term__comment"># Compara el hash con la documentación</span>
+            <span>DB_ENGINE=MARIADB_11.4 bash install.sh</span>
             </pre>
             <div class="panel__stack">
               <span class="panel__stack-head">Compatible con</span>
@@ -3425,12 +3579,20 @@ body.paused *::after { animation-play-state: paused !important; }
                 <li><span class="panel__stack-check" aria-hidden="true">✓</span> Laravel</li>
                 <li><span class="panel__stack-check" aria-hidden="true">✓</span> Node.js</li>
                 <li><span class="panel__stack-check" aria-hidden="true">✓</span> PHP</li>
+                <li><span class="panel__stack-check" aria-hidden="true">✓</span> Python</li>
                 <li><span class="panel__stack-check" aria-hidden="true">✓</span> MariaDB</li>
-                <li><span class="panel__stack-check" aria-hidden="true">✓</span> SSL</li>
+              </ul>
+            </div>
+            <div class="panel__stack panel__stack--includes">
+              <span class="panel__stack-head">Incluye</span>
+              <ul>
+                <li><span class="panel__stack-check" aria-hidden="true">✓</span> Panel web</li>
+                <li><span class="panel__stack-check" aria-hidden="true">✓</span> SSL automático</li>
+                <li><span class="panel__stack-check" aria-hidden="true">✓</span> Backups</li>
+                <li><span class="panel__stack-check" aria-hidden="true">✓</span> Varios sitios</li>
               </ul>
             </div>
           </div>
-          <p class="panel__access anim d3"><svg class="icon" aria-hidden="true"><use href="#i-shield-check"></use></svg> <span>CloudPanel pide root: su instalador crea servicios, usuarios y bases de datos. Otros paneles aceptan <code>sudo</code>. Manda la documentación del panel.</span></p>
         </div>
         <div class="panel__right anim d2">
           <div class="browser">
@@ -3439,7 +3601,10 @@ body.paused *::after { animation-play-state: paused !important; }
               <span class="browser__url"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg> https://panel.tusitioweb.com:8443</span>
             </div>
             <div class="browser__body">
-              <div class="browser__brand">CloudPanel</div>
+              <div class="browser__brand">
+                <img class="browser__logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IkNsb3VkUGFuZWwiPgogIDxwYXRoIGZpbGw9IiMwMTc4ZDQiIGQ9Ik00NzggMjM1LjFjLTE4LjUtMjEtNDMuNi0zNi42LTcyLjEtNDQuOHYtMS42YzAtNzYuNy02Ny4zLTEzOS4zLTE1MC4zLTEzOS4zLTgzLjEgMC0xNTAuNCA2Mi40LTE1MC40IDEzOS4zdjEuOUM0NC40IDIwOC4zIDAgMjYxLjEgMCAzMjMuNGMwIDc2LjcgNjcuNCAxMzkuMyAxNTAuNCAxMzkuMyAzOS44LS4xIDc4LTE0LjUgMTA1LjctNDAuMSAyNy42IDI1LjYgNjUuNyA0MCAxMDUuNSA0MC4xIDgyLjggMCAxNTAuNC02Mi40IDE1MC40LTEzOS4zIDAtMzIuMS0xMi4yLTYzLjUtMzQtODguM00zNjEuNiA0MjcuNWMtNjEuOSAwLTExMi40LTQ2LjctMTEyLjQtMTA0LjEuMi05LjUtOC40LTE3LjMtMTktMTcuNi0xMC41LjEtMTkgNy45LTE5IDE3LjJ2LjRjMCAyNiA3LjggNTAuNCAyMS4yIDcxLjMtMjAuOCAyMC45LTUwLjcgMzIuOS04MiAzM0M4OC40IDQyNy43IDM4IDM4MSAzOCAzMjMuNnM1MC41LTEwNC4xIDExMi40LTEwNC4xYzEzLjQgMCAyNi41IDIuMiAzOSA2LjQuMiAwIC4zLjEuNC4xIDQuMyAxLjQgMTAuNCA0IDEyLjMgNS41IDMuNCAyLjcgNy44IDQuMyAxMi4zIDQuMyA1LjYgMCAxMC45LTIuMyAxNC4zLTYuMiA2LjgtNy40IDUuOS0xOC40LTIuMS0yNC43LTguMy02LjUtMjEuMi0xMC45LTI0LjQtMTItMTYuNS01LjYtMzQuMS04LjUtNTEuNy04LjQtMi40IDAtNC44IDAtNy4yLjEgMi42LTU1LjUgNTEuOS05OS44IDExMi40LTk5LjggNjEuOSAwIDExMi40IDQ2LjcgMTEyLjQgMTA0LjEuMSAzMy4zLTE3LjQgNjQuOC00Ny4zIDg0LjktOC41IDUuOC0xMC40IDE2LjYtNC41IDI0LjQgMy43IDQuNyA5LjYgNy40IDE1LjUgNy40IDMuOCAwIDcuNi0xIDExLTMuMyAyOC40LTE4LjkgNDguNy00NS45IDU3LjgtNzYuNCA0My40IDE0LjkgNzMuNiA1My44IDczLjYgOTcuNy0uMSA1Ny4yLTUwLjUgMTAzLjktMTEyLjYgMTAzLjkiLz4KPC9zdmc+Cg==" alt="" />
+                <b>CloudPanel</b>
+              </div>
               <div class="browser__stats">
             <div class="panel__stat"><b><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></b><span>Sitio</span></div>
             <div class="panel__stat"><b><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></b><span>Base de datos</span></div>
@@ -3481,44 +3646,104 @@ body.paused *::after { animation-play-state: paused !important; }
     </div>
   </section>
 
-  <!-- 27 · WordPress mueve un tercio de la web -->
-  <section class="slide" data-key="v" data-title="WordPress mueve un tercio de la web" aria-label="WordPress mueve un tercio de la web" data-source="W3Techs, uso de WordPress, 9 de diciembre de 2026: 38,2 % de todos los sitios web.">
+  <!-- 28 · WordPress mueve un tercio de la web -->
+  <section class="slide" data-key="k" data-title="WordPress mueve un tercio de la web" aria-label="WordPress mueve un tercio de la web" data-source="W3Techs, uso de WordPress, diciembre de 2026: 38,2 % de todos los sitios web.">
     <div class="stage stage--wp">
       <div class="head head--center">
         <h2 class="title anim">WordPress mueve un tercio de la web</h2>
-        <p class="sub anim d1">38,2 % de los sitios web lo usa: hay temas, plugins y ayuda para casi todo.</p>
+        <p class="sub anim d1">Es un CMS open source: gratis, con miles de temas y plugins para casi cualquier sitio.</p>
       </div><!--head-end-->
       <div class="stage__body">
 
       <div class="wp">
-        <div class="wp__chart anim d2">
-          <div class="wp__pct-row">
+        <div class="wp__brand anim d2">
+          <img class="wp__mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI2ZmZiI+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTIxLjQ2OSA2LjgyNWMuODQgMS41MzcgMS4zMTggMy4zIDEuMzE4IDUuMTc1YzAgMy45NzktMi4xNTYgNy40NTYtNS4zNjMgOS4zMjVsMy4yOTUtOS41MjdjLjYxNS0xLjU0LjgyLTIuNzcxLjgyLTMuODY0YzAtLjQwNS0uMDI2LS43OC0uMDctMS4xMW0tNy45ODEuMTA1Yy42NDctLjAzIDEuMjMyLS4xMDUgMS4yMzItLjEwNWMuNTgyLS4wNzUuNTE0LS45My0uMDY3LS44OTljMCAwLTEuNzU1LjEzNS0yLjg4LjEzNWMtMS4wNjQgMC0yLjg1LS4xNS0yLjg1LS4xNWMtLjU4NS0uMDMtLjY2MS44NTUtLjA3NS44ODVjMCAwIC41NC4wNjEgMS4xMjUuMDlsMS42OCA0LjYwNWwtMi4zNyA3LjA4TDUuMzU0IDYuOWMuNjQ5LS4wMyAxLjIzNC0uMSAxLjIzNC0uMWMuNTg1LS4wNzUuNTE2LS45My0uMDY1LS44OTZjMCAwLTEuNzQ2LjEzOC0yLjg3NC4xMzhjLS4yIDAtLjQzOC0uMDA4LS42OS0uMDE1QzQuOTExIDMuMTUgOC4yMzUgMS4yMTUgMTIgMS4yMTVjMi44MDkgMCA1LjM2NSAxLjA3MiA3LjI4NiAyLjgzM2MtLjA0Ni0uMDAzLS4wOTEtLjAwOS0uMTQxLS4wMDljLTEuMDYgMC0xLjgxMi45MjMtMS44MTIgMS45MTRjMCAuODkuNTEzIDEuNjQzIDEuMDYgMi41MzFjLjQxMS43Mi44OSAxLjY0My44OSAyLjk3N2MwIC45MTUtLjM1NCAxLjk5NC0uODIxIDMuNDc5bC0xLjA3NSAzLjU4NWwtMy45LTExLjYxek0xMiAyMi43ODRjLTEuMDU5IDAtMi4wODEtLjE1My0zLjA0OC0uNDM3bDMuMjM3LTkuNDA2bDMuMzE1IDkuMDg3cS4wMzYuMDc4LjA3OC4xNDljLTEuMTIuMzkzLTIuMzI1LjYwOS0zLjU4Mi42MDlNMS4yMTEgMTJjMC0xLjU2NC4zMzYtMy4wNS45MzUtNC4zOUw3LjI5IDIxLjcwOUExMC43OSAxMC43OSAwIDAgMSAxLjIxMSAxMk0xMiAwQzUuMzg1IDAgMCA1LjM4NSAwIDEyczUuMzg1IDEyIDEyIDEyczEyLTUuMzg1IDEyLTEyUzE4LjYxNSAwIDEyIDAiLz48L3N2Zz4=" alt="" />
+          <b>WordPress</b>
+          <span class="wp__chip">Open source</span>
+          <div class="wp__figure">
             <span class="wp__pct"><span class="count" data-count="38.2" data-decimals="1">38,2</span><small>%</small></span>
-            <span class="wp__pct-label">de todos los sitios web</span>
-          </div>
-          <div class="wp__waffle" role="img" aria-label="WordPress está en el 38,2 % de todos los sitios web: 38 de cada 100 bloques">
+            <div class="wp__waffle" role="img" aria-label="WordPress está en el 38,2 % de los sitios web: 38 de cada 100 bloques">
 <span class="wp__block is-on" style="--i:0"></span><span class="wp__block is-on" style="--i:1"></span><span class="wp__block is-on" style="--i:2"></span><span class="wp__block is-on" style="--i:3"></span><span class="wp__block is-on" style="--i:4"></span><span class="wp__block is-on" style="--i:5"></span><span class="wp__block is-on" style="--i:6"></span><span class="wp__block is-on" style="--i:7"></span><span class="wp__block is-on" style="--i:8"></span><span class="wp__block is-on" style="--i:9"></span><span class="wp__block is-on" style="--i:10"></span><span class="wp__block is-on" style="--i:11"></span><span class="wp__block is-on" style="--i:12"></span><span class="wp__block is-on" style="--i:13"></span><span class="wp__block is-on" style="--i:14"></span><span class="wp__block is-on" style="--i:15"></span><span class="wp__block is-on" style="--i:16"></span><span class="wp__block is-on" style="--i:17"></span><span class="wp__block is-on" style="--i:18"></span><span class="wp__block is-on" style="--i:19"></span><span class="wp__block is-on" style="--i:20"></span><span class="wp__block is-on" style="--i:21"></span><span class="wp__block is-on" style="--i:22"></span><span class="wp__block is-on" style="--i:23"></span><span class="wp__block is-on" style="--i:24"></span><span class="wp__block is-on" style="--i:25"></span><span class="wp__block is-on" style="--i:26"></span><span class="wp__block is-on" style="--i:27"></span><span class="wp__block is-on" style="--i:28"></span><span class="wp__block is-on" style="--i:29"></span><span class="wp__block is-on" style="--i:30"></span><span class="wp__block is-on" style="--i:31"></span><span class="wp__block is-on" style="--i:32"></span><span class="wp__block is-on" style="--i:33"></span><span class="wp__block is-on" style="--i:34"></span><span class="wp__block is-on" style="--i:35"></span><span class="wp__block is-on" style="--i:36"></span><span class="wp__block is-on" style="--i:37"></span><span class="wp__block" style="--i:38"></span><span class="wp__block" style="--i:39"></span><span class="wp__block" style="--i:40"></span><span class="wp__block" style="--i:41"></span><span class="wp__block" style="--i:42"></span><span class="wp__block" style="--i:43"></span><span class="wp__block" style="--i:44"></span><span class="wp__block" style="--i:45"></span><span class="wp__block" style="--i:46"></span><span class="wp__block" style="--i:47"></span><span class="wp__block" style="--i:48"></span><span class="wp__block" style="--i:49"></span><span class="wp__block" style="--i:50"></span><span class="wp__block" style="--i:51"></span><span class="wp__block" style="--i:52"></span><span class="wp__block" style="--i:53"></span><span class="wp__block" style="--i:54"></span><span class="wp__block" style="--i:55"></span><span class="wp__block" style="--i:56"></span><span class="wp__block" style="--i:57"></span><span class="wp__block" style="--i:58"></span><span class="wp__block" style="--i:59"></span><span class="wp__block" style="--i:60"></span><span class="wp__block" style="--i:61"></span><span class="wp__block" style="--i:62"></span><span class="wp__block" style="--i:63"></span><span class="wp__block" style="--i:64"></span><span class="wp__block" style="--i:65"></span><span class="wp__block" style="--i:66"></span><span class="wp__block" style="--i:67"></span><span class="wp__block" style="--i:68"></span><span class="wp__block" style="--i:69"></span><span class="wp__block" style="--i:70"></span><span class="wp__block" style="--i:71"></span><span class="wp__block" style="--i:72"></span><span class="wp__block" style="--i:73"></span><span class="wp__block" style="--i:74"></span><span class="wp__block" style="--i:75"></span><span class="wp__block" style="--i:76"></span><span class="wp__block" style="--i:77"></span><span class="wp__block" style="--i:78"></span><span class="wp__block" style="--i:79"></span><span class="wp__block" style="--i:80"></span><span class="wp__block" style="--i:81"></span><span class="wp__block" style="--i:82"></span><span class="wp__block" style="--i:83"></span><span class="wp__block" style="--i:84"></span><span class="wp__block" style="--i:85"></span><span class="wp__block" style="--i:86"></span><span class="wp__block" style="--i:87"></span><span class="wp__block" style="--i:88"></span><span class="wp__block" style="--i:89"></span><span class="wp__block" style="--i:90"></span><span class="wp__block" style="--i:91"></span><span class="wp__block" style="--i:92"></span><span class="wp__block" style="--i:93"></span><span class="wp__block" style="--i:94"></span><span class="wp__block" style="--i:95"></span><span class="wp__block" style="--i:96"></span><span class="wp__block" style="--i:97"></span><span class="wp__block" style="--i:98"></span><span class="wp__block" style="--i:99"></span>
+            </div>
           </div>
-          <p class="wp__legend">Cada bloque es 1 % de los sitios web.</p>
         </div>
-        <div class="wp__panel anim d3">
-          <div class="wp__brandline">
-            <img class="wp__mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI2ZmZiI+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTIxLjQ2OSA2LjgyNWMuODQgMS41MzcgMS4zMTggMy4zIDEuMzE4IDUuMTc1YzAgMy45NzktMi4xNTYgNy40NTYtNS4zNjMgOS4zMjVsMy4yOTUtOS41MjdjLjYxNS0xLjU0LjgyLTIuNzcxLjgyLTMuODY0YzAtLjQwNS0uMDI2LS43OC0uMDctMS4xMW0tNy45ODEuMTA1Yy42NDctLjAzIDEuMjMyLS4xMDUgMS4yMzItLjEwNWMuNTgyLS4wNzUuNTE0LS45My0uMDY3LS44OTljMCAwLTEuNzU1LjEzNS0yLjg4LjEzNWMtMS4wNjQgMC0yLjg1LS4xNS0yLjg1LS4xNWMtLjU4NS0uMDMtLjY2MS44NTUtLjA3NS44ODVjMCAwIC41NC4wNjEgMS4xMjUuMDlsMS42OCA0LjYwNWwtMi4zNyA3LjA4TDUuMzU0IDYuOWMuNjQ5LS4wMyAxLjIzNC0uMSAxLjIzNC0uMWMuNTg1LS4wNzUuNTE2LS45My0uMDY1LS44OTZjMCAwLTEuNzQ2LjEzOC0yLjg3NC4xMzhjLS4yIDAtLjQzOC0uMDA4LS42OS0uMDE1QzQuOTExIDMuMTUgOC4yMzUgMS4yMTUgMTIgMS4yMTVjMi44MDkgMCA1LjM2NSAxLjA3MiA3LjI4NiAyLjgzM2MtLjA0Ni0uMDAzLS4wOTEtLjAwOS0uMTQxLS4wMDljLTEuMDYgMC0xLjgxMi45MjMtMS44MTIgMS45MTRjMCAuODkuNTEzIDEuNjQzIDEuMDYgMi41MzFjLjQxMS43Mi44OSAxLjY0My44OSAyLjk3N2MwIC45MTUtLjM1NCAxLjk5NC0uODIxIDMuNDc5bC0xLjA3NSAzLjU4NWwtMy45LTExLjYxek0xMiAyMi43ODRjLTEuMDU5IDAtMi4wODEtLjE1My0zLjA0OC0uNDM3bDMuMjM3LTkuNDA2bDMuMzE1IDkuMDg3cS4wMzYuMDc4LjA3OC4xNDljLTEuMTIuMzkzLTIuMzI1LjYwOS0zLjU4Mi42MDlNMS4yMTEgMTJjMC0xLjU2NC4zMzYtMy4wNS45MzUtNC4zOUw3LjI5IDIxLjcwOUExMC43OSAxMC43OSAwIDAgMSAxLjIxMSAxMk0xMiAwQzUuMzg1IDAgMCA1LjM4NSAwIDEyczUuMzg1IDEyIDEyIDEyczEyLTUuMzg1IDEyLTEyUzE4LjYxNSAwIDEyIDAiLz48L3N2Zz4=" alt="" />
-            <b>WordPress</b>
+        <ul class="wp__reasons">
+        <li class="wp__reason anim d2">
+          <span class="wp__reason-icon"><svg class="icon" aria-hidden="true"><use href="#i-layout-dashboard"></use></svg></span>
+          <div>
+            <b>Temas y plugins</b>
+            <span>Hay miles de diseños y funciones listas.</span>
           </div>
-          <ul class="wp__reasons">
-            <li class="wp__reason anim d2"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> <span>El gestor más usado: hay temas, plugins y tutoriales para casi todo.</span></li>
-            <li class="wp__reason anim d3"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> <span>CloudPanel crea el sitio, la base de datos y el SSL en un clic.</span></li>
-            <li class="wp__reason anim d4"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> <span>La comunidad responde: es fácil encontrar ayuda y mantenerlo.</span></li>
-          </ul>
+        </li>
+        <li class="wp__reason anim d3">
+          <span class="wp__reason-icon"><svg class="icon" aria-hidden="true"><use href="#i-box"></use></svg></span>
+          <div>
+            <b>CloudPanel lo instala</b>
+            <span>Sitio, base de datos y SSL en un clic.</span>
+          </div>
+        </li>
+        <li class="wp__reason anim d4">
+          <span class="wp__reason-icon"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg></span>
+          <div>
+            <b>Contenido</b>
+            <span>Publicas entradas y páginas sin tocar código.</span>
+          </div>
+        </li>
+        <li class="wp__reason anim d4">
+          <span class="wp__reason-icon"><svg class="icon" aria-hidden="true"><use href="#i-refresh-cw"></use></svg></span>
+          <div>
+            <b>Actualizaciones</b>
+            <span>El núcleo y los plugins se actualizan desde el panel.</span>
+          </div>
+        </li>
+        <li class="wp__reason anim d4">
+          <span class="wp__reason-icon"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg></span>
+          <div>
+            <b>Comunidad</b>
+            <span>Tutoriales y ayuda para casi cualquier problema.</span>
+          </div>
+        </li>
+        </ul>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 29 · WordPress gratis -->
+  <section class="slide" data-key="l" data-title="WordPress gratis" aria-label="WordPress gratis" data-source="WordPress.org: software libre bajo GPL. WordPress.com: plan gratis y planes pagos con dominio propio y soporte. wordpress.org y wordpress.com/pricing, diciembre de 2026.">
+    <div class="stage">
+      <div class="head head--center">
+        <h2 class="title anim">WordPress es gratis, sí y no</h2>
+        <p class="sub anim d1">WordPress es un CMS open source: el software es gratis; WordPress.com es el servicio.</p>
+      </div><!--head-end-->
+      <div class="stage__body">
+
+      <div class="wf">
+        <div class="wf__cards">
+        <article class="wf__card wf__card--org anim d2">
+          <div class="wf__top">
+            <span class="wf__label">WordPress.org</span>
+            <span class="wf__badge">Open source</span>
+          </div>
+          <b class="wf__head">El software</b>
+          <p class="wf__text">Lo descargas, lo instalas en tu VPS y decides todo: temas, plugins, hosting y dominio. El software no cuesta; el servidor y el dominio sí.</p>
+        </article>
+        <article class="wf__card wf__card--com anim d3">
+          <div class="wf__top">
+            <span class="wf__label">WordPress.com</span>
+            <span class="wf__badge">Desde $0</span>
+          </div>
+          <b class="wf__head">El servicio</b>
+          <p class="wf__text">Creas el sitio en su plataforma. El plan gratis vive en un subdominio y tiene límites; los pagos quitan la publicidad, permiten dominio propio y añaden soporte.</p>
+        </article>
         </div>
       </div>
       </div>
     </div>
   </section>
 
-  <!-- 28 · Hosting VPS es más económico a largo plazo -->
-  <section class="slide" data-key="n" data-title="Hosting VPS es más económico a largo plazo" aria-label="Hosting VPS es más económico a largo plazo" data-source="Renovaciones y precios de diciembre de 2026; 60 meses = renovación × 60. Sin IVA. Hostinger Unlimited renueva a $16,99/mes por 12 meses.">
+  <!-- 30 · Hosting VPS es más económico a largo plazo -->
+  <section class="slide" data-key="c" data-title="Hosting VPS es más económico a largo plazo" aria-label="Hosting VPS es más económico a largo plazo" data-source="Renovaciones y precios de diciembre de 2026; 60 meses = renovación × 60. Sin IVA. Hostinger Unlimited renueva a $16,99/mes por 12 meses.">
     <div class="stage stage--costs">
       <div class="head head--center">
         <h2 class="title anim">Hosting VPS es más económico a largo plazo</h2>
@@ -3628,8 +3853,8 @@ body.paused *::after { animation-play-state: paused !important; }
     </div>
   </section>
 
-  <!-- 29 · Cierre -->
-  <section class="slide slide--closing" data-key="k" data-title="Cierre" aria-label="Cierre">
+  <!-- 31 · Cierre -->
+  <section class="slide slide--closing" data-key="v" data-title="Cierre" aria-label="Cierre">
     <div class="stage stage--closing">
       <div class="closing">
         <div class="brand-closing anim">
@@ -3662,13 +3887,13 @@ body.paused *::after { animation-play-state: paused !important; }
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Atajos del deck">
   <div class="modal-box">
-    <h3>Atajos del deck (29 láminas)</h3>
+    <h3>Atajos del deck (31 láminas)</h3>
     <div class="s-row"><span>Navegar</span><span><kbd>→</kbd> / <kbd>←</kbd></span></div>
     <div class="s-row"><span>Láminas 1 – 10</span><span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd> <kbd>5</kbd> <kbd>6</kbd> <kbd>7</kbd> <kbd>8</kbd> <kbd>9</kbd> <kbd>0</kbd></span></div>
     <div class="s-row"><span>Láminas 11 – 19</span><span><kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd> <kbd>Y</kbd> <kbd>U</kbd> <kbd>I</kbd> <kbd>O</kbd> <kbd>P</kbd></span></div>
-    <div class="s-row"><span>Láminas 20 – 21</span><span><kbd>Z</kbd> <kbd>X</kbd></span></div>
-    <div class="s-row"><span>Práctica · 22 – 25</span><span><kbd>S</kbd> <kbd>D</kbd> <kbd>G</kbd> <kbd>H</kbd></span></div>
-    <div class="s-row"><span>Láminas 26 – 29</span><span><kbd>C</kbd> <kbd>V</kbd> <kbd>N</kbd> <kbd>K</kbd></span></div>
+    <div class="s-row"><span>Láminas 20 – 22</span><span><kbd>Z</kbd> <kbd>X</kbd> <kbd>N</kbd></span></div>
+    <div class="s-row"><span>Práctica · 23 – 26</span><span><kbd>S</kbd> <kbd>D</kbd> <kbd>G</kbd> <kbd>H</kbd></span></div>
+    <div class="s-row"><span>Láminas 27 – 31</span><span><kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd> <kbd>C</kbd> <kbd>V</kbd></span></div>
     <div class="s-row"><span>Tema / Animación / Negro / Full</span><span><kbd>T</kbd> / <kbd>A</kbd> / <kbd>B</kbd> / <kbd>F</kbd></span></div>
     <div class="s-row"><span><kbd>A</kbd> pausa solo los bucles; la entrada sigue</span><span>WCAG 2.2.2</span></div>
   </div>

@@ -10,6 +10,7 @@
     "node": ">=20"
   },
   "scripts": {
+    "deck:new": "node .opencode/skills/vibloner-presentaciones/scripts/new-deck.mjs",
     "deck:build": "node .opencode/skills/vibloner-presentaciones/scripts/build-deck.mjs",
     "deck:build:all": "node .opencode/skills/vibloner-presentaciones/scripts/build-deck.mjs --all",
     "deck:check": "node .opencode/skills/vibloner-presentaciones/scripts/check-deck.mjs",

@@ -1,17 +1,18 @@
 # Fuentes del live 001 — Crear tu propio hosting VPS
 
 Ficha de datos del deck. Cada cifra que aparece en pantalla tiene aquí su
-origen, su fecha de consulta y la cuenta que la respalda. Fecha de corte:
-**9 de diciembre de 2026**.
+origen, su fecha de consulta y la cuenta que la respalda. Fecha de corte de
+precios: **9 de diciembre de 2026**; revisión editorial: **11 de diciembre de
+2026**.
 
 El live base dura 15 minutos y muestra el recorrido completo: dominio, DNS,
 llave SSH, VPS, firewall, CloudPanel, WordPress y correo. La segunda mitad compara
 el costo real del VPS con el del hosting compartido. La práctica de las láminas
-22–25 es opcional y suma 3:25. Los precios cambian: antes de repetir el live,
+23–26 es opcional y suma 3:25. Los precios cambian: antes de repetir el live,
 vuelve a abrir las URLs y actualiza esta ficha y las láminas que dependan del
 dato.
 
-Orden vigente: **29 láminas** (versión 11.1.0): 15 minutos base + práctica
+Orden vigente: **31 láminas** (versión 12.4.0): 15 minutos base + práctica
 opcional. La numeración de esta ficha es la del deck actual.
 
 ---
@@ -111,7 +112,7 @@ Fuente: <https://www.godaddy.com/hosting/web-hosting>.
 
 ## 3. Renovación frente a precio mensual (láminas 02 y 10)
 
-La **lámina 02** abre con cuatro precios anuales de renovación, de mayor a
+La **lámina 05** abre con cuatro precios anuales de renovación, de mayor a
 menor:
 
 | Marca | Plan | Mensual | Anual |
@@ -123,7 +124,7 @@ menor:
 
 Solo el VPS lleva acento y corona.
 
-La **lámina 10** mezcla compartidos y VPS en una sola escala, **de menor a
+La **lámina 13** mezcla compartidos y VPS en una sola escala, **de menor a
 mayor** por precio mensual. Los compartidos usan la renovación; los VPS, el
 precio regular sin promo. El chip «VPS» distingue a los segundos.
 
@@ -156,7 +157,7 @@ precio real, el compartido de gama media cuesta más que un VPS de 2 GB.
 
 ---
 
-## 3.1 Rendimiento real (lámina 11)
+## 3.1 Rendimiento real (lámina 14)
 
 La lámina compara **potencia real**, no precio. La referencia es un VPS de $12
 al mes —Vultr High Frequency o DigitalOcean Premium, 1 vCPU y 2 GB NVMe— al
@@ -187,7 +188,7 @@ fluido.
 
 ## 4. VPS: mismo tamaño, tres facturas
 
-La comparación de la lámina 14 es a **2 GB de RAM y en Estados Unidos**. Los
+La comparación de la lámina 16 es a **2 GB de RAM y en Estados Unidos**. Los
 precios están sin IVA y se facturan en la moneda del proveedor.
 
 ### Vultr — Shared CPU, High Frequency NVMe
@@ -234,40 +235,56 @@ despliegues** en diciembre de 2026. Los precios incluyen **€0,50/mes por IPv4*
 ### Qué se usa en cada lámina
 
 - **Lámina 01 (Portada):** sin cifras.
-- **Lámina 02 (Tesis):** cuatro renovaciones anuales de la sección 3.
+- **Lámina 02 (Es para ti el hosting VPS):** filtro de audiencia; sin cifras.
 - **Lámina 03 (Ruta):** ocho etapas del recorrido; sin precios.
 - **Lámina 04 (Divide y vencerás):** reparto de servicios; sin cifras.
-- **Lámina 05 (No estoy en contra del compartido):** comparación editorial de
-  esfuerzo y costo; no introduce cifras nuevas y remite a las láminas 10 y 24.
-- **Lámina 06 (El dominio):** concepto y precio genérico de dominio; sin marca.
-- **Lámina 07 (El DNS):** zona de ejemplo `tusitioweb.com` con A, CNAME, MX y
+- **Lámina 05 (El hosting barato no es tan barato):** cuatro renovaciones
+  anuales de la sección 3.
+- **Lámina 06 (No estoy en contra del compartido):** comparación editorial de
+  esfuerzo y costo; remite a la 13 y a la 30.
+- **Lámina 07 (Veredicto):** balance editorial; remite a la 30 para el costo y a
+  la 18 para el correo.
+- **Lámina 08 (El dominio):** concepto y precio genérico de dominio; sin marca.
+- **Lámina 09 (El DNS):** zona de ejemplo `tusitioweb.com` con A, CNAME, MX y
   dos TXT; la IP `203.0.113.10` es de documentación.
-- **Lámina 08 (El hosting):** qué incluye un hosting y qué se separa; sin cifras.
-- **Lámina 09 (Qué compras):** las piezas de la máquina, sin precio.
-- **Lámina 10 (El VPS es diferente):** tabla de la sección 3.
-- **Lámina 11 (El VPS no solo es más económico):** rendimiento relativo de la sección 3.1;
-  rangos estimados, sin benchmark propio.
-- **Lámina 12 (Qué es un VPS):** Vultr `vhf-1c-2gb` (1 vCPU, 2 GB, 64 GB NVMe,
-  2 TB) y la IP de documentación `203.0.113.10`.
-- **Lámina 13 (Compartido o VPS):** comparación conceptual; sin cifras.
-- **Lámina 14 (Tres VPS):** Vultr, DigitalOcean y Hetzner con 2 GB en EE. UU.
-- **Lámina 15 (Más cerca, menos espera):** regiones y latencia; sin precio.
-- **Lámina 16 (Correo y puerto 25):** requisitos de apertura; sin cifras.
-- **Lámina 17 (Facturación):** escalera de Vultr de 1 GB a 8 GB.
-- **Lámina 18 (Veredicto):** balance editorial; remite a la lámina 24 para el
-  costo y a la 16 para el correo.
-- **Lámina 19 (Llave SSH):** par de llaves; sin cifras.
-- **Lámina 20 (Usuario y SSH):** el SSH se queda en el **puerto 22** de fábrica.
+- **Lámina 10 (Cloudflare):** DNS, proxy, WAF, CDN, SSL y plan gratis; sin
+  cifras.
+- **Lámina 11 (El hosting):** qué incluye un hosting y qué se separa; sin cifras.
+- **Lámina 12 (Alquilas una máquina):** Vultr `vhf-1c-2gb` (1 vCPU, 2 GB,
+  64 GB NVMe, 2 TB) y la IP de documentación `203.0.113.10`.
+- **Lámina 13 (El VPS es diferente):** tabla de la sección 3.
+- **Lámina 14 (El VPS no solo es más económico):** rendimiento relativo de la
+  sección 3.1; rangos estimados, sin benchmark propio.
+- **Lámina 15 (Compartido o VPS):** comparación conceptual; sin cifras.
+- **Lámina 16 (Tres VPS, tres facturas):** Vultr, DigitalOcean y Hetzner con
+  2 GB en EE. UU.
+- **Lámina 17 (Más cerca, menos espera):** regiones y latencia; sin precio.
+- **Lámina 18 (¿Y el puerto para correos electrónicos?):** requisitos de
+  apertura; sin cifras.
+- **Lámina 19 (Qué puede fallar):** diagnóstico editorial; sin cifras nuevas.
+- **Lámina 20 (Llave SSH):** par de llaves; sin cifras.
 - **Lámina 21 (Firewall):** puertos **22**, 80, 443 y 8443; el 25 se explica
   aparte.
-- **Lámina 22 (CloudPanel):** requisitos mínimos y stack; sin precio.
-- **Lámina 23 (WordPress):** 38,2 % y 57,4 % de W3Techs.
-- **Lámina 24 (Costo a cinco años):** TCO de la sección 5.
-- **Lámina 25 (Cierre):** sin cifras.
+- **Lámina 22 (Usuario y SSH):** el SSH pasa al **puerto 2026** tras el
+  endurecimiento.
+- **Lámina 23 (La llave en tu máquina):** práctica opcional; comandos sin
+  cifras.
+- **Lámina 24 (El usuario y su llave):** práctica opcional; comandos sin cifras.
+- **Lámina 25 (Los puertos en las dos capas):** práctica opcional; puertos 2026,
+  80, 443 y 8443.
+- **Lámina 26 (Cierra el SSH):** práctica opcional; validación y recarga.
+- **Lámina 27 (CloudPanel):** requisitos mínimos, stack con MariaDB 11.4 y
+  comando de instalación; sin precio.
+- **Lámina 28 (WordPress):** 38,2 % de todos los sitios web, de W3Techs.
+- **Lámina 29 (WordPress gratis):** modelo de WordPress.org frente a
+  WordPress.com; sin cifras de precio cerrado.
+- **Lámina 30 (Hosting VPS es más económico a largo plazo):** TCO de la
+  sección 5.
+- **Lámina 31 (Cierre):** sin cifras.
 
 ---
 
-## 5. TCO a 60 meses (lámina 24)
+## 5. TCO a 60 meses (lámina 30)
 
 El TCO usa la **renovación mensual × 60**. La promo se dibuja aparte como barra
 tenue del primer año; nunca se usa para calcular el total.
@@ -292,7 +309,7 @@ Hostinger        16,99 × 60 = 1.019,40
 SiteGround       29,99 × 60 = 1.799,40
 ```
 
-Año 1 con promo, para las barras de costo anual de la lámina 24:
+Año 1 con promo, para las barras de costo anual de la lámina 30:
 
 ```
 Bluehost    7,99 × 12 =  95,88   renovación 18,29 × 12 = 219,48
@@ -316,7 +333,7 @@ comparación no dependa del plan más barato de cada marca.
   **A** (IPv4) o **AAAA** (IPv6) hacia la IP pública.
 - El **CNAME** cubre el alias `www`; el correo usa **MX** y se autentica con
   **TXT** (SPF y DMARC).
-- La lámina 07 muestra una zona completa de ejemplo. El `@` es el dominio raíz.
+- La lámina 09 muestra una zona completa de ejemplo. El `@` es el dominio raíz.
 - El cambio de DNS no es instantáneo: depende del TTL y de la propagación.
 - El deck no vende un registrador ni promete un tiempo exacto de propagación.
 - Referencia: <https://developers.cloudflare.com/dns/manage-dns-records/how-to/create-dns-records/>.
@@ -330,6 +347,10 @@ comparación no dependa del plan más barato de cada marca.
 - La conexión usa la privada:
   `ssh -i ~/.ssh/my-ssh-key -p 22 root@203.0.113.10`. La IP es del rango
   reservado para documentación (TEST-NET-3).
+- **IP frente a hostname.** Los comandos de conexión usan siempre la IP
+  `203.0.113.10`. El nombre `my-vps-hosting` aparece solo en el prompt después
+  de entrar, porque el shell toma el hostname que el proveedor asignó al
+  servidor. No es un dominio ni una dirección para conectarse.
 - Referencia: `man ssh-keygen` y la documentación de OpenSSH.
 
 ### Usuario con sudo y SSH endurecido (láminas 21, 23 y 24)
@@ -386,32 +407,43 @@ PubkeyAuthentication yes
   advierte y remite a preguntar antes de contratar.
 - Referencia: `man ufw` y <https://www.cloudpanel.io/docs/v2/requirements/>.
 
-### CloudPanel (lámina 26)
+### CloudPanel (lámina 27)
 
 - Requisitos mínimos: **1 core, 2 GB de RAM y 10 GB de disco**.
-- Sistemas soportados: **Ubuntu 22.04 / 24.04 y Debian 12 / 13**.
-- Se instala sobre un sistema operativo limpio, **como root**. El instalador usa
-  `sudo` internamente y crea servicios, usuarios y bases de datos; la
-  documentación de cada panel manda. Algunos paneles aceptan un usuario con
-  `sudo`, CloudPanel documenta root.
-- El panel queda en `https://IP:8443`.
+- Sistemas soportados: **Ubuntu 24.04** como base; también 22.04, 26.04 y
+  Debian 12 / 13.
+- Se instala sobre un sistema operativo limpio, **como root**. El instalador
+  crea servicios, usuarios y bases de datos. El badge «Usar usuario ROOT» de la
+  lámina recuerda esa condición; el comando no lleva `sudo`.
+- El panel queda en `https://panel.tusitioweb.com:8443`, con el subdominio
+  resolviendo por un registro A antes de instalar.
+- El comando verifica el instalador con SHA-256 y elige MariaDB 11.4:
+  `DB_ENGINE=MARIADB_11.4 bash install.sh`.
 - Instalación documentada:
-  <https://www.cloudpanel.io/docs/v2/getting-started/installation/>.
+  <https://www.cloudpanel.io/docs/v2/getting-started/>.
 - Requisitos: <https://www.cloudpanel.io/docs/v2/requirements/>.
+- **Logo.** El isotipo de CloudPanel se incorporó como SVG local
+  (`resources/cloudpanel-logo.svg`) a partir del paquete de iconos de
+  <https://selfh.st/icons/> (CC BY 4.0). Se usa solo para identificar la marca
+  dentro del mock del panel.
 
-### WordPress (lámina 27)
+### WordPress (láminas 27 y 28)
 
-- **38,2 % de todos los sitios web** usa WordPress. Entre los sitios cuyo gestor
-  se puede identificar, la participación es **57,4 %**. Datos de W3Techs
-  consultados el **9 de diciembre de 2026**:
+- **38,2 % de todos los sitios web** usa WordPress. Datos de W3Techs consultados
+  el **9 de diciembre de 2026**:
   <https://w3techs.com/technologies/details/cm-wordpress>.
-- Es la cifra que se muestra en el anillo y la barra. No se usa para prometer
-  calidad ni seguridad: se usa para explicar por qué hay temas, plugins y ayuda.
+- La cifra vive en el panel de la lámina 28, junto al waffle de 10×10: 38
+  bloques encendidos de 100. La cifra y la fuente lo explican; no lleva leyenda
+  ni nota.
+- **WordPress.org** es el software libre bajo GPL: se descarga, se instala en el
+  VPS y no cuesta. **WordPress.com** es el servicio alojado: tiene plan gratis
+  con subdominio y límites, y planes pagos con dominio propio, sin publicidad y
+  con soporte.
 - CloudPanel crea el sitio, la base de datos y el certificado; el stack del live
   es **PHP 8.3 · MySQL 8.4**.
 - El SSL se emite con Let's Encrypt desde el panel.
-- Referencia de instalación:
-  <https://www.cloudpanel.io/docs/v2/getting-started/installation/>.
+- Referencias: <https://wordpress.org/about/license/> y
+  <https://wordpress.com/pricing/>.
 
 ### Servicios separados (lámina 04)
 
@@ -422,7 +454,7 @@ PubkeyAuthentication yes
 - La razón es de arquitectura: si el correo o el monitoreo tumban el servidor,
   la web se cae con ellos. No hay una cifra que verificar en esta lámina.
 
-### Correo saliente y puerto 25 (lámina 16)
+### Correo saliente y puerto 25 (lámina 18)
 
 - **Vultr** bloquea el puerto 25 por defecto en instancias nuevas. Se solicita
   con un ticket y una justificación del caso de uso.
@@ -435,7 +467,7 @@ PubkeyAuthentication yes
 
 ---
 
-## 7. Regiones y latencia (lámina 15)
+## 7. Regiones y latencia (lámina 17)
 
 - **Vultr:** México (Ciudad de México), Brasil (São Paulo), Chile (Santiago) y
   España (Madrid), además de Miami y Atlanta cerca del Caribe; más de 30
@@ -469,7 +501,7 @@ la red del usuario. La lámina pide medir ping y probar el nodo antes de comprar
 - **Hetzner** no es el más barato en 2026. Da más vCPU por tramo de RAM, pero
   cuesta más en dólares y no tiene región en Latinoamérica.
 - **El compartido** sigue siendo válido si no quieres administrar nada. El deck
-  lo dice en la lámina 05.
+  lo dice en la lámina 06.
 - Ningún proveedor paga por aparecer. Las cifras se verificaron antes de armar
   la narrativa y la recomendación se explica en pantalla.
 

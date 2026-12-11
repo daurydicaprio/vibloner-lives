@@ -3,27 +3,79 @@
   "$id": "https://vibloner.local/deck.schema.json",
   "title": "Deck vibloner",
   "type": "object",
-  "required": ["slug", "title", "lang", "theme", "html", "meta", "slides"],
+  "required": [
+    "slug",
+    "title",
+    "lang",
+    "theme",
+    "html",
+    "meta",
+    "slides"
+  ],
   "properties": {
-    "slug": { "type": "string" },
-    "number": { "type": "string" },
-    "title": { "type": "string" },
-    "shortTitle": { "type": "string" },
-    "subtitle": { "type": "string" },
-    "lang": { "type": "string" },
-    "theme": { "enum": ["dark", "light"] },
-    "html": { "type": "string" },
+    "slug": {
+      "type": "string"
+    },
+    "number": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "shortTitle": {
+      "type": "string"
+    },
+    "subtitle": {
+      "type": "string"
+    },
+    "lang": {
+      "type": "string"
+    },
+    "theme": {
+      "enum": [
+        "dark",
+        "light"
+      ]
+    },
+    "html": {
+      "type": "string"
+    },
     "meta": {
       "type": "object",
-      "required": ["description", "status", "version", "updated"],
+      "required": [
+        "description",
+        "status",
+        "version",
+        "updated"
+      ],
       "properties": {
-        "author": { "type": "string" },
-        "series": { "type": "string" },
-        "status": { "enum": ["draft", "review", "ready", "published", "archived"] },
-        "version": { "type": "string" },
-        "created": { "type": "string" },
-        "updated": { "type": "string" },
-        "description": { "type": "string" }
+        "author": {
+          "type": "string"
+        },
+        "series": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "review",
+            "ready",
+            "published",
+            "archived"
+          ]
+        },
+        "version": {
+          "type": "string"
+        },
+        "created": {
+          "type": "string"
+        },
+        "updated": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        }
       }
     },
     "slides": {
@@ -31,13 +83,25 @@
       "minItems": 1,
       "items": {
         "type": "object",
-        "required": ["key", "title", "type", "duration", "objective", "copy"],
+        "required": [
+          "key",
+          "title",
+          "type",
+          "duration",
+          "objective",
+          "copy"
+        ],
         "properties": {
-          "key": { "type": "string" },
-          "title": { "type": "string" },
+          "key": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
           "type": {
             "enum": [
               "cover",
+              "fit",
               "statement",
               "route",
               "domain",
@@ -62,20 +126,44 @@
               "power",
               "verdict",
               "split",
-              "closing"
+              "closing",
+              "cloudflare",
+              "wpfree"
             ]
           },
-          "duration": { "type": "number", "minimum": 1 },
-          "optional": { "type": "boolean" },
-          "practice": { "type": "number" },
-          "objective": { "type": "string" },
+          "duration": {
+            "type": "number",
+            "minimum": 1
+          },
+          "optional": {
+            "type": "boolean"
+          },
+          "practice": {
+            "type": "number"
+          },
+          "objective": {
+            "type": "string"
+          },
           "source": {
             "oneOf": [
-              { "type": "string" },
-              { "type": "array", "items": { "type": "string" } }
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
             ]
           },
-          "copy": { "type": "object" }
+          "reuse": {
+            "type": "string",
+            "description": "ID de la biblioteca references/esquemas/ (por ejemplo, herramientas.cloudpanel)."
+          },
+          "copy": {
+            "type": "object"
+          }
         }
       }
     }

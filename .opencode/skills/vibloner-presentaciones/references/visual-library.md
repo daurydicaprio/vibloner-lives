@@ -1,7 +1,8 @@
 # Biblioteca visual
 
-Estado: **inventario del sistema actual**. La Fase 2 amplía estilos,
-animaciones y assets reutilizables.
+Estado: **inventario del sistema actual, deck 001 v12.4.0 (31 láminas)**. La
+biblioteca se amplía con cada deck; las recetas viven en `composicion.md` y los
+tokens en `design-system.md`.
 
 ## 1. Estilos de lámina
 
@@ -9,11 +10,15 @@ animaciones y assets reutilizables.
 |---|---|---|
 | Base | `.stage` | Todas las láminas; centrado vertical y 1560 px máximo |
 | Portada | `.stage--cover` | Solo la 01; dos líneas alineadas a la izquierda |
-| Cierre | `.stage--closing` | Solo la 25; wordmark y lema centrados |
+| Filtro | `.stage--fit` | Cuatro señales y una nota de exclusión |
+| Cierre | `.stage--closing` | Solo la última; wordmark y lema centrados |
+| Requisitos | `.stage--req` | Cinco piezas de una compra o un método |
+| WordPress | `.stage--wp` | Panel de marca, cifra y tarjetas de razones |
+| Costos | `.stage--costs` | Tabla TCO de siete filas |
+| Proveedores | `.stage--providers` | Tres tarjetas de proveedor |
 
-Regla: el estilo lo decide la figura, no la costumbre. No hay `.stage--data`,
-`.stage--wide` ni `.stage--center`: el ancho y la alineación se resuelven dentro
-de cada bloque.
+Regla: el estilo lo decide la figura, no la costumbre. No hay `.stage--data`
+ni `.stage--wide`: el ancho y la alineación se resuelven dentro de cada bloque.
 
 ## 2. Fondos
 
@@ -29,13 +34,17 @@ de cada bloque.
 | Entrada `.anim` + `.d1`–`.d4` | Texto y bloques | 0.58 s, escalonada 80 ms |
 | `stopGrow` | Puntos de la ruta, en orden | 0.4 s cada uno |
 | `countUp` | Montos de renovación y promo | 1.1 s, una vez |
-| `keyTravel` | Llave SSH | 3.6 s, bucle |
-| `ledPulse` | Servidor | 2.8 s, bucle |
-| `cursorBlink` | Cursor de la terminal VPS | 1.1 s, bucle |
-| `sharePulse` | Sitios del compartido | 3.2 s, bucle |
-| `fwScan` | Anillo del firewall | 4.2 s, bucle |
-| `mapPins` | Pines del mapa de cobertura | 0.6 s, una vez |
+| `sshKeyTravel` | Llave SSH | 3.6 s, bucle |
+| `blink` / `ledPulse` | LED del servidor | 2.8 s, bucle |
+| `cursorBlink` / `termBlink` | Terminal | 1.1 s, bucle |
+| `sitePulse` | Sitios del compartido | 3.4 s, bucle |
+| `scan` | Anillo del firewall | 4.2 s, bucle |
+| `wpIn` | Bloques del waffle de WordPress | 0.34 s, escalonado 5 ms |
+| `powerDraw` | Anillos de potencia | 1.2 s, una vez |
 | `barGrow` | Barras de promo, escalera y TCO | 0.9 s, una vez |
+| `railTravel` | Riel del reparto | 5.2 s, bucle |
+| `fitWarn` | Icono de la nota en `fit` | 4.8 s, bucle |
+| `bgDrift` | Resplandor de fondo | 18 s, bucle |
 
 Reglas:
 
@@ -65,9 +74,11 @@ Reglas:
 
 ## 6. Estado del catálogo
 
-1. El deck 001 usa 25 tipos propios, documentados en `references/deck-spec.md`.
+1. El deck 001 usa 29 tipos propios, documentados en `references/deck-spec.md`.
 2. Las animaciones reales son las de la tabla de la sección 3; no quedan bucles
    del speedrun.
 3. Los diagramas del 001 viven en `renderers.mjs` y su CSS en `shell.html`.
-4. Pendiente: extraer a `assets/charts/` las plantillas que se repitan en un
+4. La plantilla `decks/000-base` hereda el shell completo y sirve de punto de
+   partida; `npm run deck:new` la copia y renombra.
+5. Pendiente: extraer a `assets/charts/` las plantillas que se repitan en un
    segundo deck.

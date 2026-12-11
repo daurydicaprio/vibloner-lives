@@ -186,7 +186,9 @@ Reglas:
   doble pregunta, sin adjetivos vacíos y sin punto final. Catálogo:
   `references/titles.md`.
 - Sin microtexto decorativo. Si una línea no cambia lo que la persona entiende o
-  decide, se elimina. No se encoge para rellenar.
+  decide, se elimina. No se encoge para rellenar. El texto en pantalla es un
+  ancla: la explicación que el presentador puede decir en vivo no se escribe
+  dentro del gráfico.
 - La fuente va en `.source-line`, fuera del `.stage`; nunca dentro de la
   lámina ni duplicada como nota.
 - Los `data-key`, `data-title` y `data-source` los genera el build. No se editan
@@ -205,8 +207,10 @@ Reglas:
   2 s. Navegar con teclado o swipe no lo muestra.
 - Dots de 5 px; el activo mide 16 px.
 - Teclas: flechas, espacio, PageUp/PageDown, Home/End, `1`–`9` y `0`, luego
-  `Q W E R Y U I O P` y `D` para la 20. `T` tema, `A` animación, `B` negro,
-  `F` pantalla completa, `M` atajos, `Esc` cierra.
+  `Q W E R Y U I O P`, `Z X`, `S D G H`, `J K L C V`. `T` tema, `A` animación,
+  `B` negro, `F` pantalla completa, `M` atajos, `Esc` cierra.
+- Swipe: un dedo, ≤ 900 ms, ≥ 48 px horizontales, dominancia 1.4 sobre el
+  vertical. Una lámina por gesto y sin revelar el chrome.
 - El tema se guarda en `localStorage` con la clave `vibloner-theme`.
 - En móvil, topbar y bottombar bajan a 16 px, el hint se oculta y los dots se
   centran.
@@ -227,6 +231,7 @@ Cada gráfico debe responder una pregunta:
 | Acceso | ¿Qué está abierto y qué no? | `mailgate`, `firewall` |
 | Cobertura | ¿Dónde está y qué tan cerca? | `coverage` |
 | Contexto | ¿Qué compras? | `domain`, `hosting`, `dns`, `requirements`, `vps`, `coverage` |
+| Servicio | ¿Qué cubre y cuánto cuesta? | `cloudflare`, `wpfree` |
 | Decisión | ¿Qué elijo y por qué? | `verdict`, `tradeoff`, `split`, `closing` |
 
 Reglas de figura:
@@ -245,7 +250,7 @@ Reglas de figura:
 - La fuente no se repite dentro de la figura: vive en `.source-line`.
 
 La biblioteca completa y sus recetas viven en `references/visual-library.md` y
-`references/chart-library.md` (Fase 2).
+`references/chart-library.md`. La guía de proyecto está en `docs/design.md`.
 
 ---
 
@@ -257,7 +262,8 @@ La biblioteca completa y sus recetas viven en `references/visual-library.md` y
 - Los ocho puntos de la ruta crecen en orden, sin trazo ni marcador; la llave
   viaja de la máquina al VPS; la terminal del VPS parpadea; el firewall escanea;
   el mapa de cobertura enciende sus pines; los montos de renovación suben con
-  count-up y las barras de la promo y del TCO crecen con retardo escalonado.
+  count-up, el waffle de WordPress se enciende bloque a bloque y las barras de
+  la promo y del TCO crecen con retardo escalonado.
 - Nada de parallax, rebotes ni animaciones infinitas que distraigan.
 - `A` pausa todas las animaciones de la lámina activa.
 - `prefers-reduced-motion: reduce` desactiva transiciones, animaciones y scroll
@@ -287,6 +293,8 @@ La biblioteca completa y sus recetas viven en `references/visual-library.md` y
 - Párrafos, notas al pie kilométricas o letras menores a 12 px.
 - Microtexto decorativo: remates, avisos, “desliza”, aclaraciones que no cambian
   la decisión. Se elimina, no se encoge.
+- Descripciones dentro del gráfico que el presentador puede decir en voz alta.
+  El gráfico lleva el dato y la etiqueta mínima; la explicación va en la bajada.
 - Colores fuera de tokens.
 - Animaciones que no explican nada.
 - Editar `index.html` a mano: se regenera desde `deck.json`.
@@ -295,11 +303,11 @@ La biblioteca completa y sus recetas viven en `references/visual-library.md` y
 
 ## 9. Estado del sistema (diciembre de 2026)
 
-Cerrado en la versión **7.0.0** del deck 001:
+Cerrado en la versión **12.4.0** del deck 001 (31 láminas):
 
-1. El deck muestra el recorrido técnico completo: dominio, DNS, llave SSH, VPS,
-   firewall, CloudPanel, WordPress y correo. Los comandos se explican, no se
-   ejecutan en vivo.
+1. El deck muestra el recorrido técnico completo: dominio, DNS, Cloudflare,
+   llave SSH, VPS, firewall, CloudPanel, WordPress y correo. Los comandos se
+   explican, no se ejecutan en vivo.
 2. El cierre usa un wordmark pequeño centrado y el lema «Aprende construyendo.»;
    el logo cambia de blanco a color con el tema.
 3. El TCO usa la renovación mensual × 60. La promo se dibuja aparte como barra
@@ -308,8 +316,12 @@ Cerrado en la versión **7.0.0** del deck 001:
 5. La portada, el índice y la miniatura dicen «Crear tu propio hosting VPS» /
    «en solo 15 minutos».
 6. Los colores de proveedor usan tintas `-ink` por tema para pasar AA.
-7. No quedan tipos de lámina de legado en `renderers.mjs`; el catálogo real
-   está en `references/deck-spec.md`.
-8. La lámina 23 (`tradeoff`) dice sin rodeos que el compartido no es el
-   enemigo: cada servicio tiene su público y el VPS rinde si hay tiempo para
-   aprender. No añade cifras; remite a las láminas 08, 09 y 22.
+7. El catálogo real tiene 29 tipos y está en `references/deck-spec.md`; no
+   quedan tipos de legado en `renderers.mjs`.
+8. La regla de copy es «el texto en pantalla es un ancla, no un guion»: la
+   explicación vive en la bajada o en la voz del presentador.
+9. La lámina 02 es un filtro `fit`: cuatro señales y una nota de que el VPS no
+   es para todo el mundo. Va antes de la ruta.
+10. La práctica opcional son las láminas 23–26; el resto es recorrido base.
+11. La plantilla `decks/000-base` hereda el shell completo y `npm run deck:new`
+    la copia con número, slug y título nuevos.
