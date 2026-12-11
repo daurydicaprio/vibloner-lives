@@ -4,7 +4,7 @@ Generado desde `deck.json` en cada build. No editar a mano.
 
 - **Título:** Crear tu propio hosting VPS en 15 minutos — vibloner
 - **Bajada:** Dominio, DNS, llave SSH, VPS, firewall, CloudPanel, WordPress y el costo real frente al hosting compartido.
-- **Estado:** ready · versión 11.1.0
+- **Estado:** ready · versión 11.2.0
 - **Láminas:** 29 · 15 minutos base (900 s) + práctica opcional 3:25 (205 s)
 - **Orden:** Portada → El hosting barato no es tan barato → Ruta → Divide y vencerás → No estoy en contra del compartido → Veredicto → El dominio → El DNS → El hosting → Alquilas una máquina → El VPS es diferente → El VPS no solo es más económico → Qué es un VPS → Compartido o VPS → Tres VPS, tres facturas → Más cerca, menos espera → ¿Y el puerto para correos electrónicos? → Qué puede fallar → Llave SSH → Firewall → Usuario y SSH → La llave en tu máquina → El usuario y su llave → Cierra el SSH → Los puertos en las dos capas → CloudPanel → WordPress mueve un tercio de la web → Hosting VPS es más económico a largo plazo → Cierre
 
@@ -32,10 +32,10 @@ Generado desde `deck.json` en cada build. No editar a mano.
 | 18 | `O` | troubleshoot | Qué puede fallar | Cinco fallos comunes. Todos se diagnostican en minutos, sin reinstalar. | 35s |
 | 19 | `P` | ssh | Llave SSH | La privada se queda contigo; la pública vive en el servidor. Juntas abr… | 40s |
 | 20 | `Z` | firewall | Firewall | Dos capas: proveedor y servidor. El 25 se pide aparte. | 35s |
-| 21 | `X` | sshuser | Usuario y SSH | Usuario con sudo, puerto nuevo y prueba desde otra sesión. | 40s |
+| 21 | `X` | sshuser | Usuario y SSH | Usuario con sudo, SSH en el 2026 y prueba desde otra sesión. | 40s |
 | 22 | `S` | terminal | La llave en tu máquina | Genera el par, copia la pública en la web del proveedor y entra con la … | 50s · opcional |
 | 23 | `D` | terminal | El usuario y su llave | Crea el usuario con sudo y déjale tu llave antes de cerrar la contraseñ… | 60s · opcional |
-| 24 | `G` | terminal | Cierra el SSH | Escribe la configuración, valida, recarga y prueba desde otra terminal. | 50s · opcional |
+| 24 | `G` | terminal | Cierra el SSH | Valida la configuración, recarga el servicio y prueba desde otra termin… | 50s · opcional |
 | 25 | `H` | terminal | Los puertos en las dos capas | Abre los mismos puertos en UFW y en el firewall del proveedor. | 45s · opcional |
 | 26 | `C` | cloudpanel | CloudPanel | El subdominio del panel resuelve primero. CloudPanel se instala como ro… | 40s |
 | 27 | `V` | wordpress | WordPress mueve un tercio de la web | 38,2 % de los sitios web lo usa: hay temas, plugins y ayuda para casi t… | 40s |
@@ -305,7 +305,7 @@ Generado desde `deck.json` en cada build. No editar a mano.
 - **Fuente:** OpenSSH y guía de endurecimiento de Ubuntu. Puerto 2026; contraseña y teclado interactivo fuera; `sshd -t` antes de reiniciar. Diciembre de 2026.
 - **Campos:** `title` · `sub` · `steps` · `config` · `test`
   - `steps`: 5 × Actualiza el sistema · Instala lo básico · Crea tu usuario · Dale sudo
-  - `config`: file: /etc/ssh/sshd_config.d/00-hardening.conf · defaultPort: 22 · port: 2026 · lines: 5 × Port 2026 · PermitRootLogin no · PasswordAuthentication no · KbdInteractiveAuthentication no
+  - `config`: file: /etc/ssh/sshd_config.d/00-hardening.conf · lines: 5 × Port 2026 · PermitRootLogin no · PasswordAuthentication no · KbdInteractiveAuthentication no · validate: sshd -t
   - `test`: ssh -i ~/.ssh/my-ssh-key -p 2026 vibloner@203.0.113.10
 
 ### 22 · La llave en tu máquina
@@ -316,12 +316,11 @@ Generado desde `deck.json` en cada build. No editar a mano.
 - **Duración:** 50s
 - **Objetivo:** Generar el par de llaves, copiar la pública al proveedor y entrar como root con la privada y el puerto explícito.
 - **Fuente:** OpenSSH. ssh-keygen, cat y conexión con -i y -p. IP de ejemplo 203.0.113.10, del rango reservado para documentación. Diciembre de 2026.
-- **Campos:** `title` · `sub` · `lines` · `notes` · `web` · `checkpoint` · `aside`
+- **Campos:** `title` · `sub` · `lines` · `notes` · `web` · `checkpoint`
   - `lines`: 3 × ssh-keygen -t ed25519 -C "tu@correo" -f ~… · cat ~/.ssh/my-ssh-key.pub · ssh -i ~/.ssh/my-ssh-key -p 22 root@203.0…
   - `notes`: 2 × Dos archivos · La pública viaja
-  - `web`: icon: globe · title: Web del proveedor · text: Pega la pública, elige Ubuntu 24.04 y crea el VPS.
-  - `checkpoint`: La pública está pegada y el VPS responde por el puerto 22.
-  - `aside`: icon: key-round · title: Llave por defecto · text: Sin `-f`, la llave se llama `id_ed25519` y el comando queda `ssh root@203.0.113.10`, sin `-i` n…
+  - `web`: icon: globe · title: Web del proveedor · text: Pega la pública y crea el VPS.
+  - `checkpoint`: La pública está pegada y el VPS responde.
 
 ### 23 · El usuario y su llave
 
@@ -333,9 +332,9 @@ Generado desde `deck.json` en cada build. No editar a mano.
 - **Fuente:** Ubuntu Server. adduser, usermod e install; copia de authorized_keys con permisos 700 y 600. Diciembre de 2026.
 - **Campos:** `title` · `sub` · `lines` · `notes` · `checkpoint` · `aside`
   - `lines`: 5 × apt update && apt upgrade -y · adduser vibloner · usermod -aG sudo vibloner · install -d -m 700 -o vibloner -g vibloner…
-  - `notes`: 2 × La contraseña tiene dos usos · Copia antes de cerrar
-  - `checkpoint`: Entras como `vibloner` con la llave y `sudo -v` funciona.
-  - `aside`: icon: route · title: Otra ruta válida · text: Genera `~/.ssh/vibloner`, copia con `ssh-copy-id -i ~/.ssh/vibloner.pub vibloner@203.0.113.10` …
+  - `notes`: 2 × Consola y sudo · Copia antes de cerrar
+  - `checkpoint`: Entras como `vibloner` y `sudo -v` funciona.
+  - `aside`: icon: route · title: Otra ruta · text: `ssh-copy-id -i ~/.ssh/vibloner.pub` antes de cerrar.
 
 ### 24 · Cierra el SSH
 
@@ -346,10 +345,10 @@ Generado desde `deck.json` en cada build. No editar a mano.
 - **Objetivo:** Escribir la configuración, validar sintaxis y configuración efectiva, recargar y probar desde otra terminal sin cerrar la actual.
 - **Fuente:** OpenSSH. sshd_config.d con 00- para ganar el primer valor; sshd -t valida la sintaxis y sshd -T muestra la configuración efectiva. Diciembre de 2026.
 - **Campos:** `title` · `sub` · `lines` · `notes` · `checkpoint` · `aside`
-  - `lines`: 9 × nano /etc/ssh/sshd_config.d/00-hardening.… · Port 2026 · file · PermitRootLogin no · file · PasswordAuthentication no · file
+  - `lines`: 3 × sshd -t · systemctl reload ssh · ssh -i ~/.ssh/my-ssh-key -p 2026 vibloner…
   - `notes`: 2 × Valida dos veces · Por qué 00-
-  - `checkpoint`: La segunda terminal entra con `-p 2026` y sin contraseña; la primera sigue abierta.
-  - `aside`: icon: triangle-exclamation-point · title: Antes de recargar · text: El puerto 2026 ya debe estar abierto en el firewall del proveedor. Si algo falla, no cierres la…
+  - `checkpoint`: La segunda terminal entra sin contraseña; la primera sigue abierta.
+  - `aside`: icon: triangle-exclamation-point · title: Antes de recargar · text: El 2026 debe estar abierto en el proveedor. Si falla, no cierres la primera.
 
 ### 25 · Los puertos en las dos capas
 
@@ -362,8 +361,8 @@ Generado desde `deck.json` en cada build. No editar a mano.
 - **Campos:** `title` · `sub` · `lines` · `notes` · `checkpoint` · `aside`
   - `lines`: 6 × ufw status verbose · ufw allow 2026/tcp · ufw allow 80,443/tcp · ufw allow 8443/tcp
   - `notes`: 2 × Dos capas · El panel no es público
-  - `checkpoint`: 2026, 80, 443 y 8443 abiertos en UFW y en el proveedor.
-  - `aside`: icon: door-open · title: Cierra el 22 al final · text: Cuando 2026 ya funcione: `ufw delete allow 22/tcp`, y quítalo también del firewall del proveedo…
+  - `checkpoint`: 2026, 80, 443 y 8443 abiertos en las dos capas.
+  - `aside`: icon: door-open · title: Cierra el 22 al final · text: Con el 2026 funcionando: `ufw delete allow 22/tcp`.
 
 ### 26 · CloudPanel
 

@@ -8,15 +8,20 @@ las capturas de Chromium. Si algo falla, no se publica.
 | Superficie | Ancho | Alto | Por qué |
 |---|---|---|---|
 | Deck | 1366 | 768 | Proyección base y laptop común |
+| Deck | 1366 | 1024 | iPad Pro 12.9 horizontal |
 | Deck | 1920 | 1080 | Pantalla grande / TV |
+| Práctica | 1024 | 768 | iPad horizontal antiguo |
 | Índice | 390 | 844 | Móvil |
 | Índice | 1366 | 768 | Laptop común |
 | Índice | 1920 | 1080 | Pantalla grande |
 
 El deck es una pieza 16:9 de proyección: su matriz obligatoria es
-**1366×768 y 1920×1080, en claro y oscuro** (4 combinaciones). El índice es la
-puerta pública y sí se prueba también a **390×844** (6 combinaciones). Cada
-superficie se revisa además con **movimiento reducido**.
+**1366×768 y 1920×1080, en claro y oscuro** (4 combinaciones), más
+**1366×1024** para el iPad. Las láminas de práctica (`sshuser` y `terminal`)
+se revisan además a **1024×768**, donde el texto de la terminal baja a 12,8 px
+pero no se parte. El índice es la puerta pública y sí se prueba también a
+**390×844** (6 combinaciones). Cada superficie se revisa además con **movimiento
+reducido**.
 
 El deck se valida abriendo el archivo directamente:
 
@@ -95,17 +100,24 @@ montage slide-*.png -tile 6x5 -geometry 480x270+4+4 \
       eliminaron, no se encogieron.
 - [ ] Titular y bajada caben en una línea a 1366×768 o se acortaron.
 - [ ] Los grupos guardan el ritmo mínimo: 12 px título→bajada, 22 px
-      bajada→figura, 20 px entre tarjetas.
+      bajada→cuerpo, 20 px entre tarjetas.
+- [ ] La cabecera arranca a la misma altura en todas las láminas; solo portada,
+      cierre y correo se centran.
+- [ ] La fuente al pie no choca con el último contenido en ninguna lámina.
 - [ ] `title:audit --strict` sin hallazgos.
 - [ ] Las tablas anchas (renovaciones, TCO) no desbordan a 1366.
 - [ ] Las imágenes de marca cargan en ambos temas y con `file://`.
 - [ ] El isotipo de Hetzner (`hetzner-mark.svg`) se ve a 24–34 px, sin wordmark
       gigante ni recorte.
 - [ ] La portada cabe en 1366 y 1920 sin partir palabras.
-- [ ] Las cinco piezas de la lámina 07 se leen en una fila de cinco a 1366.
-- [ ] Las renovaciones de la lámina 08 se leen en 3 × 2 sin apretar precios.
-- [ ] El TCO de la lámina 22 cabe con siete filas, nombre, barras y total sin
-      recortes; la fuente al pie no choca con la última fila.
+- [ ] Las cinco piezas de requisitos se leen en una fila de cinco a 1366.
+- [ ] Las renovaciones se leen en 3 × 2 sin apretar precios.
+- [ ] El TCO cabe con siete filas, nombre, barras y total sin recortes; la
+      fuente al pie no choca con la última fila.
+- [ ] Las cuatro tarjetas de práctica tienen el mismo alto y la misma línea
+      superior; no hay quinta tarjeta ni columna desigual.
+- [ ] La terminal de práctica no parte comandos a 1366×768 ni a 1024×768; la
+      fila completa manda.
 - [ ] Los pines del mapa de cobertura no se solapan ni se salen del SVG; el
       panel derecho (origen, barras de América Latina y nota) no se recorta.
 - [ ] El título del dominio, el hosting y el DNS quedan centrados y se leen como

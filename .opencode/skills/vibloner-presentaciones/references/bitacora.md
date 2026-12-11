@@ -1020,3 +1020,42 @@ deja una sola idea. El índice de láminas permite decidir qué se queda sin lee
 el HTML.
 
 **Estado.** 25 láminas, 900 s, v11.0.0.
+
+## 2026-12-10 — v11.2: cabecera fija, cuerpo arriba y práctica en rejilla
+
+**Problema.** El bloque técnico se sentía pegado y, a la vez, despegado de la
+parte superior: cada lámina centraba su propio contenido, así que el titular y
+la terminal cambiaban de altura. La práctica acumulaba texto en columnas
+desiguales y la lámina 21 mostraba un cambio de puerto que no aportaba.
+
+**Decisión.**
+
+- **El stage deja de centrarse.** `.stage` alinea arriba; `.stage__body` empieza
+  debajo de la cabecera con el mismo `gap`. Solo portada, cierre y correo
+  (`stage--center`) se centran.
+- **La base reserva la fuente.** `--stage-pad-bottom` sube a
+  `clamp(92px, 11vh, 112px)` para que `.source-line` y los dots nunca toquen el
+  contenido. El margen deja de ser simétrico a propósito.
+- **La práctica es una rejilla de cuatro.** `terminal` aplana sus notas,
+  checkpoint y salida en tarjetas iguales (`--practice-card-min`), máximo cuatro.
+  Se eliminó la tarjeta de llave por defecto de la 22 para no apilar una quinta.
+- **La terminal tiene altura propia.** `--practice-term-h:
+  clamp(270px, 38vh, 400px)`; las filas empiezan arriba, como una terminal real.
+  El texto se recortó en 22–25 y la 24 ya no repite el archivo de la 21: solo
+  valida (`sshd -t`), recarga y prueba.
+- **La 21 enseña el archivo completo.** `config.editor` añade `nano
+  /etc/ssh/sshd_config.d/00-hardening.conf`; `config.validate` añade `sshd -t`.
+  El puerto correcto (2026) vive en la bajada y en el archivo, no en una fila
+  «22 → 2026».
+- **iPad horizontal.** Entre 900 y 1100 px, `sshuser` conserva las dos columnas
+  con tipografía comprimida (0,8 rem) en vez de apilarse y desbordar a 768 px de
+  alto.
+
+**Motivo.** La lámina se lee de arriba abajo: primero la idea, después la
+prueba. La alineación superior es estable entre láminas y el aire sobrante queda
+al pie, no entre la cabecera y la figura. La práctica se copia sin apretar.
+
+**Estado.** 29 láminas, 900 s + 3:25 de práctica, v11.2.0. `deck:build`,
+`deck:check`, `title:audit --strict` y `legibility:audit --include-svg
+--strict` sin hallazgos. Capturas de 21–25 a 1366×768 y 1920×1080, claro y
+oscuro; 21–25 a 1024×768 sin desbordes.

@@ -79,15 +79,20 @@ como textura. Un hueco vacío se resuelve con aire, no con letra pequeña.
 
 ## 3. Aire y overflow
 
-- Margen vertical simétrico: `clamp(64px, 8.4vh, 100px)`.
+- Margen superior: `clamp(64px, 8.4vh, 96px)` (`--stage-pad-top`).
+- Margen inferior: `clamp(92px, 11vh, 112px)` (`--stage-pad-bottom`). No es
+  simétrico: ahí viven la fuente (`.source-line`, a 46 px del borde) y los dots.
 - Margen horizontal: `clamp(40px, 6vw, 108px)`.
 - El stage no supera `1560px` de ancho.
-- El contenido no invade el topbar ni los dots; la fuente vive en
-  `.source-line`, fuera del stage.
+- La cabecera queda anclada arriba y el cuerpo empieza debajo; el contenido no
+  invade el topbar ni los dots. La fuente vive en `.source-line`, fuera del
+  stage.
 - Nada de scroll vertical dentro de una lámina.
 - El código y las tablas anchas pueden tener scroll horizontal dentro de su
   bloque, nunca en el `body`.
-- A 1366×768 y 1920×1080 no debe haber recortes ni solapamientos.
+- A 1366×768 y 1920×1080 no debe haber recortes ni solapamientos. En iPad
+  horizontal se valida además 1366×1024 y, para las láminas de práctica,
+  1024×768.
 - Los gráficos altos (mapa, cuadrante) se limitan por altura de viewport, no solo
   por ancho: `width: min(100%, calc((100vh - 440px) * ratio))`. Si no, a
   1366×768 empujan el titular contra el topbar o la fuente contra la figura.
@@ -101,11 +106,12 @@ El aire se mide entre grupos, no entre líneas sueltas. Mínimos a 1366×768:
 | Relación | Mínimo | Token |
 |---|---|---|
 | Titular → bajada | 12 px | `--space-1` |
-| Bajada → figura | 22 px | `--gap-stage` |
+| Bajada → cuerpo | 22 px | `--stage-gap` |
 | Grupo → grupo | 20 px | `--space-3` |
 | Tarjeta → tarjeta | 20 px | `--space-3` |
 | Fila de lista → fila | 10 px | `--space-2` |
-| Borde de la lámina → contenido | 64 px vertical / 40 px horizontal | `--pad-y` / `--pad-x` |
+| Borde superior → cabecera | 64 px | `--stage-pad-top` |
+| Último contenido → fuente | 92 px | `--stage-pad-bottom` |
 
 Reglas:
 
@@ -140,6 +146,7 @@ Criterio de cierre: **0 hallazgos** con `--include-svg` y `--strict`.
 ## 5. Checklist manual
 
 - [ ] 1366×768 y 1920×1080, dark y light.
+- [ ] iPad horizontal (1366×1024) y 1024×768 en las láminas de práctica.
 - [ ] Ningún texto funcional < 12 px.
 - [ ] Ningún texto se sale de su tarjeta, columna o SVG.
 - [ ] El titular no choca con el topbar ni con la fuente al pie.

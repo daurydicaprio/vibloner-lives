@@ -150,6 +150,11 @@ Plantilla de guion: `references/guion.md`.
 El guion se convierte en láminas con estas reglas:
 
 - **Una idea por lámina.** Titular enorme, una bajada corta, 1–3 datos.
+- **Cabecera fija, cuerpo arriba.** El titular arranca siempre a la misma altura
+  y el cuerpo empieza justo debajo, alineado arriba. Solo portada, cierre y
+  correo se centran en vertical. El aire sobrante queda al pie, no entre la
+  cabecera y la figura. Tokens: `--stage-pad-top`, `--stage-pad-bottom`,
+  `--stage-gap`.
 - **Titular y bajada en una línea.** Siempre que el contenido lo permita, el
   titular y la bajada ocupan una sola línea. Si no caben, se acorta el texto; no
   se parte en dos líneas ni se reduce la letra. Cuando la lámina presenta una
@@ -173,6 +178,10 @@ El guion se convierte en láminas con estas reglas:
   lámina con el teclado o con swipe **no** los muestra.
 - **La portada lleva solo la promesa.** Dos líneas grandes, la segunda en cian;
   sin bajada, sin meta, sin herramientas ni ayuda en el centro.
+- **La práctica es una rejilla, no una columna.** Las láminas `terminal` usan
+  una terminal de altura fija (`--practice-term-h`) y debajo hasta cuatro
+  tarjetas iguales: notas, checkpoint y una salida. Sin columnas desiguales ni
+  quinta tarjeta. El copy de cada tarjeta es una frase corta.
 - **La marca manda.** Fondo plano, cian, logo y tipografía de vibloner. Los
   colores de proveedor identifican marcas; no sustituyen al cian.
 

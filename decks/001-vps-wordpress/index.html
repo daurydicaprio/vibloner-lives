@@ -116,6 +116,14 @@
   --space-4: clamp(24px, 3.4vh, 40px);
   --space-5: clamp(34px, 4.8vh, 58px);
 
+  --stage-pad-top: clamp(64px, 8.4vh, 96px);
+  --stage-pad-bottom: clamp(92px, 11vh, 112px);
+  --stage-gap: clamp(22px, 3.2vh, 38px);
+  --content-max: 1180px;
+  --practice-max: 1280px;
+  --practice-term-h: clamp(270px, 38vh, 400px);
+  --practice-card-min: clamp(86px, 10.5vh, 112px);
+
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
@@ -331,13 +339,22 @@ body.show-ui .chrome { opacity: 1; pointer-events: auto; }
   max-width: 1560px;
   height: 100%;
   max-height: 100vh;
-  padding: clamp(64px, 8.4vh, 100px) clamp(40px, 6vw, 108px);
+  padding: var(--stage-pad-top) clamp(40px, 6vw, 108px) var(--stage-pad-bottom);
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: clamp(22px, 3.2vh, 38px);
+  justify-content: flex-start;
+  gap: var(--stage-gap);
 }
+.stage--center { justify-content: center; }
 .stage--cover { align-items: flex-start; justify-content: center; }
+.stage__body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: var(--stage-gap);
+}
 
 .head { display: flex; flex-direction: column; gap: 12px; max-width: 1120px; }
 .head--center { align-items: center; text-align: center; margin-inline: auto; }
@@ -1323,19 +1340,21 @@ body.paused *::after { animation-play-state: paused !important; }
 
 
 /* ---------- Práctica de terminal ---------- */
-.practice { display: flex; flex-direction: column; gap: clamp(16px, 2.2vh, 24px); width: 100%; max-width: 1240px; margin-inline: auto; }
-.practice__term { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; box-shadow: 0 24px 56px rgba(0,0,0,0.18); }
+.practice { display: flex; flex-direction: column; gap: clamp(18px, 2.4vh, 26px); width: 100%; max-width: var(--practice-max); margin-inline: auto; min-height: 0; }
+.practice__term { display: flex; flex-direction: column; height: var(--practice-term-h); background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; box-shadow: 0 24px 56px rgba(0,0,0,0.18); }
 .term__screen {
-  padding: clamp(14px, 2vh, 20px) clamp(18px, 2vw, 26px);
+  padding: clamp(18px, 2.4vh, 26px) clamp(20px, 2.2vw, 30px);
   font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   font-size: clamp(0.98rem, 1.25vw, 1.12rem);
   line-height: 1.46;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  justify-content: flex-start;
+  gap: clamp(4px, 0.7vh, 8px);
+  flex: 1;
   overflow: hidden;
 }
-.term__row { display: grid; grid-template-columns: 1.4em minmax(0, 1fr); gap: 0; opacity: 0; color: var(--text); }
+.term__row { display: grid; grid-template-columns: 1.4em minmax(0, 1fr); gap: 0; min-height: 1.75em; align-items: center; opacity: 0; color: var(--text); }
 .term__prompt { color: var(--accent); font-weight: 800; }
 .term__cmd { white-space: pre-wrap; overflow-wrap: normal; min-width: 0; }
 .term__row--file .term__cmd { color: var(--text-sec); }
@@ -1373,24 +1392,25 @@ body.paused *::after { animation-play-state: paused !important; }
 @keyframes termDim { to { color: var(--muted); } }
 @keyframes termBlink { 0%, 48% { opacity: 1; } 50%, 100% { opacity: 0; } }
 @keyframes termCursorOn { 0% { visibility: visible; } 100% { visibility: hidden; } }
-.practice__foot { display: grid; grid-template-columns: 1.08fr 1fr 1fr; gap: clamp(14px, 2vw, 26px); align-items: stretch; }
-.practice__notes, .practice__extra { display: flex; flex-direction: column; gap: 8px; justify-content: flex-start; }
-.practice__note, .practice__web, .practice__aside { display: flex; gap: 9px; align-items: flex-start; }
-.practice__note p, .practice__check p, .practice__web p, .practice__aside p { display: flex; flex-direction: column; gap: 2px; margin: 0; min-width: 0; }
-.practice__note-icon { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 7px; background: var(--accent-soft); color: var(--accent-text); font-size: 15px; }
-.practice__note b, .practice__check b, .practice__web b, .practice__aside b { font-size: 0.9rem; font-weight: 850; letter-spacing: -0.01em; color: var(--text); }
-.practice__note p span, .practice__web p span, .practice__aside p span { font-size: clamp(0.86rem, 0.95vw, 0.94rem); line-height: 1.4; color: var(--muted); }
-.practice__check { display: flex; gap: 10px; align-items: flex-start; padding: 11px 13px; border-radius: 12px; background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent-line); }
-.practice__check .practice__note-icon { background: var(--accent); color: var(--accent-ink); }
-.practice__check b { color: var(--accent-text); }
-.practice__check p span { font-size: clamp(0.86rem, 0.95vw, 0.94rem); line-height: 1.4; color: var(--text-sec); }
+
+.practice__foot { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.3vw, 18px); align-items: stretch; flex: none; }
+.practice__foot--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.practice__cell { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 12px; background: var(--elevated); box-shadow: inset 0 0 0 1px var(--border); min-height: var(--practice-card-min); min-width: 0; }
+.practice__cell p { display: flex; flex-direction: column; gap: 3px; margin: 0; min-width: 0; }
+.practice__cell b { font-size: 0.9rem; font-weight: 850; letter-spacing: -0.01em; color: var(--text); }
+.practice__cell p span { font-size: clamp(0.84rem, 0.92vw, 0.92rem); line-height: 1.38; color: var(--muted); }
+.practice__cell--check { background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent-line); }
+.practice__cell--check b { color: var(--accent-text); }
+.practice__cell--check p span { color: var(--text-sec); }
+.practice__cell--check .practice__cell-icon { background: var(--accent); color: var(--accent-ink); }
+.practice__cell-icon { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 7px; background: var(--accent-soft); color: var(--accent-text); font-size: 15px; }
 .practice__foot code, .panel__access code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.94em; color: var(--accent-text); background: var(--accent-soft); padding: 0 3px; border-radius: 4px; }
 .practice-tag { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.08em; color: var(--accent-text); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent-line); padding: 4px 9px; border-radius: 999px; }
 .practice-tag[hidden] { display: none; }
 
 
 /* ---------- Usuario y SSH ---------- */
-.user { display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr); gap: clamp(30px, 4.2vw, 58px); align-items: stretch; width: 100%; max-width: 1180px; margin-inline: auto; }
+.user { display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr); gap: clamp(30px, 4.2vw, 58px); align-items: stretch; width: 100%; max-width: var(--content-max); margin-inline: auto; }
 .user__steps { display: flex; flex-direction: column; }
 .user__step { display: grid; grid-template-columns: 30px 38px minmax(0, 1fr); align-items: center; gap: 10px; padding-block: clamp(9px, 1.5vh, 14px); border-bottom: 1px solid var(--border); }
 .user__step:last-of-type { border-bottom: 0; }
@@ -1402,12 +1422,8 @@ body.paused *::after { animation-play-state: paused !important; }
 .user__test { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 0.95rem; margin-top: 14px; padding-top: 14px; }
 .user__test code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--text-sec); }
 .user__config { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
-.user__file { padding: 14px 18px 0; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.94rem; color: var(--text-sec); overflow-wrap: anywhere; }
-.user__port { display: flex; align-items: center; gap: 8px; padding: 12px 18px 2px; font-size: 0.9rem; color: var(--muted); }
-.user__port b { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 1.12rem; color: var(--text); font-variant-numeric: tabular-nums; }
-.user__port .user__port-new { color: var(--accent); }
-.user__port em { font-style: normal; color: var(--muted); }
-.term__code--tight { display: flex; flex: 1; flex-direction: column; justify-content: center; gap: 4px; font-size: clamp(1rem, 1.2vw, 1.14rem); padding: 12px 18px 16px; }
+.term__line--file { padding-left: 1.4em; color: var(--text-sec); }
+.term__code--tight { display: flex; flex: 1; flex-direction: column; justify-content: flex-start; gap: 2px; font-size: clamp(0.98rem, 1.15vw, 1.08rem); padding: 18px 18px 16px; }
 
 
 /* ---------- Firewall ---------- */
@@ -1429,7 +1445,7 @@ body.paused *::after { animation-play-state: paused !important; }
 .fw__port--closed .fw__num, .fw__port--closed .fw__state { color: var(--warn-ink); }
 
 /* ---------- CloudPanel ---------- */
-.panel { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr); gap: clamp(34px, 4.4vw, 62px); align-items: center; width: 100%; max-width: 1220px; margin-inline: auto; }
+.panel { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr); gap: clamp(34px, 4.4vw, 62px); align-items: start; width: 100%; max-width: 1220px; margin-inline: auto; }
 .panel__left { display: flex; flex-direction: column; gap: clamp(22px, 3.2vh, 32px); min-width: 0; }
 .panel__facts { display: flex; flex-direction: column; gap: 12px; }
 .panel__reqs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 16px); }
@@ -1717,6 +1733,15 @@ body.paused *::after { animation-play-state: paused !important; }
   .renew-row__price { grid-column: 2; grid-row: 1; }
   .renew-row__chart { grid-column: 1 / -1; }
 }
+/* iPad horizontal: mantiene las dos columnas del acceso y comprime la terminal. */
+@media (min-width: 900px) and (max-width: 1100px) {
+  .user { grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr); gap: 22px; }
+  .user__step { grid-template-columns: 24px 30px minmax(0, 1fr); gap: 8px; padding-block: 7px; }
+  .user__copy b { font-size: 0.95rem; }
+  .user__copy code { font-size: 0.8rem; }
+  .user__test { margin-top: 8px; padding-top: 8px; font-size: 0.82rem; }
+  .term__code--tight { font-size: 0.8rem; padding: 12px 14px; }
+}
 @media (max-width: 860px) {
   .req__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .fail__head, .fail__row { grid-template-columns: 1fr; gap: 4px; }
@@ -1834,7 +1859,9 @@ body.paused *::after { animation-play-state: paused !important; }
       <div class="head head--center">
         <h2 class="title anim">El hosting barato no es tan barato</h2>
         <p class="sub anim d1">La promo dura un año; la renovación, cinco. De mayor a menor.</p>
-      </div>
+      </div><!--head-end-->
+      <div class="stage__body">
+
       <div class="stats">
         <div class="stat anim d2">
           
@@ -1861,6 +1888,7 @@ body.paused *::after { animation-play-state: paused !important; }
           <span class="stat__note">$12 × 12</span>
         </div>
       </div>
+      </div>
     </div>
   </section>
 
@@ -1870,7 +1898,9 @@ body.paused *::after { animation-play-state: paused !important; }
       <div class="head head--center">
         <h2 class="title anim">La ruta completa</h2>
         <p class="sub anim d1">Dominio, DNS, llave, firewall, VPS, panel, WordPress y correo.</p>
-      </div>
+      </div><!--head-end-->
+      <div class="stage__body">
+
       <div class="routewrap anim d2">
         <svg id="routeSvg" class="route" viewBox="0 0 1140 370" role="img" aria-label="Ruta de ocho etapas: dominio, DNS, llave SSH, VPS, firewall, panel, WordPress y correo próximamente">
           <path id="routePath" class="route__base" d="M120 90 H1020 C1080 90 1080 270 1020 270 H120"></path>
@@ -1943,6 +1973,7 @@ body.paused *::after { animation-play-state: paused !important; }
           <circle class="route__ball" r="7"></circle>
         </svg>
       </div>
+      </div>
     </div>
   </section>
 
@@ -1952,7 +1983,9 @@ body.paused *::after { animation-play-state: paused !important; }
       <div class="head head--center">
         <h2 class="title anim">Divide y vencerás</h2>
         <p class="sub anim d1">El VPS se queda con la web. El DNS, el correo y las herramientas viven aparte.</p>
-      </div>
+      </div><!--head-end-->
+      <div class="stage__body">
+
       <div class="split">
         <div class="split__rail" aria-hidden="true">
           <span class="split__rail-line"></span>
@@ -1981,6 +2014,7 @@ body.paused *::after { animation-play-state: paused !important; }
         </article>
         </div>
       </div>
+      </div>
     </div>
   </section>
 
@@ -1990,7 +2024,9 @@ body.paused *::after { animation-play-state: paused !important; }
       <div class="head head--center">
         <h2 class="title anim">No estoy en contra del compartido</h2>
         <p class="sub anim d1">Cada servicio tiene su público. La comodidad se paga; aprender también rinde.</p>
-      </div>
+      </div><!--head-end-->
+      <div class="stage__body">
+
       <div class="trade">
                 <article class="trade__card trade__card--shared anim d2">
           <span class="trade__label"><svg class="icon" aria-hidden="true"><use href="#i-building-complex"></use></svg> Hosting compartido</span>
@@ -2005,6 +2041,7 @@ body.paused *::after { animation-play-state: paused !important; }
         <span class="trade__vs" aria-hidden="true">VS</span>
       </div>
       <p class="trade__decision anim d4"><b>Tú decides</b>: por tu tiempo y por lo que quieras aprender.</p>
+      </div>
     </div>
   </section>
 
@@ -2014,7 +2051,9 @@ body.paused *::after { animation-play-state: paused !important; }
       <div class="head head--center">
         <h2 class="title anim">La decisión no es de marca</h2>
         <p class="sub anim d1">Es de control, tiempo y costo real.</p>
-      </div>
+      </div><!--head-end-->
+      <div class="stage__body">
+
       <div class="verdict">
         <div class="verdict__col verdict__col--accent anim d2">
           <span class="verdict__frame" aria-hidden="true"></span>
@@ -2050,6 +2089,7 @@ body.paused *::after { animation-play-state: paused !important; }
         </div>
       </div>
       <p class="verdict__decision anim d4">VPS para control. Compartido para simplicidad.</p>
+      </div>
     </div>
   </section>
 
@@ -2059,7 +2099,9 @@ body.paused *::after { animation-play-state: paused !important; }
       <div class="head head--center">
         <h2 class="title anim">El dominio es tu dirección</h2>
         <p class="sub anim d1">Un nombre y una extensión. Eso es lo que compras.</p>
-      </div>
+      </div><!--head-end-->
+      <div class="stage__body">
+
       <div class="domain anim d2">
         <div class="domain__bar">
           <svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>
@@ -2076,6 +2118,7 @@ body.paused *::after { animation-play-state: paused !important; }
           </div>
         </div>
       </div>
+      </div>
     </div>
   </section>
 
@@ -2085,7 +2128,9 @@ body.paused *::after { animation-play-state: paused !important; }
       <div class="head head--center">
         <h2 class="title anim">El DNS traduce el nombre</h2>
         <p class="sub anim d1">Una tabla convierte el nombre en la IP del servidor. El TTL decide cuánto tarda.</p>
-      </div>
+      </div><!--head-end-->
+      <div class="stage__body">
+
       <div class="dns-flow anim d2" role="img" aria-label="tusitioweb.com se traduce por DNS a 203.0.113.10">
         <span class="dns-flow__node">
           <b>tusitioweb.com</b>
@@ -2147,6 +2192,7 @@ body.paused *::after { animation-play-state: paused !important; }
         </ul>
       </div>
       
+      </div>
     </div>
   </section>
 
@@ -2156,7 +2202,9 @@ body.paused *::after { animation-play-state: paused !important; }
       <div class="head head--center">
         <h2 class="title anim">El hosting es la casa</h2>
         <p class="sub anim d1">El dominio es la dirección; el hosting, la casa. El correo va aparte.</p>
-      </div>
+      </div><!--head-end-->
+      <div class="stage__body">
+
       <div class="host anim d2">
         <div class="host__address"><svg class="icon" aria-hidden="true"><use href="#i-globe"></use></svg> <b>tusitioweb.com</b></div>
         <div class="host__link" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></div>
@@ -2192,6 +2240,7 @@ body.paused *::after { animation-play-state: paused !important; }
           </div>
         </div>
       </div>
+      </div>
     </div>
   </section>
 
@@ -2201,7 +2250,9 @@ body.paused *::after { animation-play-state: paused !important; }
       <div class="head head--center">
         <h2 class="title anim">Alquilas una máquina</h2>
         <p class="sub anim d1">No compras hardware: pagas por mes CPU, RAM, disco, red y una IP.</p>
-      </div>
+      </div><!--head-end-->
+      <div class="stage__body">
+
       <ul class="req__list">
         <li class="req__item anim d1" style="--i:0">
           <span class="req__icon"><svg class="icon" aria-hidden="true"><use href="#i-cpu"></use></svg></span>
@@ -2240,6 +2291,7 @@ body.paused *::after { animation-play-state: paused !important; }
         </li>
       </ul>
       <p class="specs__note anim d4">Se paga por mes. No hay hardware que comprar.</p>
+      </div>
     </div>
   </section>
 
@@ -2249,7 +2301,9 @@ body.paused *::after { animation-play-state: paused !important; }
       <div class="head head--center">
         <h2 class="title anim">El VPS es diferente</h2>
         <p class="sub anim d1">Sin promo ni contrato: se paga por mes. De menor a mayor.</p>
-      </div>
+      </div><!--head-end-->
+      <div class="stage__body">
+
       <div class="renew-list renew-list--dense">
         <div class="renew-list__head anim d1">
           <span>Proveedor</span>
@@ -2423,6 +2477,7 @@ body.paused *::after { animation-play-state: paused !important; }
           </span>
         </div>
       </div>
+      </div>
     </div>
   </section>
 
@@ -2432,7 +2487,9 @@ body.paused *::after { animation-play-state: paused !important; }
       <div class="head head--center">
         <h2 class="title anim">El VPS no solo es más económico</h2>
         <p class="sub anim d1">Un VPS de $12 rinde más que compartidos que prometen más núcleos.</p>
-      </div>
+      </div><!--head-end-->
+      <div class="stage__body">
+
       <div class="power">
         <ul class="power__list">
         <li class="power__item brand--vultr anim d2">
@@ -2516,6 +2573,7 @@ body.paused *::after { animation-play-state: paused !important; }
           
         </div>
       </div>
+      </div>
     </div>
   </section>
 
@@ -2525,7 +2583,9 @@ body.paused *::after { animation-play-state: paused !important; }
       <div class="head head--center">
         <h2 class="title anim">Una computadora que no duerme</h2>
         <p class="sub anim d1">Una máquina solo para ti, con IP propia y acceso root.</p>
-      </div>
+      </div><!--head-end-->
+      <div class="stage__body">
+
       <div class="vps">
         <div class="vps__specs">
           <div class="vps__ip anim d1"><svg class="icon" aria-hidden="true"><use href="#i-map-pin"></use></svg> <span>IP</span> <b>203.0.113.10</b></div>
@@ -2574,6 +2634,7 @@ body.paused *::after { animation-play-state: paused !important; }
           </svg>
         </div>
       </div>
+      </div>
     </div>
   </section>
 
@@ -2583,7 +2644,9 @@ body.paused *::after { animation-play-state: paused !important; }
       <div class="head head--center">
         <h2 class="title anim">Compartido o VPS</h2>
         <p class="sub anim d1">En compartido, tu web compite por CPU y RAM. En un VPS, esos recursos son tuyos.</p>
-      </div>
+      </div><!--head-end-->
+      <div class="stage__body">
+
       <div class="share">
         <article class="share__card share__card--shared anim d2">
           <div class="share__art">
@@ -2643,6 +2706,7 @@ body.paused *::after { animation-play-state: paused !important; }
           </div>
         </article>
       </div>
+      </div>
     </div>
   </section>
 
@@ -2652,7 +2716,9 @@ body.paused *::after { animation-play-state: paused !important; }
       <div class="head head--center">
         <h2 class="title anim">Tres VPS, tres facturas</h2>
         <p class="sub anim d1">Dos gigas de RAM en Vultr, DigitalOcean y Hetzner.</p>
-      </div>
+      </div><!--head-end-->
+      <div class="stage__body">
+
       <div class="provs">
         <article class="prov prov--vultr anim d2">
           <div class="prov__top">
@@ -2688,6 +2754,7 @@ body.paused *::after { animation-play-state: paused !important; }
           <div class="prov__next"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg> <span>4 GB · €32,49</span></div>
         </article>
       </div>
+      </div>
     </div>
   </section>
 
@@ -2697,7 +2764,9 @@ body.paused *::after { animation-play-state: paused !important; }
       <div class="head head--center">
         <h2 class="title anim">Más cerca, menos espera</h2>
         <p class="sub anim d1">El ping mide el viaje de ida y vuelta. Menos milisegundos, menos espera.</p>
-      </div>
+      </div><!--head-end-->
+      <div class="stage__body">
+
       <div class="cov">
         <div class="cov__mapcol">
           <div class="cov__map anim d2">
@@ -2763,12 +2832,13 @@ body.paused *::after { animation-play-state: paused !important; }
           <p class="cov__note anim d4">Vultr tiene tres regiones en América Latina; DigitalOcean y Hetzner, ninguna. Haz ping al nodo antes de comprar.</p>
         </div>
       </div>
+      </div>
     </div>
   </section>
 
   <!-- 17 · ¿Y el puerto para correos electrónicos? -->
   <section class="slide" data-key="i" data-title="¿Y el puerto para correos electrónicos?" aria-label="¿Y el puerto para correos electrónicos?" data-source="Documentación de Vultr sobre SMTP y puerto 25, diciembre de 2026. Requisitos habituales: caso de uso, SPF/DKIM/DMARC y volumen.">
-    <div class="stage">
+    <div class="stage stage--center">
       <div class="mail anim d1">
         <h2 class="title">¿Y el puerto para correos electrónicos?</h2>
         <div class="mail__port">
@@ -2810,7 +2880,9 @@ body.paused *::after { animation-play-state: paused !important; }
       <div class="head head--center">
         <h2 class="title anim">Qué puede fallar</h2>
         <p class="sub anim d1">Cinco fallos comunes. Todos se diagnostican en minutos, sin reinstalar.</p>
-      </div>
+      </div><!--head-end-->
+      <div class="stage__body">
+
       <div class="fail">
         <div class="fail__head anim d1">
           <span>Síntoma</span>
@@ -2838,6 +2910,7 @@ body.paused *::after { animation-play-state: paused !important; }
         </div>
       </div>
       <p class="fail__note anim d4">Si algo falla, diagnostica la capa. No reinstales.</p>
+      </div>
     </div>
   </section>
 
@@ -2847,7 +2920,9 @@ body.paused *::after { animation-play-state: paused !important; }
       <div class="head head--center">
         <h2 class="title anim">Una llave, no una contraseña</h2>
         <p class="sub anim d1">La privada se queda contigo; la pública vive en el servidor. Juntas abren la puerta.</p>
-      </div>
+      </div><!--head-end-->
+      <div class="stage__body">
+
       <div class="ssh">
         <div class="ssh__term anim d2">
           <div class="term__bar"><span></span><span></span><span></span></div>
@@ -2886,6 +2961,7 @@ body.paused *::after { animation-play-state: paused !important; }
           <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg> Nunca la compartas</li>
         </ul>
       </div>
+      </div>
     </div>
   </section>
 
@@ -2895,7 +2971,9 @@ body.paused *::after { animation-play-state: paused !important; }
       <div class="head head--center">
         <h2 class="title anim">Abre solo lo que usas</h2>
         <p class="sub anim d1">Dos capas: proveedor y servidor. El 25 se pide aparte.</p>
-      </div>
+      </div><!--head-end-->
+      <div class="stage__body">
+
       <div class="fw">
         <div class="fw__art anim d2">
           <div class="fw__ring"></div>
@@ -2930,6 +3008,7 @@ body.paused *::after { animation-play-state: paused !important; }
           </div>
         </div>
       </div>
+      </div>
     </div>
   </section>
 
@@ -2938,8 +3017,10 @@ body.paused *::after { animation-play-state: paused !important; }
     <div class="stage">
       <div class="head head--center">
         <h2 class="title anim">Entra como tú y prueba el acceso</h2>
-        <p class="sub anim d1">Usuario con sudo, puerto nuevo y prueba desde otra sesión.</p>
-      </div>
+        <p class="sub anim d1">Usuario con sudo, SSH en el 2026 y prueba desde otra sesión.</p>
+      </div><!--head-end-->
+      <div class="stage__body">
+
       <div class="user">
         <div class="user__steps">
           <div class="user__step anim d2">
@@ -2986,16 +3067,17 @@ body.paused *::after { animation-play-state: paused !important; }
         </div>
         <div class="user__config anim d3">
           <div class="term__bar"><span></span><span></span><span></span></div>
-          <div class="user__file">/etc/ssh/sshd_config.d/00-hardening.conf</div>
-          <div class="user__port"><span>Puerto SSH</span><b>22</b><em aria-hidden="true">→</em><b class="user__port-new">2026</b></div>
-          <pre class="term__code term__code--tight">
-            <span>Port 2026</span>
-            <span>PermitRootLogin no</span>
-            <span>PasswordAuthentication no</span>
-            <span>KbdInteractiveAuthentication no</span>
-            <span>PubkeyAuthentication yes</span>
-          </pre>
+          <div class="term__code term__code--tight">
+            <span class="term__line"><span class="term__prompt">$</span> nano /etc/ssh/sshd_config.d/00-hardening.conf</span>
+            <span class="term__line term__line--file">Port 2026</span>
+            <span class="term__line term__line--file">PermitRootLogin no</span>
+            <span class="term__line term__line--file">PasswordAuthentication no</span>
+            <span class="term__line term__line--file">KbdInteractiveAuthentication no</span>
+            <span class="term__line term__line--file">PubkeyAuthentication yes</span>
+            <span class="term__line"><span class="term__prompt">$</span> sshd -t</span>
+          </div>
         </div>
+      </div>
       </div>
     </div>
   </section>
@@ -3006,7 +3088,9 @@ body.paused *::after { animation-play-state: paused !important; }
       <div class="head head--center">
         <h2 class="title anim">La llave en tu máquina</h2>
         <p class="sub anim d1">Genera el par, copia la pública en la web del proveedor y entra con la privada.</p>
-      </div>
+      </div><!--head-end-->
+      <div class="stage__body">
+
       <div class="practice">
         <div class="practice__term anim d2">
           <div class="term__bar"><span></span><span></span><span></span></div>
@@ -3026,31 +3110,24 @@ body.paused *::after { animation-play-state: paused !important; }
           </div>
         </div>
         <div class="practice__foot anim d3">
-          <div class="practice__notes">
-          <div class="practice__note">
-            <span class="practice__note-icon"><svg class="icon" aria-hidden="true"><use href="#i-key-round"></use></svg></span>
-            <p><b>Dos archivos</b><span><code>my-ssh-key</code> es la privada; <code>my-ssh-key.pub</code> es la pública.</span></p>
+          <div class="practice__cell practice__cell--note">
+            <span class="practice__cell-icon"><svg class="icon" aria-hidden="true"><use href="#i-key-round"></use></svg></span>
+            <p><b>Dos archivos</b><span><code>my-ssh-key</code> es privada; <code>.pub</code> es pública.</span></p>
           </div>
-          <div class="practice__note">
-            <span class="practice__note-icon"><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg></span>
-            <p><b>La pública viaja</b><span><code>cat</code> la muestra para pegarla en la web del proveedor.</span></p>
+          <div class="practice__cell practice__cell--note">
+            <span class="practice__cell-icon"><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg></span>
+            <p><b>La pública viaja</b><span><code>cat</code> la muestra para pegarla en el proveedor.</span></p>
           </div>
+          <div class="practice__cell practice__cell--check">
+            <span class="practice__cell-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+            <p><b>Antes de seguir</b><span>La pública está pegada y el VPS responde.</span></p>
           </div>
-          <div class="practice__check">
-            <span class="practice__note-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
-            <p><b>Antes de seguir</b><span>La pública está pegada y el VPS responde por el puerto 22.</span></p>
+          <div class="practice__cell practice__cell--extra">
+            <span class="practice__cell-icon"><svg class="icon" aria-hidden="true"><use href="#i-globe"></use></svg></span>
+            <p><b>Web del proveedor</b><span>Pega la pública y crea el VPS.</span></p>
           </div>
-        <div class="practice__extra">
-            <div class="practice__web">
-              <span class="practice__note-icon"><svg class="icon" aria-hidden="true"><use href="#i-globe"></use></svg></span>
-              <p><b>Web del proveedor</b><span>Pega la pública, elige Ubuntu 24.04 y crea el VPS.</span></p>
-            </div>
-            <div class="practice__aside">
-              <span class="practice__note-icon"><svg class="icon" aria-hidden="true"><use href="#i-key-round"></use></svg></span>
-              <p><b>Llave por defecto</b><span>Sin <code>-f</code>, la llave se llama <code>id_ed25519</code> y el comando queda <code>ssh root@203.0.113.10</code>, sin <code>-i</code> ni <code>-p</code>.</span></p>
-            </div>
         </div>
-        </div>
+      </div>
       </div>
     </div>
   </section>
@@ -3061,7 +3138,9 @@ body.paused *::after { animation-play-state: paused !important; }
       <div class="head head--center">
         <h2 class="title anim">El usuario y su llave</h2>
         <p class="sub anim d1">Crea el usuario con sudo y déjale tu llave antes de cerrar la contraseña.</p>
-      </div>
+      </div><!--head-end-->
+      <div class="stage__body">
+
       <div class="practice">
         <div class="practice__term anim d2">
           <div class="term__bar"><span></span><span></span><span></span></div>
@@ -3089,27 +3168,24 @@ body.paused *::after { animation-play-state: paused !important; }
           </div>
         </div>
         <div class="practice__foot anim d3">
-          <div class="practice__notes">
-          <div class="practice__note">
-            <span class="practice__note-icon"><svg class="icon" aria-hidden="true"><use href="#i-lock-keyhole"></use></svg></span>
-            <p><b>La contraseña tiene dos usos</b><span>Entrar por la consola web del proveedor y usar <code>sudo</code>. El SSH usará la llave.</span></p>
+          <div class="practice__cell practice__cell--note">
+            <span class="practice__cell-icon"><svg class="icon" aria-hidden="true"><use href="#i-lock-keyhole"></use></svg></span>
+            <p><b>Consola y sudo</b><span>La contraseña sirve para la consola web y <code>sudo</code>.</span></p>
           </div>
-          <div class="practice__note">
-            <span class="practice__note-icon"><svg class="icon" aria-hidden="true"><use href="#i-key-round"></use></svg></span>
-            <p><b>Copia antes de cerrar</b><span><code>install</code> deja <code>.ssh</code> en 700 y <code>authorized_keys</code> en 600, con dueño <code>vibloner</code>.</span></p>
+          <div class="practice__cell practice__cell--note">
+            <span class="practice__cell-icon"><svg class="icon" aria-hidden="true"><use href="#i-key-round"></use></svg></span>
+            <p><b>Copia antes de cerrar</b><span><code>install</code> deja 700 y 600, con dueño <code>vibloner</code>.</span></p>
           </div>
+          <div class="practice__cell practice__cell--check">
+            <span class="practice__cell-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+            <p><b>Antes de seguir</b><span>Entras como <code>vibloner</code> y <code>sudo -v</code> funciona.</span></p>
           </div>
-          <div class="practice__check">
-            <span class="practice__note-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
-            <p><b>Antes de seguir</b><span>Entras como <code>vibloner</code> con la llave y <code>sudo -v</code> funciona.</span></p>
+          <div class="practice__cell practice__cell--extra">
+            <span class="practice__cell-icon"><svg class="icon" aria-hidden="true"><use href="#i-route"></use></svg></span>
+            <p><b>Otra ruta</b><span><code>ssh-copy-id -i ~/.ssh/vibloner.pub</code> antes de cerrar.</span></p>
           </div>
-        <div class="practice__extra">
-            <div class="practice__aside">
-              <span class="practice__note-icon"><svg class="icon" aria-hidden="true"><use href="#i-route"></use></svg></span>
-              <p><b>Otra ruta válida</b><span>Genera <code>~/.ssh/vibloner</code>, copia con <code>ssh-copy-id -i ~/.ssh/vibloner.pub vibloner@203.0.113.10</code> y prueba antes de endurecer.</span></p>
-            </div>
         </div>
-        </div>
+      </div>
       </div>
     </div>
   </section>
@@ -3119,72 +3195,47 @@ body.paused *::after { animation-play-state: paused !important; }
     <div class="stage">
       <div class="head head--center">
         <h2 class="title anim">Cierra el SSH</h2>
-        <p class="sub anim d1">Escribe la configuración, valida, recarga y prueba desde otra terminal.</p>
-      </div>
+        <p class="sub anim d1">Valida la configuración, recarga el servicio y prueba desde otra terminal.</p>
+      </div><!--head-end-->
+      <div class="stage__body">
+
       <div class="practice">
         <div class="practice__term anim d2">
           <div class="term__bar"><span></span><span></span><span></span></div>
           <div class="term__screen" role="group" aria-label="Secuencia de comandos">
           <div class="term__row term__row--cmd" style="--i:0">
             <span class="term__prompt" aria-hidden="true">$</span>
-            <span class="term__cmd">nano /etc/ssh/sshd_config.d/00-hardening.conf</span>
+            <span class="term__cmd">sshd -t</span>
           </div>
-          <div class="term__row term__row--file" style="--i:1">
-            <span class="term__prompt" aria-hidden="true">&nbsp;</span>
-            <span class="term__cmd">Port 2026</span>
-          </div>
-          <div class="term__row term__row--file" style="--i:2">
-            <span class="term__prompt" aria-hidden="true">&nbsp;</span>
-            <span class="term__cmd">PermitRootLogin no</span>
-          </div>
-          <div class="term__row term__row--file" style="--i:3">
-            <span class="term__prompt" aria-hidden="true">&nbsp;</span>
-            <span class="term__cmd">PasswordAuthentication no</span>
-          </div>
-          <div class="term__row term__row--file" style="--i:4">
-            <span class="term__prompt" aria-hidden="true">&nbsp;</span>
-            <span class="term__cmd">KbdInteractiveAuthentication no</span>
-          </div>
-          <div class="term__row term__row--file" style="--i:5">
-            <span class="term__prompt" aria-hidden="true">&nbsp;</span>
-            <span class="term__cmd">PubkeyAuthentication yes</span>
-          </div>
-          <div class="term__row term__row--cmd" style="--i:6">
-            <span class="term__prompt" aria-hidden="true">$</span>
-            <span class="term__cmd">sshd -t &amp;&amp; sshd -T | grep -Ei &#39;^(port|permitrootlogin|passwordauthentication|kbdinteractiveauthentication|pubkeyauthentication)&#39;</span>
-          </div>
-          <div class="term__row term__row--cmd" style="--i:7">
+          <div class="term__row term__row--cmd" style="--i:1">
             <span class="term__prompt" aria-hidden="true">$</span>
             <span class="term__cmd">systemctl reload ssh</span>
           </div>
-          <div class="term__row term__row--cmd" style="--i:8">
+          <div class="term__row term__row--cmd" style="--i:2">
             <span class="term__prompt" aria-hidden="true">$</span>
             <span class="term__cmd">ssh -i ~/.ssh/my-ssh-key -p 2026 vibloner@203.0.113.10</span>
           </div>
           </div>
         </div>
         <div class="practice__foot anim d3">
-          <div class="practice__notes">
-          <div class="practice__note">
-            <span class="practice__note-icon"><svg class="icon" aria-hidden="true"><use href="#i-terminal"></use></svg></span>
-            <p><b>Valida dos veces</b><span><code>sshd -t</code> revisa la sintaxis; <code>sshd -T</code> muestra lo que el servidor aplicará de verdad.</span></p>
+          <div class="practice__cell practice__cell--note">
+            <span class="practice__cell-icon"><svg class="icon" aria-hidden="true"><use href="#i-terminal"></use></svg></span>
+            <p><b>Valida dos veces</b><span><code>sshd -t</code> sintaxis; <code>sshd -T</code> configuración efectiva.</span></p>
           </div>
-          <div class="practice__note">
-            <span class="practice__note-icon"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg></span>
-            <p><b>Por qué 00-</b><span>OpenSSH usa el primer valor que encuentra. <code>00-hardening.conf</code> gana sobre <code>50-cloud-init.conf</code>.</span></p>
+          <div class="practice__cell practice__cell--note">
+            <span class="practice__cell-icon"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg></span>
+            <p><b>Por qué 00-</b><span>OpenSSH usa el primer valor: gana sobre <code>50-cloud-init.conf</code>.</span></p>
           </div>
+          <div class="practice__cell practice__cell--check">
+            <span class="practice__cell-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+            <p><b>Antes de seguir</b><span>La segunda terminal entra sin contraseña; la primera sigue abierta.</span></p>
           </div>
-          <div class="practice__check">
-            <span class="practice__note-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
-            <p><b>Antes de seguir</b><span>La segunda terminal entra con <code>-p 2026</code> y sin contraseña; la primera sigue abierta.</span></p>
+          <div class="practice__cell practice__cell--extra">
+            <span class="practice__cell-icon"><svg class="icon" aria-hidden="true"><use href="#i-triangle-exclamation-point"></use></svg></span>
+            <p><b>Antes de recargar</b><span>El 2026 debe estar abierto en el proveedor. Si falla, no cierres la primera.</span></p>
           </div>
-        <div class="practice__extra">
-            <div class="practice__aside">
-              <span class="practice__note-icon"><svg class="icon" aria-hidden="true"><use href="#i-triangle-exclamation-point"></use></svg></span>
-              <p><b>Antes de recargar</b><span>El puerto 2026 ya debe estar abierto en el firewall del proveedor. Si algo falla, no cierres la primera terminal.</span></p>
-            </div>
         </div>
-        </div>
+      </div>
       </div>
     </div>
   </section>
@@ -3195,7 +3246,9 @@ body.paused *::after { animation-play-state: paused !important; }
       <div class="head head--center">
         <h2 class="title anim">Los puertos en las dos capas</h2>
         <p class="sub anim d1">Abre los mismos puertos en UFW y en el firewall del proveedor.</p>
-      </div>
+      </div><!--head-end-->
+      <div class="stage__body">
+
       <div class="practice">
         <div class="practice__term anim d2">
           <div class="term__bar"><span></span><span></span><span></span></div>
@@ -3227,27 +3280,24 @@ body.paused *::after { animation-play-state: paused !important; }
           </div>
         </div>
         <div class="practice__foot anim d3">
-          <div class="practice__notes">
-          <div class="practice__note">
-            <span class="practice__note-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield-check"></use></svg></span>
-            <p><b>Dos capas</b><span>Si el proveedor bloquea un puerto, UFW no lo salva. Abre los mismos en los dos sitios.</span></p>
+          <div class="practice__cell practice__cell--note">
+            <span class="practice__cell-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield-check"></use></svg></span>
+            <p><b>Dos capas</b><span>Abre los mismos puertos en el proveedor y en UFW.</span></p>
           </div>
-          <div class="practice__note">
-            <span class="practice__note-icon"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg></span>
-            <p><b>El panel no es público</b><span>Restringe 8443 a tu IP: <code>ufw allow from TU-IP to any port 8443 proto tcp</code>.</span></p>
+          <div class="practice__cell practice__cell--note">
+            <span class="practice__cell-icon"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg></span>
+            <p><b>El panel no es público</b><span>Restringe 8443 a tu IP.</span></p>
           </div>
+          <div class="practice__cell practice__cell--check">
+            <span class="practice__cell-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+            <p><b>Antes de seguir</b><span>2026, 80, 443 y 8443 abiertos en las dos capas.</span></p>
           </div>
-          <div class="practice__check">
-            <span class="practice__note-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
-            <p><b>Antes de seguir</b><span>2026, 80, 443 y 8443 abiertos en UFW y en el proveedor.</span></p>
+          <div class="practice__cell practice__cell--extra">
+            <span class="practice__cell-icon"><svg class="icon" aria-hidden="true"><use href="#i-door-open"></use></svg></span>
+            <p><b>Cierra el 22 al final</b><span>Con el 2026 funcionando: <code>ufw delete allow 22/tcp</code>.</span></p>
           </div>
-        <div class="practice__extra">
-            <div class="practice__aside">
-              <span class="practice__note-icon"><svg class="icon" aria-hidden="true"><use href="#i-door-open"></use></svg></span>
-              <p><b>Cierra el 22 al final</b><span>Cuando 2026 ya funcione: <code>ufw delete allow 22/tcp</code>, y quítalo también del firewall del proveedor.</span></p>
-            </div>
         </div>
-        </div>
+      </div>
       </div>
     </div>
   </section>
@@ -3258,7 +3308,9 @@ body.paused *::after { animation-play-state: paused !important; }
       <div class="head head--center">
         <h2 class="title anim">El panel que lo convierte en hosting</h2>
         <p class="sub anim d1">El subdominio del panel resuelve primero. CloudPanel se instala como root.</p>
-      </div>
+      </div><!--head-end-->
+      <div class="stage__body">
+
       <div class="panel">
         <div class="panel__left">
           <div class="panel__facts">
@@ -3317,6 +3369,7 @@ body.paused *::after { animation-play-state: paused !important; }
           </div>
         </div>
       </div>
+      </div>
     </div>
   </section>
 
@@ -3326,7 +3379,9 @@ body.paused *::after { animation-play-state: paused !important; }
       <div class="head head--center">
         <h2 class="title anim">WordPress mueve un tercio de la web</h2>
         <p class="sub anim d1">38,2 % de los sitios web lo usa: hay temas, plugins y ayuda para casi todo.</p>
-      </div>
+      </div><!--head-end-->
+      <div class="stage__body">
+
       <div class="wp">
         <div class="wp__chart anim d2">
           <div class="wp__pct-row">
@@ -3350,6 +3405,7 @@ body.paused *::after { animation-play-state: paused !important; }
           </ul>
         </div>
       </div>
+      </div>
     </div>
   </section>
 
@@ -3359,7 +3415,9 @@ body.paused *::after { animation-play-state: paused !important; }
       <div class="head head--center">
         <h2 class="title anim">Hosting VPS es más económico a largo plazo</h2>
         <p class="sub anim d1">Cinco años de renovación. SiteGround: $1.799,40; un VPS de 2 GB, desde $720.</p>
-      </div>
+      </div><!--head-end-->
+      <div class="stage__body">
+
       <div class="tco">
         <div class="tco__head" aria-hidden="true">
           <span>Servicio</span>
@@ -3457,6 +3515,7 @@ body.paused *::after { animation-play-state: paused !important; }
             <div class="tco__bar tco__bar--total" style="--w:100.0%"><i></i><b>$1.799,40</b></div>
           </div>
         </div>
+      </div>
       </div>
     </div>
   </section>

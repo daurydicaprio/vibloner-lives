@@ -12,7 +12,7 @@
     "author": "vibloner",
     "series": "vibloner lives",
     "status": "ready",
-    "version": "11.1.0",
+    "version": "11.2.0",
     "created": "2026-12-07",
     "updated": "2026-12-10",
     "audience": "Dueños de proyectos, alumnos y emprendedores. Español dominicano, tuteo.",
@@ -984,7 +984,7 @@
       "source": "OpenSSH y guía de endurecimiento de Ubuntu. Puerto 2026; contraseña y teclado interactivo fuera; `sshd -t` antes de reiniciar. Diciembre de 2026.",
       "copy": {
         "title": "Entra como tú y prueba el acceso",
-        "sub": "Usuario con sudo, puerto nuevo y prueba desde otra sesión.",
+        "sub": "Usuario con sudo, SSH en el 2026 y prueba desde otra sesión.",
         "steps": [
           {
             "num": "01",
@@ -1019,15 +1019,14 @@
         ],
         "config": {
           "file": "/etc/ssh/sshd_config.d/00-hardening.conf",
-          "defaultPort": "22",
-          "port": "2026",
           "lines": [
             "Port 2026",
             "PermitRootLogin no",
             "PasswordAuthentication no",
             "KbdInteractiveAuthentication no",
             "PubkeyAuthentication yes"
-          ]
+          ],
+          "validate": "sshd -t"
         },
         "test": "ssh -i ~/.ssh/my-ssh-key -p 2026 vibloner@203.0.113.10"
       }
@@ -1059,25 +1058,20 @@
           {
             "icon": "key-round",
             "title": "Dos archivos",
-            "text": "`my-ssh-key` es la privada; `my-ssh-key.pub` es la pública."
+            "text": "`my-ssh-key` es privada; `.pub` es pública."
           },
           {
             "icon": "copy",
             "title": "La pública viaja",
-            "text": "`cat` la muestra para pegarla en la web del proveedor."
+            "text": "`cat` la muestra para pegarla en el proveedor."
           }
         ],
         "web": {
           "icon": "globe",
           "title": "Web del proveedor",
-          "text": "Pega la pública, elige Ubuntu 24.04 y crea el VPS."
+          "text": "Pega la pública y crea el VPS."
         },
-        "checkpoint": "La pública está pegada y el VPS responde por el puerto 22.",
-        "aside": {
-          "icon": "key-round",
-          "title": "Llave por defecto",
-          "text": "Sin `-f`, la llave se llama `id_ed25519` y el comando queda `ssh root@203.0.113.10`, sin `-i` ni `-p`."
-        }
+        "checkpoint": "La pública está pegada y el VPS responde."
       }
     },
     {
@@ -1112,20 +1106,20 @@
         "notes": [
           {
             "icon": "lock-keyhole",
-            "title": "La contraseña tiene dos usos",
-            "text": "Entrar por la consola web del proveedor y usar `sudo`. El SSH usará la llave."
+            "title": "Consola y sudo",
+            "text": "La contraseña sirve para la consola web y `sudo`."
           },
           {
             "icon": "key-round",
             "title": "Copia antes de cerrar",
-            "text": "`install` deja `.ssh` en 700 y `authorized_keys` en 600, con dueño `vibloner`."
+            "text": "`install` deja 700 y 600, con dueño `vibloner`."
           }
         ],
-        "checkpoint": "Entras como `vibloner` con la llave y `sudo -v` funciona.",
+        "checkpoint": "Entras como `vibloner` y `sudo -v` funciona.",
         "aside": {
           "icon": "route",
-          "title": "Otra ruta válida",
-          "text": "Genera `~/.ssh/vibloner`, copia con `ssh-copy-id -i ~/.ssh/vibloner.pub vibloner@203.0.113.10` y prueba antes de endurecer."
+          "title": "Otra ruta",
+          "text": "`ssh-copy-id -i ~/.ssh/vibloner.pub` antes de cerrar."
         }
       }
     },
@@ -1140,33 +1134,10 @@
       "source": "OpenSSH. sshd_config.d con 00- para ganar el primer valor; sshd -t valida la sintaxis y sshd -T muestra la configuración efectiva. Diciembre de 2026.",
       "copy": {
         "title": "Cierra el SSH",
-        "sub": "Escribe la configuración, valida, recarga y prueba desde otra terminal.",
+        "sub": "Valida la configuración, recarga el servicio y prueba desde otra terminal.",
         "lines": [
           {
-            "cmd": "nano /etc/ssh/sshd_config.d/00-hardening.conf"
-          },
-          {
-            "cmd": "Port 2026",
-            "kind": "file"
-          },
-          {
-            "cmd": "PermitRootLogin no",
-            "kind": "file"
-          },
-          {
-            "cmd": "PasswordAuthentication no",
-            "kind": "file"
-          },
-          {
-            "cmd": "KbdInteractiveAuthentication no",
-            "kind": "file"
-          },
-          {
-            "cmd": "PubkeyAuthentication yes",
-            "kind": "file"
-          },
-          {
-            "cmd": "sshd -t && sshd -T | grep -Ei '^(port|permitrootlogin|passwordauthentication|kbdinteractiveauthentication|pubkeyauthentication)'"
+            "cmd": "sshd -t"
           },
           {
             "cmd": "systemctl reload ssh"
@@ -1179,19 +1150,19 @@
           {
             "icon": "terminal",
             "title": "Valida dos veces",
-            "text": "`sshd -t` revisa la sintaxis; `sshd -T` muestra lo que el servidor aplicará de verdad."
+            "text": "`sshd -t` sintaxis; `sshd -T` configuración efectiva."
           },
           {
             "icon": "layers",
             "title": "Por qué 00-",
-            "text": "OpenSSH usa el primer valor que encuentra. `00-hardening.conf` gana sobre `50-cloud-init.conf`."
+            "text": "OpenSSH usa el primer valor: gana sobre `50-cloud-init.conf`."
           }
         ],
-        "checkpoint": "La segunda terminal entra con `-p 2026` y sin contraseña; la primera sigue abierta.",
+        "checkpoint": "La segunda terminal entra sin contraseña; la primera sigue abierta.",
         "aside": {
           "icon": "triangle-exclamation-point",
           "title": "Antes de recargar",
-          "text": "El puerto 2026 ya debe estar abierto en el firewall del proveedor. Si algo falla, no cierres la primera terminal."
+          "text": "El 2026 debe estar abierto en el proveedor. Si falla, no cierres la primera."
         }
       }
     },
@@ -1231,19 +1202,19 @@
           {
             "icon": "shield-check",
             "title": "Dos capas",
-            "text": "Si el proveedor bloquea un puerto, UFW no lo salva. Abre los mismos en los dos sitios."
+            "text": "Abre los mismos puertos en el proveedor y en UFW."
           },
           {
             "icon": "lock",
             "title": "El panel no es público",
-            "text": "Restringe 8443 a tu IP: `ufw allow from TU-IP to any port 8443 proto tcp`."
+            "text": "Restringe 8443 a tu IP."
           }
         ],
-        "checkpoint": "2026, 80, 443 y 8443 abiertos en UFW y en el proveedor.",
+        "checkpoint": "2026, 80, 443 y 8443 abiertos en las dos capas.",
         "aside": {
           "icon": "door-open",
           "title": "Cierra el 22 al final",
-          "text": "Cuando 2026 ya funcione: `ufw delete allow 22/tcp`, y quítalo también del firewall del proveedor."
+          "text": "Con el 2026 funcionando: `ufw delete allow 22/tcp`."
         }
       }
     },

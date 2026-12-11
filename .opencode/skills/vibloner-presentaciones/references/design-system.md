@@ -127,19 +127,30 @@ pesos intermedios decorativos.
 | `--space-4` | `clamp(24px, 3.4vh, 40px)` |
 | `--space-5` | `clamp(34px, 4.8vh, 58px)` |
 | `--stage-max` | `1560px` |
-| `--pad-y` | `clamp(64px, 8.4vh, 100px)` |
+| `--stage-pad-top` | `clamp(64px, 8.4vh, 96px)` |
+| `--stage-pad-bottom` | `clamp(92px, 11vh, 112px)` |
+| `--stage-gap` | `clamp(22px, 3.2vh, 38px)` |
 | `--pad-x` | `clamp(40px, 6vw, 108px)` |
-| `--gap-stage` | `clamp(22px, 3.2vh, 38px)` |
+| `--content-max` | `1180px` |
+| `--practice-max` | `1280px` |
+| `--practice-term-h` | `clamp(270px, 38vh, 400px)` |
+| `--practice-card-min` | `clamp(86px, 10.5vh, 112px)` |
 | `--radius-panel` | `14px` |
 | `--radius-pill` | `999px` |
 
-El margen vertical es simétrico: el contenido no invade el topbar ni los dots.
+La cabecera se ancla arriba y el cuerpo empieza debajo: `.stage` usa
+`justify-content: flex-start` y `.stage__body` conserva el mismo `gap`. Solo la
+portada, el cierre y la lámina de correo (`stage--center`) se centran en
+vertical. El margen inferior no es simétrico: reserva 92–112 px para que la
+fuente al pie (`.source-line`, a 46 px del borde) y los dots nunca toquen el
+contenido.
+
 El espacio separa grupos; no decora. No se añaden líneas para “ordenar” lo que
 el aire ya ordena. Las tablas de datos sí pueden conservar reglas horizontales.
 
 Ritmo mínimo entre grupos a 1366×768: 12 px del titular a la bajada, 22 px de la
-bajada a la figura, 20 px entre tarjetas y 10 px entre filas de una lista. Si
-dos piezas se ven pegadas, se sube el `gap` del contenedor padre, no se baja la
+bajada al cuerpo, 20 px entre tarjetas y 10 px entre filas de una lista. Si dos
+piezas se ven pegadas, se sube el `gap` del contenedor padre, no se baja la
 letra. Si el aire provoca overflow, se acorta el copy o se parte la lámina.
 
 ---
@@ -148,8 +159,10 @@ letra. Si el aire provoca overflow, se acorta el copy o se parte la lámina.
 
 ```
 section.slide[data-key][data-title][data-source]
-  .stage                 ← centrado vertical, 1560 px máximo
+  .stage                 ← cabecera arriba, cuerpo debajo; 1560 px máximo
+  .stage__body           ← cuerpo superior, mismo gap que la cabecera
   .stage--cover          ← portada alineada arriba/izquierda
+  .stage--center         ← correo centrado en vertical
   .stage--closing        ← cierre centrado con wordmark
     h2.title.anim
     p.sub.anim.d1
@@ -161,6 +174,9 @@ Reglas:
 
 - Un solo `h2.title` por lámina. La portada usa `h1.cover__line` y el cierre
   usa el wordmark más `p.closing__line`.
+- La cabecera no se mueve entre láminas: el titular arranca siempre a la misma
+  altura. El cuerpo empieza justo debajo, alineado arriba. No se centra la
+  lámina completa; el aire sobrante queda al pie.
 - La bajada va siempre después del titular y antes del gráfico.
 - Titular y bajada buscan una sola línea. Si el texto no cabe, se acorta; no se
   parte en dos líneas ni se baja el tamaño. En láminas de una sola idea o tesis,

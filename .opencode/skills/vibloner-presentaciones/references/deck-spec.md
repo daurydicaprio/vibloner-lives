@@ -200,18 +200,24 @@ Llave SSH: comando, par de llaves y diagrama de viaje.
 `text`; `points[]`.
 
 ### `sshuser`
-Usuario con sudo y SSH endurecido: pasos, archivo de configuración, checks y
-prueba de acceso.
-`copy`: `title`, `sub`, `steps[]` con `num`, `icon`, `label`, `code`,
-`config` con `file`, `lines[]`; `checks[]`; `test`.
+Usuario con sudo y SSH endurecido: pasos, archivo de configuración y prueba de
+acceso.
+`copy`: `title`, `sub`, `steps[]` con `num`, `icon`, `label`, `code`; `config`
+con `file`, `lines[]`; `test`.
+Opcionales de `config`: `editor` (comando completo; por defecto `nano <file>`) y
+`validate` (comando de validación; por defecto no se muestra).
 
 ### `terminal`
 Práctica de comandos: terminal con revelado línea por línea, notas, checkpoint
-y salida lateral.
+y una salida lateral.
 `copy`: `title`, `sub`, `lines[]` con `cmd` y `kind` opcional (`cmd`, `file`,
 `comment`); `notes[]` con `icon`, `title`, `text`; `checkpoint`.
 Opcionales: `web` con `icon`, `title`, `text`; `aside` con `icon`, `title`,
 `text`.
+
+La rejilla admite **como máximo cuatro celdas**: notas + checkpoint + `web` o
+`aside`. Si hay dos notas y dos salidas, la segunda salida se descarta; se
+recorta el copy antes de apilar una quinta tarjeta.
 
 El texto puede llevar `code` entre backticks. La lámina usa `optional: true` y
 `practice: 1–4`; el chrome muestra «PRÁCTICA · OPCIONAL».

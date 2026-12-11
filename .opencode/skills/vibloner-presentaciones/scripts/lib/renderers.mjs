@@ -31,8 +31,20 @@ function smile(cls = 'trade__smile') {
 }
 
 function stage(inner, cls = 'stage') {
-  return `    <div class="${esc(cls)}">
+  const marker = '<!--head-end-->';
+  const at = inner.indexOf(marker);
+  if (at === -1) {
+    return `    <div class="${esc(cls)}">
 ${inner}
+    </div>`;
+  }
+  const head = inner.slice(0, at + marker.length);
+  const body = inner.slice(at + marker.length);
+  return `    <div class="${esc(cls)}">
+${head}
+      <div class="stage__body">
+${body}
+      </div>
     </div>`;
 }
 
@@ -40,7 +52,7 @@ function header(copy, level = 'h2', center = false) {
   return `      <div class="head${center ? ' head--center' : ''}">
         <${level} class="title anim">${esc(copy.title)}</${level}>
         <p class="sub anim d1">${esc(copy.sub)}</p>
-      </div>`;
+      </div><!--head-end-->`;
 }
 
 function logo(ctx, file, cls = 'brand-logo') {
@@ -763,7 +775,8 @@ ${steps}
             <span>${esc(copy.okText)}</span>
           </div>
         </div>
-      </div>`
+      </div>`,
+    'stage stage--center'
   );
 }
 
@@ -855,8 +868,14 @@ function sshuser(slide) {
     .join('\n');
 
   const lines = copy.config.lines
-    .map((line) => `<span>${esc(line)}</span>`)
-    .join('\n            ');
+    .map((line) => `            <span class="term__line term__line--file">${esc(line)}</span>`)
+    .join('\n');
+
+  const editor = copy.config.editor || `nano ${copy.config.file}`;
+  const validate = copy.config.validate
+    ? `
+            <span class="term__line"><span class="term__prompt">$</span> ${esc(copy.config.validate)}</span>`
+    : '';
 
   return stage(
     `${header(copy, 'h2', true)}
@@ -867,11 +886,10 @@ ${steps}
         </div>
         <div class="user__config anim d3">
           <div class="term__bar"><span></span><span></span><span></span></div>
-          <div class="user__file">${esc(copy.config.file)}</div>
-          ${copy.config.defaultPort && copy.config.port ? `<div class="user__port"><span>Puerto SSH</span><b>${esc(copy.config.defaultPort)}</b><em aria-hidden="true">→</em><b class="user__port-new">${esc(copy.config.port)}</b></div>` : ''}
-          <pre class="term__code term__code--tight">
-            ${lines}
-          </pre>
+          <div class="term__code term__code--tight">
+            <span class="term__line"><span class="term__prompt">$</span> ${esc(editor)}</span>
+${lines}${validate}
+          </div>
         </div>
       </div>`
   );
@@ -896,34 +914,34 @@ function terminal(slide) {
     })
     .join('\n');
 
-  const notes = (copy.notes || [])
-    .map(
-      (note) => `          <div class="practice__note">
-            <span class="practice__note-icon">${ico(note.icon || 'check')}</span>
+  const noteCells = (copy.notes || []).map(
+    (note) => `          <div class="practice__cell practice__cell--note">
+            <span class="practice__cell-icon">${ico(note.icon || 'check')}</span>
             <p><b>${esc(note.title)}</b><span>${inline(note.text)}</span></p>
           </div>`
-    )
-    .join('\n');
+  );
 
-  const web = copy.web
-    ? `            <div class="practice__web">
-              <span class="practice__note-icon">${ico(copy.web.icon || 'globe')}</span>
-              <p><b>${esc(copy.web.title)}</b><span>${inline(copy.web.text)}</span></p>
-            </div>`
-    : '';
+  const checkCell = `          <div class="practice__cell practice__cell--check">
+            <span class="practice__cell-icon">${ico('check')}</span>
+            <p><b>Antes de seguir</b><span>${inline(copy.checkpoint)}</span></p>
+          </div>`;
 
-  const aside = copy.aside
-    ? `            <div class="practice__aside">
-              <span class="practice__note-icon">${ico(copy.aside.icon || 'arrow-right')}</span>
-              <p><b>${esc(copy.aside.title)}</b><span>${inline(copy.aside.text)}</span></p>
-            </div>`
-    : '';
+  const extraCells = [];
+  if (copy.web) {
+    extraCells.push(`          <div class="practice__cell practice__cell--extra">
+            <span class="practice__cell-icon">${ico(copy.web.icon || 'globe')}</span>
+            <p><b>${esc(copy.web.title)}</b><span>${inline(copy.web.text)}</span></p>
+          </div>`);
+  }
+  if (copy.aside) {
+    extraCells.push(`          <div class="practice__cell practice__cell--extra">
+            <span class="practice__cell-icon">${ico(copy.aside.icon || 'arrow-right')}</span>
+            <p><b>${esc(copy.aside.title)}</b><span>${inline(copy.aside.text)}</span></p>
+          </div>`);
+  }
 
-  const extra = web || aside
-    ? `        <div class="practice__extra">
-${[web, aside].filter(Boolean).join('\n')}
-        </div>`
-    : '';
+  const cells = [...noteCells, checkCell, ...extraCells].slice(0, 4);
+  const footClass = cells.length === 3 ? ' practice__foot--3' : '';
 
   return stage(
     `${header(copy, 'h2', true)}
@@ -934,15 +952,8 @@ ${[web, aside].filter(Boolean).join('\n')}
 ${rows}
           </div>
         </div>
-        <div class="practice__foot anim d3">
-          <div class="practice__notes">
-${notes}
-          </div>
-          <div class="practice__check">
-            <span class="practice__note-icon">${ico('check')}</span>
-            <p><b>Antes de seguir</b><span>${inline(copy.checkpoint)}</span></p>
-          </div>
-${extra}
+        <div class="practice__foot${footClass} anim d3">
+${cells.join('\n')}
         </div>
       </div>`
   );

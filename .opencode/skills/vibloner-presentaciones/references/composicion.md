@@ -4,9 +4,9 @@ La lámina se mira de pie y en proyección. Si no se entiende en dos segundos, n
 está lista. Una idea, tipografía grande, copy breve, un gráfico que explique y se
 mueva con intención. Nunca una lámina que sea solo texto.
 
-Referencia viva: `decks/001-vps-wordpress/index.html` (24 láminas).
+Referencia viva: `decks/001-vps-wordpress/index.html` (29 láminas).
 
-> **Vigencia.** Recetario actualizado en diciembre de 2026 para la versión 7.0.0
+> **Vigencia.** Recetario actualizado en diciembre de 2026 para la versión 11.2.0
 > del deck 001. Si una receta choca con el HTML, mandan el HTML y
 > `references/bitacora.md`. El deck muestra el recorrido técnico completo —dominio,
 > DNS, llave SSH, VPS, firewall, CloudPanel, WordPress y correo—, cierra con el
@@ -234,23 +234,32 @@ La “vida” la pone el movimiento del gráfico, no un adorno.
 
 ### 3.17 `sshuser` — Usuario con sudo y SSH endurecido
 
-- Tres pasos numerados con su comando: crear usuario, dar sudo, copiar llave.
-- A la derecha, terminal con `/etc/ssh/sshd_config.d/00-hardening.conf`:
-  `Port 2026`, `PermitRootLogin no`, `PasswordAuthentication no`,
-  `KbdInteractiveAuthentication no`, `PubkeyAuthentication yes`.
-- Cuatro checks en una línea o en 2 × 2: usuario con sudo, puerto 2026, solo
-  llave, sin contraseña.
-- Cierra con la prueba `ssh -i ~/.ssh/my-ssh-key -p 2026 vibloner@203.0.113.10`.
+- Cabecera arriba; debajo, dos columnas que empiezan en la misma línea.
+- Izquierda: cinco pasos numerados con icono, título y comando. Cierra con la
+  prueba `ssh -i ~/.ssh/my-ssh-key -p 2026 vibloner@203.0.113.10`.
+- Derecha: terminal con el archivo real. Primero `nano
+  /etc/ssh/sshd_config.d/00-hardening.conf`; luego las cinco líneas del archivo
+  (`Port 2026`, `PermitRootLogin no`, `PasswordAuthentication no`,
+  `KbdInteractiveAuthentication no`, `PubkeyAuthentication yes`); al final,
+  `sshd -t` si el copy lo pide.
+- El editor y la validación salen de `config.editor` y `config.validate`; si no
+  existen, el renderer usa `nano <file>` y no añade validación.
+- No se muestran dos puertos ni una fila «22 → 2026». El puerto correcto vive en
+  la bajada y en el archivo; la lámina enseña una sola verdad.
 
 ### 3.17b `terminal` — Práctica de comandos
 
-- Terminal ancha con una fila por comando, revelado línea por línea al entrar.
-- La línea activa en `--text`; las anteriores en `--muted`; cursor en la activa.
-- Debajo, tres celdas: dos notas con icono, el checkpoint y una salida lateral
-  (web del proveedor, ruta alternativa o advertencia).
+- Terminal de altura fija (`--practice-term-h`) con una fila por comando,
+  revelado línea por línea al entrar. Las filas empiezan arriba, como una
+  terminal real; el aire sobrante queda dentro de la ventana.
+- Debajo, una rejilla de **hasta cuatro tarjetas iguales**: notas con icono,
+  checkpoint y una salida lateral (web del proveedor, ruta alternativa o
+  advertencia). No hay columnas desiguales ni una quinta tarjeta.
 - Tarjeta `term__bar` y fondo `--surface`; sin borde decorativo extra.
 - La fila completa manda: si un comando no cabe, se parte con continuación antes
   de reducir la letra. Piso de 12 px; escala de práctica 15,7–17,9 px.
+- El copy de cada tarjeta se limita a una frase corta: título de 1–3 palabras y
+  texto de una línea (máximo dos). Si no cabe, se recorta; no se apila.
 - `A` pausa el revelado; `prefers-reduced-motion` muestra todo, sin cursor.
 - El chrome muestra `PRÁCTICA · OPCIONAL` cuando la lámina lleva `optional`.
 
